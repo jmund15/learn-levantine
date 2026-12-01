@@ -1,0 +1,8 @@
+{
+  "category": "Starter (placeholder: replace from the reference doc)",
+  "phrases": [
+    { "id": "marhaba", "ar": "مرحبا", "translit": "marḥaba", "en": "Hello" },
+    { "id": "kifak", "ar": "كيفك؟", "translit": "kīfak? / kīfik?", "en": "How are you? (m / f)" },
+    { "id": "shukran", "ar": "شكراً", "translit": "shukran", "en": "Thank you" }
+  ]
+}
