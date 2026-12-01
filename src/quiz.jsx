@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { play } from "./audio.js";
-import { AudioButtons, Arabic, Recorder } from "./components.jsx";
+import { AudioButtons, Arabic, Phonetic, Recorder } from "./components.jsx";
 import { allItems, categories, categoryById, itemByKey, pick, shuffle, uniqueItems } from "./data.js";
-import { useFavorites, useLearned, useStored } from "./store.js";
+import { buzz, useFavorites, useLearned, useStored } from "./store.js";
 
 const MODES = [
   { id: "listen", icon: "🎧", label: "Listening", desc: "Hear a phrase, pick its meaning." },
@@ -125,6 +125,10 @@ export function Quiz({ mode, scope }) {
   const [chosen, setChosen] = useState(null);
   const [built, setBuilt] = useState([]);
   const keys = useKeys();
+  const feedbackRef = useRef(null);
+  useEffect(() => {
+    if (chosen !== null) feedbackRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [chosen]);
 
   const next = useCallback(() => {
     const nq = makeQuestion(mode, scope);
@@ -162,6 +166,7 @@ export function Quiz({ mode, scope }) {
 
   const answered = chosen !== null;
   const record = (correct) => {
+    buzz(correct ? 15 : [40, 60, 40]);
     const streak = correct ? score.streak + 1 : 0;
     setScore({ right: score.right + (correct ? 1 : 0), total: score.total + 1, streak });
     if (streak > best) setBest(streak);
@@ -298,11 +303,15 @@ export function Quiz({ mode, scope }) {
         )}
 
         {answered && (
-          <div className={"feedback " + ((q.mode === "build" ? buildRight : q.options?.find((o) => o.key === chosen)?.correct) ? "good" : "bad")}>
+          <div
+            ref={feedbackRef}
+            className={"feedback " + ((q.mode === "build" ? buildRight : q.options?.find((o) => o.key === chosen)?.correct) ? "good" : "bad")}
+          >
             <div className="feedback-row">
               <AudioButtons ar={q.item.ar} small />
               <span className="translit">{q.item.translit}</span> <Arabic>{q.item.ar}</Arabic>
             </div>
+            <Phonetic translit={q.item.translit} />
             <div>{q.item.en}</div>
             <div className="feedback-actions">
               <a href={`#/c/${q.item.cat}`} className="muted">
@@ -370,7 +379,10 @@ export function Practice({ scope }) {
   };
   const answer = (gotIt) => {
     setRevealed(false);
-    if (gotIt) mark(card.key);
+    if (gotIt) {
+      mark(card.key);
+      buzz(15);
+    }
     setQueue((qu) => {
       const [first, ...rest] = qu;
       if (gotIt) return rest;
@@ -486,11 +498,12 @@ export function Practice({ scope }) {
                 <AudioButtons ar={card.ar} />
                 <span className="translit big">{card.translit}</span> <Arabic>{card.ar}</Arabic>
               </div>
+              <Phonetic translit={card.translit} />
               {direction === "listen" && <p className="prompt-en">{card.en}</p>}
               {card.note && <p className="note">{card.note}</p>}
             </div>
           )}
-          <div className="flash-actions">
+          <div className="flash-actions thumb">
             {!revealed ? (
               <button type="button" className="btn primary" onClick={reveal}>
                 Check

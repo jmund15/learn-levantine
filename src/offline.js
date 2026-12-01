@@ -1,7 +1,7 @@
 import { allAudioUrls } from "./audio.js";
 
 // Must match AUDIO_CACHE in public/sw.js.
-const AUDIO_CACHE = "ll-audio-v1";
+const AUDIO_CACHE = "ll-audio-v2";
 
 export function offlineSupported() {
   return typeof window !== "undefined" && "caches" in window && "serviceWorker" in navigator;
@@ -26,7 +26,11 @@ export async function downloadAllAudio(onProgress) {
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   const cache = await caches.open(AUDIO_CACHE);
   const urls = allAudioUrls().map((u) => new URL(u, window.location.href).href);
-  const have = new Set((await cache.keys()).map((r) => r.url));
+  const wanted = new Set(urls);
+  const keys = await cache.keys();
+  // Drop clips the app no longer uses (old voice, removed phrases).
+  await Promise.all(keys.filter((r) => !wanted.has(r.url)).map((r) => cache.delete(r)));
+  const have = new Set(keys.map((r) => r.url).filter((u) => wanted.has(u)));
   const todo = urls.filter((u) => !have.has(u));
   let done = urls.length - todo.length;
   onProgress(done, urls.length);
@@ -46,4 +50,31 @@ export async function downloadAllAudio(onProgress) {
   };
   await Promise.all(Array.from({ length: 6 }, worker));
   if (failed) throw new Error(`${failed} files failed; try again on a better connection`);
+}
+
+// "Install app": Chrome fires beforeinstallprompt when the site can be installed; keep it for a button.
+let installEvent = null;
+const installSubs = new Set();
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installEvent = e;
+    installSubs.forEach((f) => f(true));
+  });
+  window.addEventListener("appinstalled", () => {
+    installEvent = null;
+    installSubs.forEach((f) => f(false));
+  });
+}
+export const canInstall = () => Boolean(installEvent);
+export function onInstallChange(f) {
+  installSubs.add(f);
+  return () => installSubs.delete(f);
+}
+export async function promptInstall() {
+  if (!installEvent) return;
+  installEvent.prompt();
+  await installEvent.userChoice.catch(() => {});
+  installEvent = null;
+  installSubs.forEach((f) => f(false));
 }

@@ -2,8 +2,17 @@ import { useEffect, useMemo, useState } from "react";
 import { playSequence, stopAll, usePlayer } from "./audio.js";
 import { AudioButtons, Arabic, Line, PhraseCard } from "./components.jsx";
 import { allItems, categories, categoryById, fold, grammar, itemByKey, sounds, uniqueItems } from "./data.js";
-import { audioCacheCount, downloadAllAudio, offlineSupported } from "./offline.js";
-import { useFavorites, useLearned, useSettings } from "./store.js";
+import {
+  audioCacheCount,
+  canInstall,
+  downloadAllAudio,
+  offlineSupported,
+  onInstallChange,
+  promptInstall,
+} from "./offline.js";
+import { useAudioFlags, useFavorites, useLearned, useSettings, useStored } from "./store.js";
+
+const isWide = () => typeof window !== "undefined" && window.matchMedia?.("(min-width: 761px)").matches;
 
 function Progress({ done, total }) {
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -23,16 +32,29 @@ function phraseOfTheDay() {
 export function Home() {
   const { favs } = useFavorites();
   const { learned } = useLearned();
+  const [lastTopic] = useStored("ll-last-topic", null);
   const today = phraseOfTheDay();
+  const last = lastTopic && categoryById.get(lastTopic);
   return (
     <div>
+      {last && (
+        <a className="continue" href={`#/c/${last.id}`} data-testid="continue">
+          <span className="tile-icon">{last.icon}</span>
+          <span>
+            <span className="muted small-text">Continue</span>
+            <br />
+            <b>{last.title}</b>
+          </span>
+          <span className="continue-arrow">→</span>
+        </a>
+      )}
       <section className="hero">
         <h1>
           Speak Syrian Arabic <Arabic>شو الأخبار؟</Arabic>
         </h1>
         <p>
-          Everyday spoken Damascene (Shāmi) for travelers. Listening and speaking first: every phrase has normal
-          and slow audio. Tap a phrase for replies, other forms, a word-by-word breakdown, and to record yourself.
+          Everyday spoken Damascene (Shāmi) for travelers. Every phrase has normal 🔊 and slow 🐢 audio, and a
+          “sounds like” spelling. Tap a phrase for replies, other forms, word by word, and to record yourself.
         </p>
         <div className="hero-actions">
           <a className="btn primary" href="#/c/start-here">
@@ -109,10 +131,10 @@ function Tips({ tips }) {
 
 /** Texts for "Play all": each phrase, then (optionally) its first reply. */
 function sequenceFor(items, withReplies) {
-  return items.flatMap((i) => (withReplies && i.replies?.[0]?.ar ? [i.ar, i.replies[0].ar] : [i.ar]));
+  return items.flatMap((i) => (withReplies && i.replies?.[0]?.ar ? [i, i.replies[0]] : [i]));
 }
 
-function PlayAll({ items, label = "Play all", testid }) {
+function PlayAll({ items, label = "Play all", testid, album }) {
   const { sequencing } = usePlayer();
   const [settings] = useSettings();
   const [mine, setMine] = useState(false);
@@ -133,7 +155,11 @@ function PlayAll({ items, label = "Play all", testid }) {
       data-testid={testid}
       onClick={() => {
         setMine(true);
-        playSequence(sequenceFor(items, settings.playReplies));
+        const seq = sequenceFor(items, settings.playReplies);
+        playSequence(
+          seq.map((x) => x.ar),
+          { titles: seq.map((x) => (x.en ? `${x.translit} · ${x.en}` : x.translit)), album }
+        );
       }}
     >
       ▶ {label}
@@ -144,7 +170,11 @@ function PlayAll({ items, label = "Play all", testid }) {
 export function Category({ id }) {
   const cat = categoryById.get(id);
   const { learned } = useLearned();
+  const [, setLastTopic] = useStored("ll-last-topic", null);
   useEffect(() => () => stopAll(), [id]);
+  useEffect(() => {
+    if (cat) setLastTopic(cat.id);
+  }, [cat, setLastTopic]);
   if (!cat) return <NotFound />;
   const idx = categories.indexOf(cat);
   const next = categories[idx + 1];
@@ -156,10 +186,13 @@ export function Category({ id }) {
       <h1 className="page-title">
         <span>{cat.icon}</span> {cat.title}
       </h1>
-      <p className="intro">{cat.intro}</p>
-      <Tips tips={cat.tips} />
-      <div className="page-actions">
-        <PlayAll items={all} label="Listen to all" testid="play-all" />
+      <details className="about" open={isWide()}>
+        <summary>About this topic{cat.tips?.length ? " · tips" : ""}</summary>
+        <p className="intro">{cat.intro}</p>
+        <Tips tips={cat.tips} />
+      </details>
+      <div className="page-actions topic-actions">
+        <PlayAll items={all} label="Listen to all" testid="play-all" album={cat.title} />
         <a className="btn small" href={`#/practice/${cat.id}`}>
           🗣️ Speak practice
         </a>
@@ -187,7 +220,7 @@ export function Category({ id }) {
         <section key={s.title} id={`sec-${i}`} className="phrase-section">
           <div className="section-head">
             <h2 className="section-title">{s.title}</h2>
-            <PlayAll items={itemsOf(s)} label="Play section" />
+            <PlayAll items={itemsOf(s)} label="Play section" album={cat.title} />
           </div>
           {s.note && <p className="section-note">{s.note}</p>}
           {itemsOf(s).map((it) => (
@@ -205,11 +238,18 @@ export function Category({ id }) {
 }
 
 export function Sounds() {
-  const { about, shifts, lengthStress, symbols, compare } = sounds;
+  const { about, shifts, lengthStress, symbols, compare, phoneticKey } = sounds;
   return (
     <div>
       <h1 className="page-title">👂 {sounds.title}</h1>
       <p className="intro">{sounds.intro}</p>
+
+      <section className="panel" id="phonetic-key">
+        <h2>{phoneticKey.title}</h2>
+        {phoneticKey.paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </section>
 
       <section className="panel">
         <h2>{about.title}</h2>
@@ -469,12 +509,14 @@ export function Settings() {
           ))}
         </div>
         {toggle("showArabic", "Show Arabic script", "next to the transliteration")}
+        {toggle("showPhonetic", "Show “sounds like” spelling", "MAR-ha-ba: plain letters, stressed syllable in capitals")}
       </section>
 
       <section className="panel">
         <h2>Learning</h2>
         {toggle("hideEnglish", "Hide meanings", "test yourself; tap a blurred meaning to reveal it")}
         {toggle("playReplies", "Include replies in “Listen to all”", "hear each greeting followed by its answer")}
+        {toggle("haptics", "Vibrate on quiz answers", "on phones that support it")}
         <p className="muted">
           {learned.size} phrases marked learned.{" "}
           {learned.size > 0 && (
@@ -490,11 +532,17 @@ export function Settings() {
       </section>
 
       <section className="panel">
-        <h2>Offline</h2>
+        <h2>Offline &amp; install</h2>
+        <InstallButton />
         <OfflinePanel />
       </section>
 
       <section className="panel">
+        <h2>Audio problems</h2>
+        <AudioFlags />
+      </section>
+
+      <section className="panel desktop-only">
         <h2>Keyboard shortcuts</h2>
         <ul className="shortcuts">
           <li>
@@ -511,6 +559,105 @@ export function Settings() {
           </li>
         </ul>
       </section>
+    </div>
+  );
+}
+
+function useCanInstall() {
+  const [can, setCan] = useState(canInstall);
+  useEffect(() => onInstallChange(setCan), []);
+  return can;
+}
+
+function InstallButton() {
+  const can = useCanInstall();
+  if (!can) return null;
+  return (
+    <p>
+      <button type="button" className="btn primary" onClick={promptInstall} data-testid="install">
+        📲 Install the app
+      </button>{" "}
+      <span className="muted small-text">Opens full screen from your home screen.</span>
+    </p>
+  );
+}
+
+function AudioFlags() {
+  const { flags, toggle, clear } = useAudioFlags();
+  const [copied, setCopied] = useState(false);
+  const share = async () => {
+    const lines = flags.map((f) => `${f.translit} | ${f.ar} | ${f.en}`);
+    const body = [`Learn Levantine: audio that sounds wrong (${flags.length})`, ...lines].join("\n");
+    try {
+      if (navigator.share) await navigator.share({ title: "Audio to fix", text: body });
+      else {
+        await navigator.clipboard.writeText(body);
+        setCopied(true);
+      }
+    } catch {
+      // share sheet dismissed
+    }
+  };
+  return (
+    <div data-testid="audio-flags">
+      <p>
+        The audio is a Syrian neural voice, not a recording of a person. If a clip sounds cut off or wrong, open the
+        phrase and tap <b>🚩 Audio sounds wrong?</b>. It is listed here so you can send the list for fixing.
+      </p>
+      {flags.length === 0 ? (
+        <p className="muted">Nothing reported.</p>
+      ) : (
+        <>
+          <ul className="flag-list">
+            {flags.map((f) => (
+              <li key={f.ar}>
+                <AudioButtons ar={f.ar} small /> <b className="translit">{f.translit}</b>{" "}
+                <span className="muted">{f.en}</span>{" "}
+                <button type="button" className="linklike" onClick={() => toggle(f)} aria-label="Remove">
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="page-actions">
+            <button type="button" className="btn primary" onClick={share}>
+              {navigator.share ? "Share list" : copied ? "Copied ✓" : "Copy list"}
+            </button>
+            <button type="button" className="btn" onClick={() => window.confirm("Clear the list?") && clear()}>
+              Clear
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const MORE = [
+  { href: "#/sounds", icon: "👂", title: "How Syrian Sounds", blurb: "Throat sounds, the four sound shifts, stress." },
+  { href: "#/grammar", icon: "📐", title: "Grammar Notes", blurb: "Short notes on how spoken Syrian works." },
+  { href: "#/search", icon: "🔍", title: "Search", blurb: "Find any phrase in English or transliteration." },
+  { href: "#/settings", icon: "⚙️", title: "Settings", blurb: "Theme, display, offline audio, audio reports." },
+];
+
+export function More() {
+  return (
+    <div>
+      <h1 className="page-title">More</h1>
+      <div className="more-list">
+        {MORE.map((m) => (
+          <a key={m.href} href={m.href} className="more-item" data-testid="more-item">
+            <span className="tile-icon">{m.icon}</span>
+            <span>
+              <b>{m.title}</b>
+              <br />
+              <span className="muted small-text">{m.blurb}</span>
+            </span>
+            <span className="continue-arrow">›</span>
+          </a>
+        ))}
+      </div>
+      <InstallButton />
     </div>
   );
 }

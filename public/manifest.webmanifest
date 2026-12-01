@@ -2,12 +2,21 @@
   "name": "Learn Levantine: Spoken Syrian Arabic",
   "short_name": "Shāmi",
   "description": "Learn to speak Damascene Syrian Arabic, with normal and slow audio for every phrase.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#faf6ef",
   "theme_color": "#2f6b4f",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Speak practice", "url": "./#/practice", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Listening quiz", "url": "./#/quiz/listen", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }

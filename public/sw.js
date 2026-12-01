@@ -2,14 +2,14 @@
 // - Page navigations: network first, fall back to the cached page.
 // - Built assets (hashed file names) and icons: cache first.
 // - Audio: cache first; anything played online is kept for offline use.
-const SHELL_CACHE = "ll-shell-v1";
-const AUDIO_CACHE = "ll-audio-v1"; // must match src/offline.js
+const SHELL_CACHE = "ll-shell-v2";
+const AUDIO_CACHE = "ll-audio-v2"; // must match src/offline.js. v2: voice changed to Laith (round 3)
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((c) => c.addAll(["./", "./manifest.webmanifest", "./icon.svg"]))
+      .then((c) => c.addAll(["./", "./manifest.webmanifest", "./icon.svg", "./icon-192.png"]))
       .then(() => self.skipWaiting())
   );
 });

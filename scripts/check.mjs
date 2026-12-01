@@ -20,9 +20,9 @@ const browser = await chromium.launch({
     "--use-fake-device-for-media-stream", // synthetic mic input for "Record yourself"
   ],
 });
-const page = await browser.newPage();
+let page = await browser.newPage();
 // Record every media play: which file, and whether it actually started playing or errored.
-await page.addInitScript(() => {
+const hookPlays = () => {
   window.__plays = [];
   const orig = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
@@ -32,16 +32,20 @@ await page.addInitScript(() => {
     this.addEventListener("error", () => (rec.state = "error"), { once: true });
     return orig.call(this);
   };
-});
+};
 const errors = [];
 const audioOk = [];
-page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
-page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
-page.on("requestfailed", (r) => errors.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`));
-page.on("response", (r) => {
-  if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`);
-  else if (r.url().endsWith(".mp3")) audioOk.push(r.url());
-});
+async function instrument(pg) {
+  await pg.addInitScript(hookPlays);
+  pg.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
+  pg.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
+  pg.on("requestfailed", (r) => errors.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`));
+  pg.on("response", (r) => {
+    if (r.status() >= 400) errors.push(`HTTP ${r.status()}: ${r.url()}`);
+    else if (r.url().endsWith(".mp3")) audioOk.push(r.url());
+  });
+}
+await instrument(page);
 
 const step = (s) => console.log(`- ${s}`);
 const go = async (hash) => {
@@ -187,6 +191,54 @@ if (!external) {
   if (!sw) errors.push("service worker not registered");
   step(`service worker registered: ${sw}`);
 }
+
+// ---- Phone pass: portrait Android-size viewport, touch ----
+const phone = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+page = await phone.newPage();
+await instrument(page);
+const noSideScroll = async (where) => {
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (over > 1) errors.push(`phone: page scrolls sideways by ${over}px on ${where}`);
+};
+await go("#/c/greetings");
+const navPos = await page.evaluate(() => {
+  const r = document.querySelector("nav.nav").getBoundingClientRect();
+  return { bottom: Math.round(window.innerHeight - r.bottom), fixed: getComputedStyle(document.querySelector("nav.nav")).position };
+});
+if (navPos.fixed !== "fixed" || navPos.bottom > 1) errors.push(`phone: tab bar not pinned to the bottom ${JSON.stringify(navPos)}`);
+const phon = await page.locator('[data-testid="phonetic"]').first().innerText();
+if (phon !== "MAR-ha-ba") errors.push(`phone: sounds-like for marḥaba is "${phon}"`);
+const btn = await page.locator('[data-testid="play"]').first().boundingBox();
+if (btn.width < 44 || btn.height < 44) errors.push(`phone: audio button only ${btn.width}x${btn.height}px`);
+await noSideScroll("topic");
+await clickAudio("phone topic");
+await page.locator('[data-testid="play-all"]').tap();
+await page.waitForSelector('[data-testid="now-playing"]', { timeout: 5000 }).catch(() => errors.push("phone: no now-playing bar"));
+await page.locator('[data-testid="np-stop"]').tap().catch(() => {});
+await page.waitForTimeout(200);
+if (await page.locator('[data-testid="now-playing"]').count()) errors.push("phone: now-playing bar did not stop");
+step("phone: bottom tabs, sounds-like spelling, 44px audio buttons, listen-all bar");
+
+await page.locator(".more-btn").first().tap();
+await page.locator('[data-testid="flag-audio"]').first().tap();
+await go("#/settings");
+if ((await page.locator('[data-testid="audio-flags"] li').count()) !== 1) errors.push("phone: flagged audio not listed in Settings");
+await noSideScroll("settings");
+step("phone: flag audio → Settings list");
+
+await go("#/");
+if (!(await page.locator('[data-testid="continue"]').count())) errors.push("phone: no Continue link on home");
+await noSideScroll("home");
+await page.locator('[data-testid="nav-More"]').tap();
+await page.waitForSelector('[data-testid="more-item"]');
+await page.locator('[data-testid="more-item"]').first().tap();
+await page.waitForSelector(".symbol-grid");
+await noSideScroll("sounds");
+for (const h of ["#/quiz/listen", "#/practice", "#/grammar", "#/search", "#/favorites"]) {
+  await go(h);
+  await noSideScroll(h);
+}
+step("phone: continue, More menu, no sideways scrolling");
 
 await browser.close();
 if (server) await new Promise((r) => server.httpServer.close(r));

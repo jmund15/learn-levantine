@@ -1,6 +1,16 @@
 {
   "title": "How Syrian Sounds",
   "intro": "Skip the alphabet and train your ear directly. Four sound shifts separate urban Syrian speech from textbook and Egyptian Arabic. Learn them and you will recognize words you already know in their Syrian form.",
+  "phoneticKey": {
+    "title": "Reading the “sounds like” spelling",
+    "paragraphs": [
+      "Under each phrase is a plain-letter spelling such as MAR-ha-ba. Dashes split the syllables and the syllable in CAPITALS takes the stress.",
+      "aa, ee, oo, ay and oh are long vowels, so hold them (shoo, bayt, hohn). a, e, i, o and u are short. A doubled consonant (bad-di) is held a beat longer.",
+      "' is a catch in the throat. It stands for both the glottal stop ʾ (the Damascene q) and the deeper ʿayn ʿ. The transliteration above it shows which one.",
+      "h covers both the plain h and the breathy ḥ, and s, d, t, z also cover the heavy ṣ, ḍ, ṭ, ẓ. kh is the rasp in Scottish \"loch\", and gh is a gargled French r. These differences are explained further down this page.",
+      "The stress comes from the rule under \"Long vowels, double consonants, stress\", so it is a guide. When it disagrees with the audio, trust the audio. You can hide this line in Settings."
+    ]
+  },
   "about": {
     "title": "Which Arabic is this?",
     "paragraphs": [

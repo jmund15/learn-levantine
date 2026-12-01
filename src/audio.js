@@ -100,21 +100,62 @@ function cancelSequence() {
   }
 }
 
-/** Play a list of Arabic strings one after another. Stops if anything else plays. */
-export async function playSequence(texts, { gap = 900, slow = false } = {}) {
+// While a sequence plays: keep the phone screen on and show lock-screen / notification controls.
+let wakeLock = null;
+async function holdScreen(on) {
+  try {
+    if (on && !wakeLock && navigator.wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener?.("release", () => (wakeLock = null));
+    } else if (!on && wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+  } catch {
+    wakeLock = null; // denied (battery saver, hidden tab): not essential
+  }
+}
+function mediaSession(title, album) {
+  const ms = navigator.mediaSession;
+  if (!ms) return;
+  try {
+    if (title && window.MediaMetadata) {
+      ms.metadata = new window.MediaMetadata({ title, artist: "Learn Levantine", album: album || "Listen to all" });
+      ms.setActionHandler("pause", stopAll);
+      ms.setActionHandler("stop", stopAll);
+    } else {
+      ms.metadata = null;
+    }
+  } catch {
+    // some browsers reject unknown actions
+  }
+}
+
+/** Play a list of Arabic strings one after another. Stops if anything else plays.
+ *  titles: optional display names (transliterations) for the lock-screen controls. */
+export async function playSequence(texts, { gap = 900, slow = false, titles = [], album } = {}) {
   cancelSequence();
   const my = seqToken;
   sequencing = true;
   emit();
-  for (const t of texts) {
-    if (my !== seqToken) return;
-    await playClip(t, slow);
-    if (my !== seqToken) return;
-    await wait(gap);
-  }
-  if (my === seqToken) {
-    sequencing = false;
-    emit();
+  holdScreen(true);
+  try {
+    for (let i = 0; i < texts.length; i++) {
+      if (my !== seqToken) return;
+      mediaSession(titles[i], album);
+      await playClip(texts[i], slow);
+      if (my !== seqToken) return;
+      await wait(gap);
+    }
+  } finally {
+    if (my === seqToken) {
+      sequencing = false;
+      emit();
+    }
+    if (!sequencing) {
+      holdScreen(false);
+      mediaSession(null);
+    }
   }
 }
 

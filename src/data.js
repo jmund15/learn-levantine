@@ -53,3 +53,15 @@ export function shuffle(arr) {
 export function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
+
+/** Transliteration for any playable Arabic string (phrases, replies, other forms): for "now playing". */
+export const translitByAr = (() => {
+  const m = new Map();
+  const add = (x) => x?.ar && x.translit && !m.has(x.ar.trim()) && m.set(x.ar.trim(), x.translit);
+  for (const i of allItems) {
+    add(i);
+    i.replies?.forEach((r) => (add(r), r.alt?.forEach(add)));
+    i.alt?.forEach(add);
+  }
+  return m;
+})();

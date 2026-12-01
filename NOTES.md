@@ -22,10 +22,11 @@ content beyond it, at the owner's request.
   - `grammar.json`: 15 notes (addressing m/f, speaker gender, pseudo-verbs, b-/ʿam/raḥ, dropping b-,
     mā vs mū, negative imperative, questions, mbala, paired replies, numbers, old vs new pounds,
     pronouns, possessive endings, fīni = "I can").
-- **Audio**: 735 distinct Arabic strings × normal + slow = 1,470 MP3s (~26 MB, `ar-SY-AmanyNeural`),
+- **Audio**: 735 distinct Arabic strings × normal + slow = 1,470 MP3s (~26 MB, `ar-SY-LaithNeural` since
+  round 3, see decision 21),
   `failed=0`. Every phrase, alt form, reply, breakdown word (where it is a real word), sound example and
   grammar example plays.
-- **App** (`src/`): hash routing, no router dependency.
+- **App** (`src/`): hash routing, no router dependency. Built phone-first (round 3): see "Phone" below.
   - Learn: home with phrase of the day and per-topic progress bars → topic page with phrase cards
     (🔊 normal, 🐢 slow, ☆ favorite, tap for details). Details: other forms, replies, word-by-word
     chips, grammar links, **record yourself** (compare your take with the native audio) and
@@ -44,14 +45,30 @@ content beyond it, at the owner's request.
     before first paint (no flash), and Auto follows OS changes live.
   - **Settings**: theme, Arabic script on/off, hide meanings (blurred; tap to reveal) for self-testing,
     include replies in Listen to all, reset progress, offline download, keyboard shortcuts.
+  - **"Sounds like" spelling** under every phrase, reply and form: `marḥaba` → **MAR**-ha-ba,
+    `ʾaddēsh` → 'ad-**DAYSH**. It is derived from the transliteration by `src/phonetic.js` (plain letters,
+    syllables split, stressed syllable in capitals by the doc's own stress rule), so it never drifts from the
+    content. A key is on the Sounds page; it can be hidden in Settings.
+  - **Phone** (designed for a portrait Android, e.g. Galaxy S26 Ultra): bottom tab bar (Learn, Speak, Quiz,
+    Saved, More) in thumb reach; compact sticky header with search + theme; two-up topic tiles; topic intro
+    and tips folded into "About this topic"; section chips in one swipeable sticky row; stacked 46px audio
+    buttons; finger-sized quiz answers that scroll the result into view; full-width practice buttons;
+    "Continue" to the last topic on Home; a floating now-playing bar with Stop during Listen to all, which
+    also keeps the screen awake and shows lock-screen controls (Media Session); short vibration on quiz
+    answers (setting); safe-area insets; no double-tap zoom delay. Wide screens keep the top navigation.
+  - **Report bad audio**: "🚩 Audio sounds wrong?" in a phrase's details; Settings → Audio problems lists
+    them with Share/Copy, so the owner can send a list to fix.
   - **Offline / installable (PWA)**: a service worker keeps the app shell and every played clip;
     "Download all audio" in Settings caches all 1,470 clips for no-signal use. There is an Offline
-    badge in the header, and a web manifest + icon so it can be added to the home screen.
+    badge in the header, and a web manifest with PNG + maskable icons so Android offers "Install app" (button
+    in Settings and More when Chrome allows it).
 - **Checks**: `npm run check` (Playwright) serves `dist/`, opens every topic and main view, plays audio
   and confirms the MP3 reaches `playing`. It also tests the theme toggle (background changes, persists
   across reload), Settings themes, hide meanings, Listen to all (≥2 clips in sequence) + stop, record
   yourself (fake mic), each quiz mode, quiz keyboard shortcuts, practice + progress on home, favorites,
-  search and service worker registration. It fails on any console error, page error, failed request or
+  search and service worker registration. A second **phone pass** (412×915, touch) checks the bottom tab
+  bar, the sounds-like line (MAR-ha-ba), ≥44px audio buttons, the now-playing bar + stop, flag → Settings
+  list, Continue, the More menu, and that no page scrolls sideways. It fails on any console error, page error, failed request or
   HTTP ≥ 400. `node scripts/check.mjs <url>` runs it against the live site. Offline mode was verified
   once by hand-run script: download all → go offline → reload → audio plays.
 
@@ -63,6 +80,23 @@ npm run build
 npm run check
 ```
 
+### Audio audit (optional, needs an NVIDIA GPU)
+
+`scripts/audit_audio.py` makes a machine "listen" to every clip and compares what it heard with the written
+Arabic (character error rate). Two listeners: Whisper large-v3 (strong, but biased toward real words and prone
+to inventing text on 1-word clips) and wav2vec2 XLSR Arabic CTC (`--engine ctc`, no language model, writes the
+letters it hears, so a swallowed syllable shows as missing letters). `--voice X` synthesizes and audits another
+voice. Setup (gitignored venv):
+
+```
+python -m venv .tools/asr
+.tools/asr/Scripts/python -m pip install faster-whisper edge-tts nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*" transformers
+.tools/asr/Scripts/python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+.tools/asr/Scripts/python -X utf8 scripts/audit_audio.py [--engine ctc] [--voice ar-SY-AmanyNeural]
+```
+
+Results land in `.tools/audit/<voice>[.ctc].json`, worst first.
+
 ## Decisions (made unattended)
 
 1. **Glottal-stop spelling.** Where Damascene turns q into ʾ, `ar` is written with hamza
@@ -72,8 +106,7 @@ npm run check
    kalb (كلب) are labelled "contrast" examples, so the q and k are meant.
 2. **Tashkeel, used sparingly**: mainly to tell gendered suffixes apart (كيفَك / كيفِك, بَدَّك / بَدِّك)
    and to steer dialect vowels. Heavy vowel marking risks pushing the voice toward MSA.
-3. **Voice stays `ar-SY-AmanyNeural`** as configured. I could not listen to compare it with Laith, so I
-   did not switch.
+3. ~~Voice stays `ar-SY-AmanyNeural`~~ (replaced by decision 21: switched to Laith after a measured audit).
 4. **Slots in templates are filled with example words.** "[Place]" → es-sūʾ or Ḥoms; "[number]" →
    khamsīn / ʿeshrīn; "allergic to…" → el-ḥalīb; "my name is…" → Ādam; "I'm from…" → Amērka (alts:
    Kanada, Brīṭānya). Notes tell the learner to swap in their own word.
@@ -125,3 +158,36 @@ npm run check
 19. **Progress = "learned"**, set by Speak practice "Got it" or the card's Mark learned button. Quiz
     answers don't count; one lucky multiple-choice guess isn't learning.
 20. **CLAUDE.md content rule updated** to record the owner's permission to go beyond the doc.
+
+### Round 3 (2026-12-01): audio quality, sounds-like spelling, phone
+
+21. **Voice switched from Amany to `ar-SY-LaithNeural`.** The owner heard marḥaba lose its final "ba". A
+    spectrogram showed Amany devoices the last syllable (every spelling tried: مرحبا, مَرْحَبا, مَرحَبا, with
+    ! or .), and the CTC listener heard Amany's clip as مرحاب. I audited all 735 strings in both voices with
+    two independent listeners. Laith won on both:
+
+    | | Whisper error | CTC error | final vowel heard (Whisper / CTC) |
+    |---|---|---|---|
+    | Amany | 0.323 | 0.290 | 72% / 70% |
+    | Laith | 0.273 | 0.254 | 78% / 76% |
+
+    Where both listeners agree that one voice failed and the other was fine: Amany failed 16 strings (incl.
+    kīfik?, shū, fī?, yislamu, ʾaddēsh), Laith 4 (itʿallam, el-aḥad, marḥabtēn, wallah). Amany also mangled
+    core phrases Laith says correctly: tfaḍḍal (heard صدال), maʿ es-salāme, yaʿṭīk el-ʿāfye, mā baḥki ʿarabi.
+    Absolute error stays well above zero for both voices; much of it is the listeners (Whisper writes numbers
+    as digits and MSA spellings; the CTC model hears Laith's ḥ as f). So the audio is a good Syrian TTS voice,
+    not a native recording; the app says so in Settings and lets the learner flag bad clips.
+22. **No punctuation trick.** Ending every clip with "!" helped final vowels slightly (76 vs 68 of 120) but makes
+    every phrase exclaimed and breaks question intonation, so the text is sent as written.
+23. **Offline caches bumped to v2** so phones drop the old Amany clips; "Download all audio" now also deletes
+    cached clips the app no longer uses.
+24. **"Sounds like" spelling is generated, not hand-written**: `src/phonetic.js` turns each transliteration into
+    plain syllables with the stress rule from the doc (acute accents in the transliteration override it).
+    Short prefixes (el-, bil-, la-) never take stress; bare w-/b- stay attached with a dash. ʾ and ʿ both
+    show as ', ḥ as h, emphatics as plain letters; the transliteration line keeps the precise form. It is
+    a guide, and the Sounds page key says to trust the audio when they disagree.
+25. **Phone layout breakpoint at 760px**: below it, bottom tab bar with Learn/Speak/Quiz/Saved/More (Sounds,
+    Grammar, Search, Settings move into More, Search also in the header); above it, the original top nav.
+    Topic intros fold into "About this topic" on phones (open by default on wide screens).
+26. **Listen to all on phones** keeps the screen on (Wake Lock) and shows lock-screen controls (Media Session),
+    because a sleeping screen would pause the gaps between clips.

@@ -55,7 +55,14 @@ export const DEFAULT_SETTINGS = {
   hideEnglish: false, // self-test: meanings blurred until tapped
   theme: "auto", // auto | light | dark
   playReplies: true, // "Play all" also plays the first reply
+  showPhonetic: true, // "sounds like" line: MAR-ha-ba
+  haptics: true, // short vibration on quiz answers (phones)
 };
+
+/** Read settings outside React (haptics, audio). */
+export function readSettings() {
+  return { ...DEFAULT_SETTINGS, ...read("ll-settings", {}) };
+}
 
 export function useSettings() {
   const [stored, setStored] = useStored("ll-settings", DEFAULT_SETTINGS);
@@ -79,6 +86,22 @@ export function useLearned() {
     [setLearned]
   );
   return { learned: set, isLearned: (k) => set.has(k), mark, reset: () => setLearned([]) };
+}
+
+/** Clips the learner reported as sounding wrong, to send back for fixing. Stored as {ar, translit, en}. */
+export function useAudioFlags() {
+  const [flags, setFlags] = useStored("ll-audio-flags", []);
+  const isFlagged = (ar) => flags.some((f) => f.ar === ar);
+  const toggle = useCallback(
+    (entry) => setFlags((f) => (f.some((x) => x.ar === entry.ar) ? f.filter((x) => x.ar !== entry.ar) : [...f, entry])),
+    [setFlags]
+  );
+  return { flags, isFlagged, toggle, clear: () => setFlags([]) };
+}
+
+/** Short vibration on phones that support it (respects the setting). */
+export function buzz(pattern) {
+  if (readSettings().haptics && navigator.vibrate) navigator.vibrate(pattern);
 }
 
 /** Minimal hash router: "#/c/greetings" → ["c", "greetings"]. */

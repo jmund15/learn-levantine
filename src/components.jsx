@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { play, usePlayer } from "./audio.js";
 import { grammarById } from "./data.js";
-import { useFavorites, useLearned, useSettings } from "./store.js";
+import { phonetic } from "./phonetic.js";
+import { useAudioFlags, useFavorites, useLearned, useSettings } from "./store.js";
 
 /** Normal + slow play buttons for one Arabic string. Lights up while that string is playing. */
-export function AudioButtons({ ar, small }) {
+export function AudioButtons({ ar, small, stack }) {
   const { playingText } = usePlayer();
   if (!ar) return null;
   const active = playingText === ar.trim();
   const cls = (small ? "audio-btn small" : "audio-btn") + (active ? " playing" : "");
   return (
-    <span className="audio-pair">
+    <span className={"audio-pair" + (stack ? " stack" : "")}>
       <button
         type="button"
         className={cls}
@@ -50,6 +51,19 @@ export function Arabic({ children }) {
   );
 }
 
+/** "Sounds like" spelling (MAR-ha-ba), stressed syllable in bold capitals. Hidden by the setting. */
+export function Phonetic({ translit, inline }) {
+  const [settings] = useSettings();
+  const text = settings.showPhonetic ? phonetic(translit) : null;
+  if (!text) return null;
+  const Tag = inline ? "span" : "div";
+  return (
+    <Tag className="phon" title="Sounds like (stressed syllable in capitals)" data-testid="phonetic">
+      {text.split(/('?[A-Z][A-Z']*)/).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part))}
+    </Tag>
+  );
+}
+
 /** English meaning; blurred until tapped when "hide meanings" is on. */
 export function Meaning({ children, className = "en" }) {
   const [settings] = useSettings();
@@ -79,6 +93,7 @@ export function Line({ translit, ar, en, label, contrast }) {
       <div className="line-text">
         {label && <span className="tag">{label}</span>}
         <span className="translit">{translit}</span> <Arabic>{ar}</Arabic>
+        <Phonetic translit={translit} />
         {en && <Meaning>{en}</Meaning>}
       </div>
     </div>
@@ -198,7 +213,7 @@ export function PhraseCard({ item, showCategory }) {
   return (
     <article ref={ref} className={"card" + (open ? " open" : "") + (active ? " active" : "")} data-testid="phrase">
       <div className="card-main">
-        <AudioButtons ar={item.ar} />
+        <AudioButtons ar={item.ar} stack />
         <div className="card-text" onClick={() => setOpen((o) => !o)}>
           {showCategory && <div className="crumb">{item.catTitle}</div>}
           <div className="card-head">
@@ -210,6 +225,7 @@ export function PhraseCard({ item, showCategory }) {
               </span>
             )}
           </div>
+          <Phonetic translit={item.translit} />
           <Meaning>{item.en}</Meaning>
           {!open && item.replies?.length > 0 && (
             <div className="reply-hint">↩ {item.replies.map((r) => r.translit).join(" · ")}</div>
@@ -306,8 +322,26 @@ export function PhraseCard({ item, showCategory }) {
               </button>
             </div>
           </div>
+          <FlagAudio item={item} />
         </div>
       )}
     </article>
+  );
+}
+
+/** "Audio sounds wrong" toggle: collects clips to report (Settings → Audio problems). */
+export function FlagAudio({ item }) {
+  const { isFlagged, toggle } = useAudioFlags();
+  const on = isFlagged(item.ar);
+  return (
+    <button
+      type="button"
+      className={"linklike flag" + (on ? " on" : "")}
+      aria-pressed={on}
+      data-testid="flag-audio"
+      onClick={() => toggle({ ar: item.ar, translit: item.translit, en: item.en })}
+    >
+      {on ? "🚩 Reported as sounding wrong (tap to undo)" : "🚩 Audio sounds wrong?"}
+    </button>
   );
 }

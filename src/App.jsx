@@ -1,17 +1,22 @@
 import { useEffect, useState } from "react";
+import { stopAll, usePlayer } from "./audio.js";
+import { translitByAr } from "./data.js";
 import { Practice, Quiz } from "./quiz.jsx";
 import { useRoute, useSettings } from "./store.js";
-import { Category, Favorites, Grammar, Home, NotFound, Search, Settings, Sounds } from "./views.jsx";
+import { Category, Favorites, Grammar, Home, More, NotFound, Search, Settings, Sounds } from "./views.jsx";
 
+// Phones show the "primary" tabs in a bottom bar plus "More"; wide screens show every tab at the top.
+const MORE_PAGES = ["sounds", "grammar", "search", "settings", "more"];
 const NAV = [
-  { href: "#/", label: "Learn", icon: "📚", match: (r) => !r[0] || r[0] === "c" },
+  { href: "#/", label: "Learn", icon: "📚", primary: true, match: (r) => !r[0] || r[0] === "c" },
+  { href: "#/practice", label: "Speak", icon: "🗣️", primary: true, match: (r) => r[0] === "practice" },
+  { href: "#/quiz", label: "Quiz", icon: "🎯", primary: true, match: (r) => r[0] === "quiz" },
+  { href: "#/favorites", label: "Saved", icon: "★", primary: true, match: (r) => r[0] === "favorites" },
   { href: "#/sounds", label: "Sounds", icon: "👂", match: (r) => r[0] === "sounds" },
   { href: "#/grammar", label: "Grammar", icon: "📐", match: (r) => r[0] === "grammar" },
-  { href: "#/practice", label: "Speak", icon: "🗣️", match: (r) => r[0] === "practice" },
-  { href: "#/quiz", label: "Quiz", icon: "🎯", match: (r) => r[0] === "quiz" },
-  { href: "#/favorites", label: "Saved", icon: "★", match: (r) => r[0] === "favorites" },
   { href: "#/search", label: "Search", icon: "🔍", match: (r) => r[0] === "search" },
   { href: "#/settings", label: "Settings", icon: "⚙️", match: (r) => r[0] === "settings" },
+  { href: "#/more", label: "More", icon: "☰", phoneOnly: true, match: (r) => MORE_PAGES.includes(r[0]) },
 ];
 
 function View({ route }) {
@@ -35,6 +40,8 @@ function View({ route }) {
       return <Search />;
     case "settings":
       return <Settings />;
+    case "more":
+      return <More />;
     default:
       return <NotFound />;
   }
@@ -74,6 +81,21 @@ function useOnline() {
   return online;
 }
 
+/** Floating bar while "Listen to all" runs, so it can be stopped from anywhere on a long page. */
+function NowPlaying() {
+  const { playingText, sequencing } = usePlayer();
+  if (!sequencing) return null;
+  return (
+    <div className="now-playing" role="status" data-testid="now-playing">
+      <span className="np-dot" aria-hidden="true" />
+      <span className="np-text">{(playingText && translitByAr.get(playingText)) || "Listening…"}</span>
+      <button type="button" className="btn small rec-on" onClick={stopAll} data-testid="np-stop">
+        ⏹ Stop
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
   const route = useRoute();
   const [settings, update] = useSettings();
@@ -94,6 +116,9 @@ export default function App() {
               Offline
             </span>
           )}
+          <a href="#/search" className="icon-btn phone-only" aria-label="Search" title="Search" data-testid="header-search">
+            🔍
+          </a>
           <label className="toggle" title="Show Arabic script next to the transliteration">
             <input
               type="checkbox"
@@ -119,7 +144,9 @@ export default function App() {
           <a
             key={n.href}
             href={n.href}
-            className={n.match(route) ? "active" : ""}
+            className={[n.match(route) ? "active" : "", n.primary ? "" : n.phoneOnly ? "phone-only" : "secondary"]
+              .filter(Boolean)
+              .join(" ")}
             data-testid={`nav-${n.label}`}
             aria-label={n.label}
           >
@@ -133,6 +160,7 @@ export default function App() {
       <main className="main">
         <View route={route} />
       </main>
+      <NowPlaying />
       <footer className="footer">
         Damascene Syrian Arabic (Shāmi) · audio by Microsoft neural TTS (ar-SY) · for travelers, not a substitute for
         current travel advice.
