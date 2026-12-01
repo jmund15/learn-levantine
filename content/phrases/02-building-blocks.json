@@ -21,34 +21,62 @@
           "ar": "بَدّي",
           "en": "I want",
           "note": "Also beddi or biddi.",
-          "grammar": ["pseudo-verbs"]
+          "grammar": [
+            "pseudo-verbs"
+          ]
         },
         {
           "id": "baddak",
           "translit": "baddak?",
           "ar": "بَدَّك؟",
           "en": "Do you want? (to a man)",
-          "alt": [{ "label": "to a woman", "translit": "baddik?", "ar": "بَدِّك؟" }],
-          "breakdown": [
-            { "translit": "badd-", "en": "want" },
-            { "translit": "-ak", "en": "you (m)" }
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "baddik?",
+              "ar": "بَدِّك؟"
+            }
           ],
-          "grammar": ["pseudo-verbs", "addressing"]
+          "breakdown": [
+            {
+              "translit": "badd-",
+              "en": "want"
+            },
+            {
+              "translit": "-ak",
+              "en": "you (m)"
+            }
+          ],
+          "grammar": [
+            "pseudo-verbs",
+            "addressing"
+          ]
         },
         {
           "id": "andi",
           "translit": "ʿandi",
           "ar": "عِنْدي",
           "en": "I have (in general)",
-          "grammar": ["pseudo-verbs"]
+          "grammar": [
+            "pseudo-verbs"
+          ]
         },
         {
           "id": "andak",
           "translit": "ʿandak?",
           "ar": "عِنْدَك؟",
           "en": "Do you have? (to a man)",
-          "alt": [{ "label": "to a woman", "translit": "ʿandik?", "ar": "عِنْدِك؟" }],
-          "grammar": ["pseudo-verbs", "addressing"]
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "ʿandik?",
+              "ar": "عِنْدِك؟"
+            }
+          ],
+          "grammar": [
+            "pseudo-verbs",
+            "addressing"
+          ]
         },
         {
           "id": "mai",
@@ -56,7 +84,9 @@
           "ar": "مَعي",
           "en": "I have (on me, right now)",
           "note": "For cash, a passport or change you are carrying.",
-          "grammar": ["pseudo-verbs"]
+          "grammar": [
+            "pseudo-verbs"
+          ]
         },
         {
           "id": "fi",
@@ -64,7 +94,9 @@
           "ar": "في",
           "en": "There is / there are; Is there…?",
           "note": "Invariable. Raise your voice at the end to make it a question: fī…?",
-          "grammar": ["pseudo-verbs"]
+          "grammar": [
+            "pseudo-verbs"
+          ]
         }
       ]
     },
@@ -77,21 +109,27 @@
           "translit": "baḥki",
           "ar": "بَحْكي",
           "en": "I speak",
-          "grammar": ["verb-tenses"]
+          "grammar": [
+            "verb-tenses"
+          ]
         },
         {
           "id": "baref",
           "translit": "baʿref",
           "ar": "بَعْرِف",
           "en": "I know",
-          "grammar": ["verb-tenses"]
+          "grammar": [
+            "verb-tenses"
+          ]
         },
         {
           "id": "biruh",
           "translit": "birūḥ",
           "ar": "بيروح",
           "en": "It goes / he goes",
-          "grammar": ["verb-tenses"]
+          "grammar": [
+            "verb-tenses"
+          ]
         },
         {
           "id": "am-beshrab",
@@ -99,10 +137,20 @@
           "ar": "عَم بِشْرَب",
           "en": "I'm drinking (right now)",
           "breakdown": [
-            { "translit": "ʿam", "ar": "عَم", "en": "(right now)" },
-            { "translit": "beshrab", "ar": "بِشْرَب", "en": "I drink" }
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "beshrab",
+              "ar": "بِشْرَب",
+              "en": "I drink"
+            }
           ],
-          "grammar": ["verb-tenses"]
+          "grammar": [
+            "verb-tenses"
+          ]
         },
         {
           "id": "am-temel",
@@ -111,10 +159,20 @@
           "en": "You're doing (right now)",
           "note": "ʿam can also go straight onto the verb without b-.",
           "breakdown": [
-            { "translit": "ʿam", "ar": "عَم", "en": "(right now)" },
-            { "translit": "teʿmel", "ar": "تِعْمِل", "en": "you do" }
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "teʿmel",
+              "ar": "تِعْمِل",
+              "en": "you do"
+            }
           ],
-          "grammar": ["verb-tenses"]
+          "grammar": [
+            "verb-tenses"
+          ]
         },
         {
           "id": "rah-ruh",
@@ -123,10 +181,21 @@
           "en": "I will go",
           "note": "In fast speech raḥ shortens to ra or ḥa.",
           "breakdown": [
-            { "translit": "raḥ", "ar": "رَح", "en": "will" },
-            { "translit": "rūḥ", "ar": "روح", "en": "I go" }
+            {
+              "translit": "raḥ",
+              "ar": "رَح",
+              "en": "will"
+            },
+            {
+              "translit": "rūḥ",
+              "ar": "روح",
+              "en": "I go"
+            }
           ],
-          "grammar": ["verb-tenses", "drop-b"]
+          "grammar": [
+            "verb-tenses",
+            "drop-b"
+          ]
         },
         {
           "id": "baddi-ruh",
@@ -135,24 +204,39 @@
           "en": "I want to go",
           "note": "Never baddi brūḥ: the verb loses its b- after baddi.",
           "breakdown": [
-            { "translit": "baddi", "ar": "بَدّي", "en": "I want" },
-            { "translit": "rūḥ", "ar": "روح", "en": "(to) go" }
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "rūḥ",
+              "ar": "روح",
+              "en": "(to) go"
+            }
           ],
-          "grammar": ["drop-b", "pseudo-verbs"]
+          "grammar": [
+            "drop-b",
+            "pseudo-verbs"
+          ]
         },
         {
           "id": "lazem",
           "translit": "lāzem",
           "ar": "لازِم",
           "en": "Must / need to",
-          "grammar": ["drop-b"]
+          "grammar": [
+            "drop-b"
+          ]
         },
         {
           "id": "mumkin",
           "translit": "mumkin",
           "ar": "مُمْكِن",
           "en": "Possible / may I? / could you?",
-          "grammar": ["drop-b"]
+          "grammar": [
+            "drop-b"
+          ]
         }
       ]
     },
@@ -166,10 +250,20 @@
           "ar": "ما بَعْرِف",
           "en": "I don't know",
           "breakdown": [
-            { "translit": "mā", "ar": "ما", "en": "not" },
-            { "translit": "baʿref", "ar": "بَعْرِف", "en": "I know" }
+            {
+              "translit": "mā",
+              "ar": "ما",
+              "en": "not"
+            },
+            {
+              "translit": "baʿref",
+              "ar": "بَعْرِف",
+              "en": "I know"
+            }
           ],
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "ma-baddi",
@@ -177,67 +271,99 @@
           "ar": "ما بَدّي",
           "en": "I don't want",
           "breakdown": [
-            { "translit": "mā", "ar": "ما", "en": "not" },
-            { "translit": "baddi", "ar": "بَدّي", "en": "I want" }
+            {
+              "translit": "mā",
+              "ar": "ما",
+              "en": "not"
+            },
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            }
           ],
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "ma-fi",
           "translit": "mā fī",
           "ar": "ما في",
           "en": "There isn't / there aren't",
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "ma-mai",
           "translit": "mā maʿi",
           "ar": "ما مَعي",
           "en": "I don't have it on me",
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "ma-fhemt",
           "translit": "mā fhemt",
           "ar": "ما فْهِمْت",
           "en": "I didn't understand",
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "mu-mnih",
           "translit": "mū mnīḥ",
           "ar": "مو منيح",
           "en": "Not good",
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "mu-ghali",
           "translit": "mū ghāli",
           "ar": "مو غالي",
           "en": "Not expensive",
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "mu-ktir",
           "translit": "mū ktīr",
           "ar": "مو كْتير",
           "en": "Not very / not much",
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "mu-hon",
           "translit": "mū hōn",
           "ar": "مو هون",
           "en": "Not here",
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "ma-tinsa",
           "translit": "mā tinsa",
           "ar": "ما تِنْسى",
           "en": "Don't forget",
-          "alt": [{ "label": "also", "translit": "lā tinsa", "ar": "لا تِنْسى" }],
-          "grammar": ["negative-imperative"]
+          "alt": [
+            {
+              "label": "also",
+              "translit": "lā tinsa",
+              "ar": "لا تِنْسى"
+            }
+          ],
+          "grammar": [
+            "negative-imperative"
+          ]
         }
       ]
     },
@@ -250,24 +376,56 @@
           "translit": "ana mnīḥ",
           "ar": "أنا منيح",
           "en": "I'm well (male speaker)",
-          "alt": [{ "label": "female speaker", "translit": "ana mnīḥa", "ar": "أنا منيحة" }],
-          "breakdown": [
-            { "translit": "ana", "ar": "أنا", "en": "I" },
-            { "translit": "mnīḥ", "ar": "منيح", "en": "good, well" }
+          "alt": [
+            {
+              "label": "female speaker",
+              "translit": "ana mnīḥa",
+              "ar": "أنا منيحة"
+            }
           ],
-          "grammar": ["speaker-gender"]
+          "breakdown": [
+            {
+              "translit": "ana",
+              "ar": "أنا",
+              "en": "I"
+            },
+            {
+              "translit": "mnīḥ",
+              "ar": "منيح",
+              "en": "good, well"
+            }
+          ],
+          "grammar": [
+            "speaker-gender"
+          ]
         },
         {
           "id": "ana-juan",
           "translit": "ana jūʿān",
           "ar": "أنا جوعان",
           "en": "I'm hungry (male speaker)",
-          "alt": [{ "label": "female speaker", "translit": "ana jūʿāne", "ar": "أنا جوعانة" }],
-          "breakdown": [
-            { "translit": "ana", "ar": "أنا", "en": "I" },
-            { "translit": "jūʿān", "ar": "جوعان", "en": "hungry" }
+          "alt": [
+            {
+              "label": "female speaker",
+              "translit": "ana jūʿāne",
+              "ar": "أنا جوعانة"
+            }
           ],
-          "grammar": ["speaker-gender"]
+          "breakdown": [
+            {
+              "translit": "ana",
+              "ar": "أنا",
+              "en": "I"
+            },
+            {
+              "translit": "jūʿān",
+              "ar": "جوعان",
+              "en": "hungry"
+            }
+          ],
+          "grammar": [
+            "speaker-gender"
+          ]
         }
       ]
     }

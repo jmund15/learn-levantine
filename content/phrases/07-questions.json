@@ -1,0 +1,863 @@
+{
+  "id": "questions",
+  "order": 7,
+  "title": "Questions",
+  "icon": "❓",
+  "blurb": "What, where, how much, when, who, and asking for help.",
+  "intro": "Syrian questions put the question word at the front. Yes/no questions need no starter word: say the statement and raise your voice at the end. Avoid the textbook hal, which sounds rhetorical in everyday speech. wēn (where) and kīf (how) take pronoun endings directly: wēnak? (where are you?), kīfak? (how are you?).",
+  "tips": [
+    "In Aleppo, shū becomes ēsh and ʾaddēsh becomes shʾadd.",
+    "kam (how many) takes a singular noun: kam sāʿa?, not kam sāʿāt?"
+  ],
+  "sections": [
+    {
+      "title": "What?",
+      "items": [
+        {
+          "id": "shu",
+          "translit": "Shū?",
+          "ar": "شو؟",
+          "en": "What?",
+          "note": "Aleppo: ēsh?",
+          "grammar": [
+            "questions"
+          ]
+        },
+        {
+          "id": "shu-had",
+          "translit": "Shū hād?",
+          "ar": "شو هاد؟",
+          "en": "What is this?",
+          "breakdown": [
+            {
+              "translit": "shū",
+              "ar": "شو",
+              "en": "what"
+            },
+            {
+              "translit": "hād",
+              "ar": "هاد",
+              "en": "this"
+            }
+          ]
+        },
+        {
+          "id": "shu-ismak",
+          "translit": "Shū ismak?",
+          "ar": "شو اسْمَك؟",
+          "en": "What's your name? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Shū ismik?",
+              "ar": "شو اسْمِك؟"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "shū",
+              "ar": "شو",
+              "en": "what"
+            },
+            {
+              "translit": "ism-",
+              "en": "name"
+            },
+            {
+              "translit": "-ak",
+              "en": "your (m)"
+            }
+          ],
+          "grammar": [
+            "addressing"
+          ]
+        },
+        {
+          "id": "shu-am-tamel",
+          "translit": "Shū ʿam taʿmel?",
+          "ar": "شو عَم تَعْمِل؟",
+          "en": "What are you doing?",
+          "breakdown": [
+            {
+              "translit": "shū",
+              "ar": "شو",
+              "en": "what"
+            },
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "taʿmel",
+              "ar": "تَعْمِل",
+              "en": "you do"
+            }
+          ],
+          "grammar": [
+            "verb-tenses"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Where?",
+      "items": [
+        {
+          "id": "wen",
+          "translit": "Wēn?",
+          "ar": "وين؟",
+          "en": "Where?"
+        },
+        {
+          "id": "la-wen",
+          "translit": "La-wēn?",
+          "ar": "لَوين؟",
+          "en": "Where to?"
+        },
+        {
+          "id": "mnen",
+          "translit": "Mnēn?",
+          "ar": "مْنين؟",
+          "en": "Where from?"
+        },
+        {
+          "id": "wen-el-hammam",
+          "translit": "Wēn el-ḥammām?",
+          "ar": "وين الحَمّام؟",
+          "en": "Where is the bathroom?",
+          "breakdown": [
+            {
+              "translit": "wēn",
+              "ar": "وين",
+              "en": "where"
+            },
+            {
+              "translit": "el-ḥammām",
+              "ar": "الحَمّام",
+              "en": "the bathroom"
+            }
+          ]
+        },
+        {
+          "id": "wen-el-funduq",
+          "translit": "Wēn el-funduq?",
+          "ar": "وين الفُنْدُق؟",
+          "en": "Where is the hotel?",
+          "breakdown": [
+            {
+              "translit": "wēn",
+              "ar": "وين",
+              "en": "where"
+            },
+            {
+              "translit": "el-funduq",
+              "ar": "الفُنْدُق",
+              "en": "the hotel"
+            }
+          ]
+        },
+        {
+          "id": "enta-mnen",
+          "translit": "Enta mnēn?",
+          "ar": "إنْتَ مْنين؟",
+          "en": "Where are you from? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Enti mnēn?",
+              "ar": "إنْتي مْنين؟"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "enta",
+              "ar": "إنْتَ",
+              "en": "you (m)"
+            },
+            {
+              "translit": "mnēn",
+              "ar": "مْنين",
+              "en": "from where"
+            }
+          ]
+        },
+        {
+          "id": "wenak",
+          "translit": "Wēnak?",
+          "ar": "وينَك؟",
+          "en": "Where are you? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Wēnik?",
+              "ar": "وينِك؟"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "wēn",
+              "ar": "وين",
+              "en": "where"
+            },
+            {
+              "translit": "-ak",
+              "en": "you (m)"
+            }
+          ],
+          "grammar": [
+            "addressing",
+            "questions"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "How much? How many?",
+      "items": [
+        {
+          "id": "addesh",
+          "translit": "ʾAddēsh?",
+          "ar": "أدّيش؟",
+          "en": "How much?",
+          "note": "Aleppo: shʾadd? Textbook kam, Egyptian bikam."
+        },
+        {
+          "id": "addesh-hada",
+          "translit": "ʾAddēsh hāda?",
+          "ar": "أدّيش هادا؟",
+          "en": "How much is this?",
+          "alt": [
+            {
+              "label": "also",
+              "translit": "Bi-ʾaddēsh hāda?",
+              "ar": "بِأدّيش هادا؟"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "ʾaddēsh",
+              "ar": "أدّيش",
+              "en": "how much"
+            },
+            {
+              "translit": "hāda",
+              "ar": "هادا",
+              "en": "this"
+            }
+          ]
+        },
+        {
+          "id": "addesh-es-saa",
+          "translit": "ʾAddēsh es-sāʿa?",
+          "ar": "أدّيش السّاعة؟",
+          "en": "What time is it?",
+          "breakdown": [
+            {
+              "translit": "ʾaddēsh",
+              "ar": "أدّيش",
+              "en": "how much"
+            },
+            {
+              "translit": "es-sāʿa",
+              "ar": "السّاعة",
+              "en": "the hour"
+            }
+          ]
+        },
+        {
+          "id": "kam",
+          "translit": "Kam?",
+          "ar": "كَم؟",
+          "en": "How many? (takes a singular noun)",
+          "grammar": [
+            "questions"
+          ]
+        },
+        {
+          "id": "kam-walad",
+          "translit": "Kam walad ʿandak?",
+          "ar": "كَم وَلَد عِنْدَك؟",
+          "en": "How many children do you have?",
+          "breakdown": [
+            {
+              "translit": "kam",
+              "ar": "كَم",
+              "en": "how many"
+            },
+            {
+              "translit": "walad",
+              "ar": "وَلَد",
+              "en": "child"
+            },
+            {
+              "translit": "ʿandak",
+              "ar": "عِنْدَك",
+              "en": "you have"
+            }
+          ]
+        },
+        {
+          "id": "kam-saa",
+          "translit": "Kam sāʿa?",
+          "ar": "كَم ساعة؟",
+          "en": "How many hours?",
+          "breakdown": [
+            {
+              "translit": "kam",
+              "ar": "كَم",
+              "en": "how many"
+            },
+            {
+              "translit": "sāʿa",
+              "ar": "ساعة",
+              "en": "hour"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "How? When? Why? Who? Which?",
+      "items": [
+        {
+          "id": "kif",
+          "translit": "Kīf?",
+          "ar": "كيف؟",
+          "en": "How?",
+          "alt": [
+            {
+              "label": "also",
+              "translit": "Shlōn?",
+              "ar": "شْلون؟"
+            }
+          ]
+        },
+        {
+          "id": "kif-fini-ruh",
+          "translit": "Kīf fīni rūḥ ʿala es-sūʾ?",
+          "ar": "كيف فيني روح عَالسّوء؟",
+          "en": "How can I get to the market?",
+          "note": "Swap in any place after ʿala.",
+          "breakdown": [
+            {
+              "translit": "kīf",
+              "ar": "كيف",
+              "en": "how"
+            },
+            {
+              "translit": "fīni",
+              "ar": "فيني",
+              "en": "I can"
+            },
+            {
+              "translit": "rūḥ",
+              "ar": "روح",
+              "en": "go"
+            },
+            {
+              "translit": "ʿala es-sūʾ",
+              "ar": "عَالسّوء",
+              "en": "to the market"
+            }
+          ],
+          "grammar": [
+            "can",
+            "drop-b"
+          ]
+        },
+        {
+          "id": "emta",
+          "translit": "Ēmta?",
+          "ar": "إيمْتى؟",
+          "en": "When?"
+        },
+        {
+          "id": "emta-el-hafle",
+          "translit": "Ēmta el-ḥafle?",
+          "ar": "إيمْتى الحَفْلة؟",
+          "en": "When is the party?",
+          "breakdown": [
+            {
+              "translit": "ēmta",
+              "ar": "إيمْتى",
+              "en": "when"
+            },
+            {
+              "translit": "el-ḥafle",
+              "ar": "الحَفْلة",
+              "en": "the party"
+            }
+          ]
+        },
+        {
+          "id": "lesh",
+          "translit": "Lēsh?",
+          "ar": "ليش؟",
+          "en": "Why?"
+        },
+        {
+          "id": "min",
+          "translit": "Mīn?",
+          "ar": "مين؟",
+          "en": "Who?"
+        },
+        {
+          "id": "min-hada",
+          "translit": "Mīn hāda?",
+          "ar": "مين هادا؟",
+          "en": "Who is that?",
+          "breakdown": [
+            {
+              "translit": "mīn",
+              "ar": "مين",
+              "en": "who"
+            },
+            {
+              "translit": "hāda",
+              "ar": "هادا",
+              "en": "this / that (m)"
+            }
+          ]
+        },
+        {
+          "id": "ayy",
+          "translit": "Ayy?",
+          "ar": "أيّ؟",
+          "en": "Which?",
+          "alt": [
+            {
+              "label": "also",
+              "translit": "Anu?",
+              "ar": "أنو؟"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Language trouble",
+      "items": [
+        {
+          "id": "btehki-inglizi",
+          "translit": "Bteḥki inglīzi?",
+          "ar": "بْتِحْكي إنْكْليزي؟",
+          "en": "Do you speak English?",
+          "breakdown": [
+            {
+              "translit": "bteḥki",
+              "ar": "بْتِحْكي",
+              "en": "you speak"
+            },
+            {
+              "translit": "inglīzi",
+              "ar": "إنْكْليزي",
+              "en": "English"
+            }
+          ]
+        },
+        {
+          "id": "byahki-hada",
+          "translit": "Byaḥki ḥada hōn inglīzi?",
+          "ar": "بْيِحْكي حَدا هون إنْكْليزي؟",
+          "en": "Does anyone here speak English?",
+          "breakdown": [
+            {
+              "translit": "byaḥki",
+              "ar": "بْيِحْكي",
+              "en": "speaks"
+            },
+            {
+              "translit": "ḥada",
+              "ar": "حَدا",
+              "en": "anyone"
+            },
+            {
+              "translit": "hōn",
+              "ar": "هون",
+              "en": "here"
+            },
+            {
+              "translit": "inglīzi",
+              "ar": "إنْكْليزي",
+              "en": "English"
+            }
+          ]
+        },
+        {
+          "id": "ma-bahki-arabi",
+          "translit": "Mā baḥki ʿarabi",
+          "ar": "ما بَحْكي عَرَبي",
+          "en": "I don't speak Arabic",
+          "breakdown": [
+            {
+              "translit": "mā",
+              "ar": "ما",
+              "en": "not"
+            },
+            {
+              "translit": "baḥki",
+              "ar": "بَحْكي",
+              "en": "I speak"
+            },
+            {
+              "translit": "ʿarabi",
+              "ar": "عَرَبي",
+              "en": "Arabic"
+            }
+          ],
+          "grammar": [
+            "negation"
+          ]
+        },
+        {
+          "id": "bahki-arabi-shwayy",
+          "translit": "Baḥki ʿarabi shwayy",
+          "ar": "بَحْكي عَرَبي شْوَيّ",
+          "en": "I speak a little Arabic",
+          "breakdown": [
+            {
+              "translit": "baḥki",
+              "ar": "بَحْكي",
+              "en": "I speak"
+            },
+            {
+              "translit": "ʿarabi",
+              "ar": "عَرَبي",
+              "en": "Arabic"
+            },
+            {
+              "translit": "shwayy",
+              "ar": "شْوَيّ",
+              "en": "a little"
+            }
+          ]
+        },
+        {
+          "id": "ma-bifham",
+          "translit": "Mā bifham",
+          "ar": "ما بِفْهَم",
+          "en": "I don't understand",
+          "grammar": [
+            "negation"
+          ]
+        },
+        {
+          "id": "ma-fhemt",
+          "translit": "Mā fhemt",
+          "ar": "ما فْهِمْت",
+          "en": "I didn't understand",
+          "grammar": [
+            "negation"
+          ]
+        },
+        {
+          "id": "id-marra-tanye",
+          "translit": "Law samaḥt, ʿīd marra tānye",
+          "ar": "لَو سَمَحْت، عيد مَرّة تانْية",
+          "en": "Please say that again",
+          "breakdown": [
+            {
+              "translit": "law samaḥt",
+              "ar": "لَو سَمَحْت",
+              "en": "please"
+            },
+            {
+              "translit": "ʿīd",
+              "ar": "عيد",
+              "en": "repeat"
+            },
+            {
+              "translit": "marra",
+              "ar": "مَرّة",
+              "en": "time"
+            },
+            {
+              "translit": "tānye",
+              "ar": "تانْية",
+              "en": "another"
+            }
+          ]
+        },
+        {
+          "id": "shwayy-shwayy-please",
+          "translit": "Shwayy shwayy, law samaḥt",
+          "ar": "شْوَيّ شْوَيّ، لَو سَمَحْت",
+          "en": "Slowly, please",
+          "breakdown": [
+            {
+              "translit": "shwayy shwayy",
+              "ar": "شْوَيّ شْوَيّ",
+              "en": "slowly"
+            },
+            {
+              "translit": "law samaḥt",
+              "ar": "لَو سَمَحْت",
+              "en": "please"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Asking for help",
+      "items": [
+        {
+          "id": "mumkin-tsaedni",
+          "translit": "Mumkin tsāʿedni?",
+          "ar": "مُمْكِن تْساعِدْني؟",
+          "en": "Can you help me? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Mumkin tsāʿdīni?",
+              "ar": "مُمْكِن تْساعْديني؟"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "mumkin",
+              "ar": "مُمْكِن",
+              "en": "possible"
+            },
+            {
+              "translit": "tsāʿed-",
+              "en": "you help"
+            },
+            {
+              "translit": "-ni",
+              "en": "me"
+            }
+          ],
+          "grammar": [
+            "drop-b",
+            "addressing"
+          ]
+        },
+        {
+          "id": "fik-tsaedni",
+          "translit": "Fīk tsāʿedni?",
+          "ar": "فيك تْساعِدْني؟",
+          "en": "Can you help me? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Fīki tsāʿdīni?",
+              "ar": "فيكي تْساعْديني؟"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "fīk",
+              "ar": "فيك",
+              "en": "you can"
+            },
+            {
+              "translit": "tsāʿedni",
+              "ar": "تْساعِدْني",
+              "en": "help me"
+            }
+          ],
+          "grammar": [
+            "addressing",
+            "can"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Learning as you go",
+      "note": "Lifelines for a learner: ask what words mean and how to say things.",
+      "items": [
+        {
+          "id": "kif-bitul",
+          "translit": "Kīf bitʾūl hāda bil-ʿarabi?",
+          "ar": "كيف بِتْأول هادا بِالعَرَبي؟",
+          "en": "How do you say this in Arabic? (point at it)",
+          "breakdown": [
+            {
+              "translit": "kīf",
+              "ar": "كيف",
+              "en": "how"
+            },
+            {
+              "translit": "bitʾūl",
+              "ar": "بِتْأول",
+              "en": "you say"
+            },
+            {
+              "translit": "hāda",
+              "ar": "هادا",
+              "en": "this"
+            },
+            {
+              "translit": "bil-ʿarabi",
+              "ar": "بِالعَرَبي",
+              "en": "in Arabic"
+            }
+          ]
+        },
+        {
+          "id": "shu-yani-hal-kilme",
+          "translit": "Shū yaʿni hal-kilme?",
+          "ar": "شو يَعْني هالكِلْمة؟",
+          "en": "What does this word mean?",
+          "breakdown": [
+            {
+              "translit": "shū",
+              "ar": "شو",
+              "en": "what"
+            },
+            {
+              "translit": "yaʿni",
+              "ar": "يَعْني",
+              "en": "means"
+            },
+            {
+              "translit": "hal-kilme",
+              "ar": "هالكِلْمة",
+              "en": "this word"
+            }
+          ]
+        },
+        {
+          "id": "shu-ult",
+          "translit": "Shū ʾult?",
+          "ar": "شو أُلْت؟",
+          "en": "What did you say?"
+        },
+        {
+          "id": "hek-sahh",
+          "translit": "Hēk ṣaḥḥ?",
+          "ar": "هيك صَحّ؟",
+          "en": "Is this right? (checking your Arabic)"
+        },
+        {
+          "id": "tektebli-yaha",
+          "translit": "Mumkin tektebli yāha?",
+          "ar": "مُمْكِن تِكْتِبْلي ياها؟",
+          "en": "Can you write it down for me?",
+          "grammar": [
+            "drop-b"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "More useful questions",
+      "items": [
+        {
+          "id": "shu-baddak",
+          "translit": "Shū baddak?",
+          "ar": "شو بَدَّك؟",
+          "en": "What would you like? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Shū baddik?",
+              "ar": "شو بَدِّك؟"
+            }
+          ],
+          "grammar": [
+            "pseudo-verbs"
+          ]
+        },
+        {
+          "id": "shu-sar",
+          "translit": "Shū ṣār?",
+          "ar": "شو صار؟",
+          "en": "What happened?"
+        },
+        {
+          "id": "fini-sawwer",
+          "translit": "Fīni ṣawwer?",
+          "ar": "فيني صَوِّر؟",
+          "en": "May I take a photo?",
+          "note": "Ask before photographing people or inside shops. Never photograph checkpoints, military sites or government buildings.",
+          "breakdown": [
+            {
+              "translit": "fīni",
+              "ar": "فيني",
+              "en": "I can"
+            },
+            {
+              "translit": "ṣawwer",
+              "ar": "صَوِّر",
+              "en": "take a photo"
+            }
+          ],
+          "grammar": [
+            "can"
+          ]
+        },
+        {
+          "id": "fini-fut",
+          "translit": "Fīni fūt?",
+          "ar": "فيني فوت؟",
+          "en": "May I come in?",
+          "breakdown": [
+            {
+              "translit": "fīni",
+              "ar": "فيني",
+              "en": "I can"
+            },
+            {
+              "translit": "fūt",
+              "ar": "فوت",
+              "en": "enter"
+            }
+          ],
+          "grammar": [
+            "can"
+          ]
+        },
+        {
+          "id": "fi-hammam-hon",
+          "translit": "Fī ḥammām hōn?",
+          "ar": "في حَمّام هون؟",
+          "en": "Is there a bathroom here?"
+        },
+        {
+          "id": "wen-fini-lai",
+          "translit": "Wēn fīni lāʾi ṣarrāf?",
+          "ar": "وين فيني لاأي صَرّاف؟",
+          "en": "Where can I find a money changer?",
+          "breakdown": [
+            {
+              "translit": "wēn",
+              "ar": "وين",
+              "en": "where"
+            },
+            {
+              "translit": "fīni",
+              "ar": "فيني",
+              "en": "I can"
+            },
+            {
+              "translit": "lāʾi",
+              "ar": "لاأي",
+              "en": "find"
+            },
+            {
+              "translit": "ṣarrāf",
+              "ar": "صَرّاف",
+              "en": "a money changer"
+            }
+          ],
+          "grammar": [
+            "can"
+          ]
+        },
+        {
+          "id": "addesh-lazem-edfa",
+          "translit": "ʾAddēsh lāzem edfaʿ?",
+          "ar": "أدّيش لازِم إدْفَع؟",
+          "en": "How much do I have to pay?",
+          "grammar": [
+            "drop-b"
+          ]
+        }
+      ]
+    }
+  ]
+}

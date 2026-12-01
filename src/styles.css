@@ -6,31 +6,31 @@
   --line: #e8dfd2;
   --accent: #2f6b4f; /* olive-green */
   --accent-soft: #e4efe8;
+  --on-accent: #ffffff;
   --rose: #b4405a; /* Damask rose */
   --rose-soft: #f7e3e8;
   --gold: #c08a2b;
   --good: #2f7d4a;
   --bad: #b23a3a;
   --radius: 14px;
-  color-scheme: light dark;
+  color-scheme: light;
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   line-height: 1.5;
 }
+/* Dark palette: used when the OS is dark (theme "auto") or when dark is chosen. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1b1815;
-    --panel: #25211d;
-    --ink: #f1ebe3;
-    --muted: #a99c90;
-    --line: #3a332c;
-    --accent: #6cbf93;
-    --accent-soft: #23372c;
-    --rose: #e07a92;
-    --rose-soft: #3b232a;
-    --gold: #e0b45a;
-    --good: #6cbf93;
-    --bad: #e07a7a;
+  :root:not([data-theme="light"]) {
+    --bg: #1b1815; --panel: #25211d; --ink: #f1ebe3; --muted: #a99c90; --line: #3a332c;
+    --accent: #6cbf93; --accent-soft: #23372c; --on-accent: #10201a;
+    --rose: #e07a92; --rose-soft: #3b232a; --gold: #e0b45a; --good: #6cbf93; --bad: #e07a7a;
+    color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1815; --panel: #25211d; --ink: #f1ebe3; --muted: #a99c90; --line: #3a332c;
+  --accent: #6cbf93; --accent-soft: #23372c; --on-accent: #10201a;
+  --rose: #e07a92; --rose-soft: #3b232a; --gold: #e0b45a; --good: #6cbf93; --bad: #e07a7a;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -68,8 +68,8 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.55rem 1rem; border-radius: 10px;
   border: 1px solid var(--line); background: var(--panel); color: var(--ink); text-decoration: none; cursor: pointer; font-weight: 500;
 }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .btn.primary { color: #10201a; } }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:disabled { opacity: 0.7; cursor: progress; }
 .btn.small { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
 
 .section-title { font-size: 1.05rem; margin: 1.6rem 0 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -153,7 +153,7 @@ button { font: inherit; color: inherit; }
 .grammar { scroll-margin-top: 4rem; }
 .summary { font-weight: 600; color: var(--accent); }
 .toc { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 1rem; }
-.toc a { font-size: 0.88rem; background: var(--panel); border: 1px solid var(--line); padding: 0.2rem 0.65rem; border-radius: 999px; text-decoration: none; }
+.toc a, .toc button { font-size: 0.88rem; background: var(--panel); border: 1px solid var(--line); padding: 0.2rem 0.65rem; border-radius: 999px; text-decoration: none; }
 .used-in summary { cursor: pointer; color: var(--muted); margin-top: 0.4rem; }
 .used-link { display: block; padding: 0.15rem 0; text-decoration: none; }
 .muted { color: var(--muted); }
@@ -180,7 +180,7 @@ table.compare { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 .prompt p { margin: 0; }
 .prompt-en { font-size: 1.35rem; font-weight: 600; text-align: center; }
 .prompt-say { font-size: 1.1rem; }
-.big-play { width: 4.5rem; height: 4.5rem; border-radius: 50%; border: none; background: var(--accent); color: #fff; font-size: 2rem; cursor: pointer; }
+.big-play { width: 4.5rem; height: 4.5rem; border-radius: 50%; border: none; background: var(--accent); color: var(--on-accent); font-size: 2rem; cursor: pointer; }
 .big-play.slow { width: 3rem; height: 3rem; font-size: 1.3rem; background: var(--accent-soft); }
 .options { display: grid; gap: 0.5rem; }
 .option {
@@ -200,13 +200,60 @@ table.compare { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 
 .segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0.3rem 0; }
 .segmented button { border: none; background: var(--panel); padding: 0.45rem 0.8rem; cursor: pointer; }
-.segmented button.on { background: var(--accent); color: #fff; }
+.segmented button.on { background: var(--accent); color: var(--on-accent); }
 .flash { text-align: center; padding: 2rem 1rem; }
 .flash .feedback-row { justify-content: center; }
 .reveal { margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
 .flash-actions { display: flex; gap: 0.6rem; justify-content: center; margin-top: 1rem; }
 
 .next-link { display: block; text-align: right; margin-top: 1.5rem; font-weight: 600; text-decoration: none; }
+
+/* --- Theme toggle, header --- */
+.top-actions { display: flex; align-items: center; gap: 0.6rem; }
+.icon-btn { background: var(--panel); border: 1px solid var(--line); border-radius: 50%; width: 2.2rem; height: 2.2rem; cursor: pointer; font-size: 1rem; }
+.offline-badge { font-size: 0.75rem; background: var(--gold); color: #1b1815; padding: 0.1rem 0.55rem; border-radius: 999px; font-weight: 600; }
+body { transition: background-color 0.2s, color 0.2s; }
+
+/* --- Playback state --- */
+.audio-btn.playing { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .audio-btn.playing { animation: none; } }
+.card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.section-head .section-title { margin-bottom: 0.6rem; }
+.rec-on { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+/* --- Self-test (hidden meanings) --- */
+.hidden-meaning { display: block; padding: 0; border: none; background: none; cursor: pointer; text-align: left; filter: blur(6px); user-select: none; color: var(--muted); }
+.hidden-meaning:hover, .hidden-meaning:focus-visible { filter: blur(4px); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* --- Progress & learned --- */
+.progress { display: inline-block; width: 100%; max-width: 160px; height: 5px; background: var(--line); border-radius: 999px; overflow: hidden; vertical-align: middle; }
+.tile .progress { max-width: none; margin-top: 0.3rem; }
+.progress-bar { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s; }
+.progress-label { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 180px; }
+.learned-badge { color: var(--good); font-weight: 700; }
+.btn.learned-on { border-color: var(--good); color: var(--good); }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.recorder { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.flash-rec { display: flex; justify-content: center; margin-top: 0.6rem; }
+.practice-opts { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 0.3rem 0; }
+.practice-opts .toggle { font-size: 0.9rem; }
+.today .card { border-color: var(--gold); }
+
+/* --- Settings --- */
+.setting { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.8rem 0 0; cursor: pointer; }
+.setting input { margin-top: 0.3rem; }
+.linklike { background: none; border: none; color: var(--bad); text-decoration: underline; cursor: pointer; padding: 0; }
+.shortcuts { margin: 0; padding-left: 1.2rem; }
+.shortcuts li { margin: 0.25rem 0; }
+kbd { font-family: inherit; font-size: 0.8em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 0.35em; background: var(--bg); }
+.opt-num { color: var(--muted); }
+.kbd-hint { text-align: center; }
+.small-text { font-size: 0.85rem; }
+.bad-text { color: var(--bad); }
+@media (hover: none) { .kbd-hint, .opt-num { display: none; } }
 
 @media (max-width: 560px) {
   .nav-label { display: none; }

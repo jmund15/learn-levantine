@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { play } from "./audio.js";
-import { AudioButtons, Arabic } from "./components.jsx";
+import { AudioButtons, Arabic, Recorder } from "./components.jsx";
 import { allItems, categories, categoryById, itemByKey, pick, shuffle, uniqueItems } from "./data.js";
-import { useFavorites, useStored } from "./store.js";
+import { useFavorites, useLearned, useStored } from "./store.js";
 
 const MODES = [
   { id: "listen", icon: "🎧", label: "Listening", desc: "Hear a phrase, pick its meaning." },
@@ -85,6 +85,20 @@ function makeQuestion(mode, scope) {
   };
 }
 
+/** Global keydown handler whose logic can change every render. Ignores typing in form fields. */
+function useKeys() {
+  const handler = useRef(null);
+  useEffect(() => {
+    const on = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName)) return;
+      handler.current?.(e);
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, []);
+  return handler;
+}
+
 function ScopePicker({ mode, scope }) {
   if (mode === "reply" || mode === "numbers") return null;
   return (
@@ -110,6 +124,7 @@ export function Quiz({ mode, scope }) {
   const [q, setQ] = useState(null);
   const [chosen, setChosen] = useState(null);
   const [built, setBuilt] = useState([]);
+  const keys = useKeys();
 
   const next = useCallback(() => {
     const nq = makeQuestion(mode, scope);
@@ -169,6 +184,23 @@ export function Quiz({ mode, scope }) {
       setChosen("built");
       record(nb.map((x) => x.translit).join("|") === target);
       play(q.item.ar);
+    }
+  };
+
+  keys.current = (e) => {
+    if (e.key === " ") {
+      e.preventDefault();
+      play(q.item.ar);
+    } else if (e.key === "Enter" && answered) {
+      e.preventDefault();
+      next();
+    } else if (q.options && !answered && /^[1-9]$/.test(e.key)) {
+      const opt = q.options[Number(e.key) - 1];
+      if (opt) choose(opt);
+    } else if (q.mode === "build" && !answered && /^[1-9]$/.test(e.key)) {
+      const pool = q.tiles.filter((t) => !built.includes(t));
+      const t = pool[Number(e.key) - 1];
+      if (t) place(t);
     }
   };
 
@@ -249,12 +281,13 @@ export function Quiz({ mode, scope }) {
 
         {q.options && (
           <div className="options">
-            {q.options.map((o) => {
+            {q.options.map((o, idx) => {
               let cls = "option";
               if (answered && o.correct) cls += " right";
               else if (answered && o.key === chosen) cls += " wrong";
               return (
                 <button type="button" key={o.key} className={cls} onClick={() => choose(o)} data-testid="quiz-option">
+                  <kbd className="opt-num">{idx + 1}</kbd>
                   <span className={q.mode === "listen" ? "" : "translit"}>{o.label}</span>
                   {q.mode !== "listen" && q.mode !== "numbers" && o.ar && <Arabic>{o.ar}</Arabic>}
                   {answered && o.en && <span className="option-en">{o.en}</span>}
@@ -282,6 +315,9 @@ export function Quiz({ mode, scope }) {
           </div>
         )}
       </section>
+      <p className="muted small-text kbd-hint">
+        Keys: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Space</kbd> replay · <kbd>Enter</kbd> next
+      </p>
     </div>
   );
 }
@@ -289,21 +325,36 @@ export function Quiz({ mode, scope }) {
 /** Speaking flashcards: see the meaning, say it aloud, reveal and compare with the audio. */
 export function Practice({ scope }) {
   const { favs } = useFavorites();
+  const { isLearned, mark } = useLearned();
   const [direction, setDirection] = useStored("ll-practice-dir", "speak");
+  const [newOnly, setNewOnly] = useStored("ll-practice-new-only", false);
+  const keys = useKeys();
+
   const deck = useMemo(() => {
-    if (scope === "favorites") return favs.map((k) => itemByKey.get(k)).filter(Boolean);
-    return scopeItems(scope, uniqueItems);
-  }, [scope, favs]);
+    const base =
+      scope === "favorites" ? favs.map((k) => itemByKey.get(k)).filter(Boolean) : scopeItems(scope, uniqueItems);
+    return newOnly ? base.filter((i) => !isLearned(i.key)) : base;
+    // isLearned changes as cards are learned; the deck is fixed for the session.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope, favs, newOnly]);
 
   const [queue, setQueue] = useState([]);
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(0);
 
-  useEffect(() => {
-    setQueue(shuffle(deck).map((i) => i.key));
+  const deal = useCallback(() => {
+    // Unlearned cards first, each group shuffled.
+    const fresh = shuffle(deck.filter((i) => !isLearned(i.key)));
+    const known = shuffle(deck.filter((i) => isLearned(i.key)));
+    setQueue([...fresh, ...known].map((i) => i.key));
     setDone(0);
     setRevealed(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deck]);
+
+  useEffect(() => {
+    deal();
+  }, [deal]);
 
   const card = queue.length ? itemByKey.get(queue[0]) : null;
 
@@ -319,6 +370,7 @@ export function Practice({ scope }) {
   };
   const answer = (gotIt) => {
     setRevealed(false);
+    if (gotIt) mark(card.key);
     setQueue((qu) => {
       const [first, ...rest] = qu;
       if (gotIt) return rest;
@@ -326,6 +378,18 @@ export function Practice({ scope }) {
       return [...rest.slice(0, at), first, ...rest.slice(at)];
     });
     if (gotIt) setDone((d) => d + 1);
+  };
+
+  keys.current = (e) => {
+    if (!card) return;
+    if (e.key === " ") {
+      e.preventDefault();
+      play(card.ar);
+    } else if (e.key === "Enter" && !revealed) {
+      e.preventDefault();
+      reveal();
+    } else if (revealed && e.key === "1") answer(false);
+    else if (revealed && (e.key === "2" || e.key === "Enter")) answer(true);
   };
 
   const scopeLabel =
@@ -350,29 +414,51 @@ export function Practice({ scope }) {
           ))}
         </select>
       </div>
-      <div className="segmented" role="radiogroup" aria-label="Practice direction">
-        <button type="button" className={direction === "speak" ? "on" : ""} onClick={() => setDirection("speak")}>
-          Meaning → say it aloud
-        </button>
-        <button type="button" className={direction === "listen" ? "on" : ""} onClick={() => setDirection("listen")}>
-          Listen → understand
-        </button>
+      <div className="practice-opts">
+        <div className="segmented" role="radiogroup" aria-label="Practice direction">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={direction === "speak"}
+            className={direction === "speak" ? "on" : ""}
+            onClick={() => setDirection("speak")}
+          >
+            Meaning → say it aloud
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={direction === "listen"}
+            className={direction === "listen" ? "on" : ""}
+            onClick={() => setDirection("listen")}
+          >
+            Listen → understand
+          </button>
+        </div>
+        <label className="toggle">
+          <input type="checkbox" checked={newOnly} onChange={(e) => setNewOnly(e.target.checked)} />
+          Only phrases I haven't learned
+        </label>
       </div>
       <div className="scorebar">
         <span>{scopeLabel}</span>
         <span>
-          {done} learned · {queue.length} left
+          {done} learned this round · {queue.length} left
         </span>
       </div>
 
       {!card ? (
         <section className="panel center">
           {deck.length === 0 ? (
-            <p>This deck is empty. Star some phrases first.</p>
+            <p>
+              {newOnly
+                ? "You've learned everything in this deck. Untick “Only phrases I haven't learned” to review."
+                : "This deck is empty. Star some phrases first."}
+            </p>
           ) : (
             <>
               <p>Deck complete. Nice work!</p>
-              <button type="button" className="btn primary" onClick={() => setQueue(shuffle(deck).map((i) => i.key))}>
+              <button type="button" className="btn primary" onClick={deal}>
                 Go again
               </button>
             </>
@@ -383,7 +469,7 @@ export function Practice({ scope }) {
           {direction === "speak" ? (
             <>
               <p className="prompt-en">{card.en}</p>
-              {!revealed && <p className="muted">Say it out loud, then check.</p>}
+              {!revealed && <p className="muted">Say it out loud (or record yourself), then check.</p>}
             </>
           ) : (
             <div className="prompt">
@@ -391,6 +477,9 @@ export function Practice({ scope }) {
               {!revealed && <p className="muted">What does it mean? Repeat it aloud, then check.</p>}
             </div>
           )}
+          <div className="flash-rec">
+            <Recorder key={card.key} ar={card.ar} />
+          </div>
           {revealed && (
             <div className="reveal">
               <div className="feedback-row">
@@ -419,6 +508,9 @@ export function Practice({ scope }) {
           </div>
         </section>
       )}
+      <p className="muted small-text kbd-hint">
+        Keys: <kbd>Enter</kbd> check · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>Space</kbd> replay
+      </p>
     </div>
   );
 }

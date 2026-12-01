@@ -1,0 +1,165 @@
+{
+  "id": "time",
+  "order": 9,
+  "title": "Time & Days",
+  "icon": "🕰️",
+  "blurb": "Clock times, parts of the day, days of the week, soon and later.",
+  "intro": "Tell the time with es-sāʿa (the hour) + a number: es-sāʿa tlāte (three o'clock). Add w-nuṣṣ (and a half), w-rebʿ (and a quarter), or illa rebʿ (minus a quarter). Plans are relaxed: baʿd shwayy (in a little while) can mean five minutes or an hour.",
+  "tips": [
+    "Friday (ej-jumʿa) is the main weekly day off; many shops and offices close, and some also close Saturday.",
+    "khams daʾāyeʾ (five minutes) is a classic taxi-driver estimate. Treat it loosely."
+  ],
+  "sections": [
+    {
+      "title": "Telling the time",
+      "items": [
+        {
+          "id": "addesh-es-saa-t",
+          "translit": "ʾAddēsh es-sāʿa?",
+          "ar": "أدّيش السّاعة؟",
+          "en": "What time is it?",
+          "replies": [
+            { "translit": "Es-sāʿa tlāte", "ar": "السّاعة تْلاتة", "en": "It's three o'clock" }
+          ]
+        },
+        {
+          "id": "es-saa-tlate",
+          "translit": "Es-sāʿa tlāte",
+          "ar": "السّاعة تْلاتة",
+          "en": "It's three o'clock",
+          "breakdown": [
+            { "translit": "es-sāʿa", "ar": "السّاعة", "en": "the hour" },
+            { "translit": "tlāte", "ar": "تْلاتة", "en": "three" }
+          ]
+        },
+        {
+          "id": "es-saa-w-nuss",
+          "translit": "Es-sāʿa tlāte w-nuṣṣ",
+          "ar": "السّاعة تْلاتة وْنُصّ",
+          "en": "It's half past three",
+          "breakdown": [
+            { "translit": "es-sāʿa", "ar": "السّاعة", "en": "the hour" },
+            { "translit": "tlāte", "ar": "تْلاتة", "en": "three" },
+            { "translit": "w-nuṣṣ", "ar": "وْنُصّ", "en": "and a half" }
+          ]
+        },
+        {
+          "id": "es-saa-w-reb",
+          "translit": "Es-sāʿa tlāte w-rebʿ",
+          "ar": "السّاعة تْلاتة وْرِبْع",
+          "en": "It's quarter past three",
+          "breakdown": [
+            { "translit": "es-sāʿa", "ar": "السّاعة", "en": "the hour" },
+            { "translit": "tlāte", "ar": "تْلاتة", "en": "three" },
+            { "translit": "w-rebʿ", "ar": "وْرِبْع", "en": "and a quarter" }
+          ]
+        },
+        {
+          "id": "es-saa-illa-reb",
+          "translit": "Es-sāʿa arbaʿa illa rebʿ",
+          "ar": "السّاعة أرْبَعة إلّا رِبْع",
+          "en": "It's quarter to four",
+          "breakdown": [
+            { "translit": "es-sāʿa", "ar": "السّاعة", "en": "the hour" },
+            { "translit": "arbaʿa", "ar": "أرْبَعة", "en": "four" },
+            { "translit": "illa rebʿ", "ar": "إلّا رِبْع", "en": "minus a quarter" }
+          ]
+        },
+        {
+          "id": "ala-es-saa",
+          "translit": "ʿAs-sāʿa khamse",
+          "ar": "عَالسّاعة خَمْسة",
+          "en": "At five o'clock",
+          "breakdown": [
+            { "translit": "ʿas-sāʿa", "ar": "عَالسّاعة", "en": "at the hour" },
+            { "translit": "khamse", "ar": "خَمْسة", "en": "five" }
+          ]
+        },
+        {
+          "id": "khams-daayea",
+          "translit": "khams daʾāyeʾ",
+          "ar": "خَمِس دَأايِأ",
+          "en": "Five minutes",
+          "alt": [{ "label": "one minute", "translit": "daʾīʾa", "ar": "دَأيأة" }]
+        },
+        { "id": "saa", "translit": "sāʿa", "ar": "ساعة", "en": "An hour", "alt": [{ "label": "two hours", "translit": "sāʿtēn", "ar": "ساعْتين" }] }
+      ]
+    },
+    {
+      "title": "Opening hours",
+      "items": [
+        {
+          "id": "emta-btiftah",
+          "translit": "Ēmta btiftaḥ?",
+          "ar": "إيمْتى بْتِفْتَح؟",
+          "en": "When do you open?",
+          "breakdown": [
+            { "translit": "ēmta", "ar": "إيمْتى", "en": "when" },
+            { "translit": "btiftaḥ", "ar": "بْتِفْتَح", "en": "you open" }
+          ]
+        },
+        {
+          "id": "emta-btsakker",
+          "translit": "Ēmta btsakker?",
+          "ar": "إيمْتى بْتْسَكِّر؟",
+          "en": "When do you close?",
+          "breakdown": [
+            { "translit": "ēmta", "ar": "إيمْتى", "en": "when" },
+            { "translit": "btsakker", "ar": "بْتْسَكِّر", "en": "you close" }
+          ]
+        },
+        { "id": "maftuh", "translit": "Maftūḥ?", "ar": "مَفْتوح؟", "en": "Is it open?" },
+        { "id": "msakkar", "translit": "Msakkar", "ar": "مْسَكَّر", "en": "Closed" }
+      ]
+    },
+    {
+      "title": "Parts of the day",
+      "items": [
+        { "id": "es-subh", "translit": "eṣ-ṣubḥ", "ar": "الصُّبْح", "en": "(In the) morning" },
+        { "id": "ed-duhr", "translit": "eḍ-ḍuhr", "ar": "الضُّهْر", "en": "Noon" },
+        { "id": "bad-ed-duhr", "translit": "baʿd eḍ-ḍuhr", "ar": "بَعْد الضُّهْر", "en": "(In the) afternoon" },
+        { "id": "el-masa", "translit": "el-masa", "ar": "المَسا", "en": "(In the) evening" },
+        { "id": "el-lel", "translit": "el-lēl", "ar": "اللّيل", "en": "(At) night" },
+        { "id": "bukra-es-subh", "translit": "bukra eṣ-ṣubḥ", "ar": "بُكْرا الصُّبْح", "en": "Tomorrow morning" }
+      ]
+    },
+    {
+      "title": "Soon, later, early, late",
+      "items": [
+        { "id": "bad-shwayy", "translit": "baʿd shwayy", "ar": "بَعْد شْوَيّ", "en": "In a little while" },
+        { "id": "halla-halla", "translit": "hallaʾ hallaʾ", "ar": "هَلّأ هَلّأ", "en": "Right now, immediately" },
+        { "id": "lissa-bakkir", "translit": "lissa bakkīr", "ar": "لِسّا بَكّير", "en": "It's still early" },
+        { "id": "sar-makhkhar", "translit": "ṣār mʾakhkhar", "ar": "صار مْأَخَّر", "en": "It's getting late" },
+        { "id": "taakhkhart", "translit": "Tʾakhkhart, āsef", "ar": "تْأَخَّرْت، آسِف", "en": "Sorry I'm late (male speaker)", "alt": [{ "label": "female speaker", "translit": "Tʾakhkhart, āsfe", "ar": "تْأَخَّرْت، آسْفة" }] },
+        { "id": "bad-bukra", "translit": "baʿd bukra", "ar": "بَعْد بُكْرا", "en": "The day after tomorrow" },
+        { "id": "awwal-embareh", "translit": "awwal embāreḥ", "ar": "أوَّل مْبارِح", "en": "The day before yesterday" },
+        { "id": "hal-usbu", "translit": "hal-usbūʿ", "ar": "هالأُسْبوع", "en": "This week" },
+        { "id": "el-usbu-ej-jaye", "translit": "el-usbūʿ ej-jāy", "ar": "الأُسْبوع الجاي", "en": "Next week" },
+        { "id": "kell-yom", "translit": "kell yōm", "ar": "كِلّ يوم", "en": "Every day" }
+      ]
+    },
+    {
+      "title": "Days of the week",
+      "items": [
+        { "id": "el-ahad", "translit": "el-aḥad", "ar": "الأحَد", "en": "Sunday" },
+        { "id": "el-itnen", "translit": "el-itnēn", "ar": "الإتْنين", "en": "Monday" },
+        { "id": "et-talata", "translit": "et-talāta", "ar": "التَّلاتا", "en": "Tuesday" },
+        { "id": "el-arba", "translit": "el-arbaʿa", "ar": "الأرْبَعا", "en": "Wednesday" },
+        { "id": "el-khamis", "translit": "el-khamīs", "ar": "الخَميس", "en": "Thursday" },
+        { "id": "ej-juma", "translit": "ej-jumʿa", "ar": "الجُمْعة", "en": "Friday" },
+        { "id": "es-sabt", "translit": "es-sabt", "ar": "السَّبْت", "en": "Saturday" },
+        {
+          "id": "yom-ej-juma",
+          "translit": "Maftūḥ yōm ej-jumʿa?",
+          "ar": "مَفْتوح يوم الجُمْعة؟",
+          "en": "Is it open on Friday?",
+          "breakdown": [
+            { "translit": "maftūḥ", "ar": "مَفْتوح", "en": "open" },
+            { "translit": "yōm", "ar": "يوم", "en": "(on the) day" },
+            { "translit": "ej-jumʿa", "ar": "الجُمْعة", "en": "Friday" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Learn Levantine: Spoken Syrian Arabic",
+  "short_name": "Shāmi",
+  "description": "Learn to speak Damascene Syrian Arabic, with normal and slow audio for every phrase.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#2f6b4f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

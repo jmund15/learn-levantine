@@ -1,10 +1,29 @@
 import { useEffect, useMemo, useState } from "react";
+import { playSequence, stopAll, usePlayer } from "./audio.js";
 import { AudioButtons, Arabic, Line, PhraseCard } from "./components.jsx";
-import { allItems, categories, categoryById, fold, grammar, itemByKey, sounds } from "./data.js";
-import { useFavorites } from "./store.js";
+import { allItems, categories, categoryById, fold, grammar, itemByKey, sounds, uniqueItems } from "./data.js";
+import { audioCacheCount, downloadAllAudio, offlineSupported } from "./offline.js";
+import { useFavorites, useLearned, useSettings } from "./store.js";
+
+function Progress({ done, total }) {
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return (
+    <span className="progress" title={`${done} of ${total} learned`}>
+      <span className="progress-bar" style={{ width: `${pct}%` }} />
+    </span>
+  );
+}
+
+function phraseOfTheDay() {
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+  const pool = uniqueItems.filter((i) => i.translit.includes(" ") || i.replies);
+  return pool[(day * 7919) % pool.length];
+}
 
 export function Home() {
   const { favs } = useFavorites();
+  const { learned } = useLearned();
+  const today = phraseOfTheDay();
   return (
     <div>
       <section className="hero">
@@ -13,7 +32,7 @@ export function Home() {
         </h1>
         <p>
           Everyday spoken Damascene (Shāmi) for travelers. Listening and speaking first: every phrase has normal
-          and slow audio. Tap <b>+</b> on a phrase for replies, other forms and a word-by-word breakdown.
+          and slow audio. Tap a phrase for replies, other forms, a word-by-word breakdown, and to record yourself.
         </p>
         <div className="hero-actions">
           <a className="btn primary" href="#/c/start-here">
@@ -31,16 +50,29 @@ export function Home() {
         </div>
       </section>
 
-      <h2 className="section-title">Topics</h2>
+      {today && (
+        <section className="today">
+          <h2 className="section-title">Phrase of the day</h2>
+          <PhraseCard item={today} showCategory />
+        </section>
+      )}
+
+      <h2 className="section-title">
+        Topics <span className="muted small-text">· {learned.size} of {allItems.length} learned</span>
+      </h2>
       <div className="grid">
         {categories.map((c) => {
-          const n = c.sections.reduce((s, sec) => s + sec.items.length, 0);
+          const items = c.sections.flatMap((s) => s.items);
+          const done = items.filter((i) => learned.has(`${c.id}/${i.id}`)).length;
           return (
             <a key={c.id} className="tile" href={`#/c/${c.id}`} data-testid="category-tile">
               <span className="tile-icon">{c.icon}</span>
               <span className="tile-title">{c.title}</span>
               <span className="tile-blurb">{c.blurb}</span>
-              <span className="tile-count">{n} phrases</span>
+              <span className="tile-count">
+                {done ? `${done}/${items.length} learned` : `${items.length} phrases`}
+              </span>
+              <Progress done={done} total={items.length} />
             </a>
           );
         })}
@@ -75,11 +107,50 @@ function Tips({ tips }) {
   );
 }
 
+/** Texts for "Play all": each phrase, then (optionally) its first reply. */
+function sequenceFor(items, withReplies) {
+  return items.flatMap((i) => (withReplies && i.replies?.[0]?.ar ? [i.ar, i.replies[0].ar] : [i.ar]));
+}
+
+function PlayAll({ items, label = "Play all", testid }) {
+  const { sequencing } = usePlayer();
+  const [settings] = useSettings();
+  const [mine, setMine] = useState(false);
+  useEffect(() => {
+    if (!sequencing) setMine(false);
+  }, [sequencing]);
+  if (sequencing && mine) {
+    return (
+      <button type="button" className="btn small rec-on" onClick={stopAll} data-testid="stop-all">
+        ⏹ Stop
+      </button>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="btn small"
+      data-testid={testid}
+      onClick={() => {
+        setMine(true);
+        playSequence(sequenceFor(items, settings.playReplies));
+      }}
+    >
+      ▶ {label}
+    </button>
+  );
+}
+
 export function Category({ id }) {
   const cat = categoryById.get(id);
+  const { learned } = useLearned();
+  useEffect(() => () => stopAll(), [id]);
   if (!cat) return <NotFound />;
   const idx = categories.indexOf(cat);
   const next = categories[idx + 1];
+  const itemsOf = (s) => s.items.map((it) => itemByKey.get(`${cat.id}/${it.id}`));
+  const all = cat.sections.flatMap(itemsOf);
+  const done = all.filter((i) => learned.has(i.key)).length;
   return (
     <div>
       <h1 className="page-title">
@@ -88,19 +159,39 @@ export function Category({ id }) {
       <p className="intro">{cat.intro}</p>
       <Tips tips={cat.tips} />
       <div className="page-actions">
+        <PlayAll items={all} label="Listen to all" testid="play-all" />
         <a className="btn small" href={`#/practice/${cat.id}`}>
           🗣️ Speak practice
         </a>
         <a className="btn small" href={`#/quiz/listen/${cat.id}`}>
           🎧 Listening quiz
         </a>
+        <span className="muted small-text progress-label">
+          {done}/{all.length} learned <Progress done={done} total={all.length} />
+        </span>
       </div>
-      {cat.sections.map((s) => (
-        <section key={s.title} className="phrase-section">
-          <h2 className="section-title">{s.title}</h2>
+      {cat.sections.length > 2 && (
+        <nav className="toc" aria-label="Sections">
+          {cat.sections.map((s, i) => (
+            <button
+              type="button"
+              key={s.title}
+              onClick={() => document.getElementById(`sec-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            >
+              {s.title}
+            </button>
+          ))}
+        </nav>
+      )}
+      {cat.sections.map((s, i) => (
+        <section key={s.title} id={`sec-${i}`} className="phrase-section">
+          <div className="section-head">
+            <h2 className="section-title">{s.title}</h2>
+            <PlayAll items={itemsOf(s)} label="Play section" />
+          </div>
           {s.note && <p className="section-note">{s.note}</p>}
-          {s.items.map((it) => (
-            <PhraseCard key={it.id} item={itemByKey.get(`${cat.id}/${it.id}`)} />
+          {itemsOf(s).map((it) => (
+            <PhraseCard key={it.key} item={it} />
           ))}
         </section>
       ))}
@@ -244,6 +335,7 @@ export function Grammar({ focus }) {
 export function Favorites() {
   const { favs } = useFavorites();
   const items = favs.map((k) => itemByKey.get(k)).filter(Boolean);
+  useEffect(() => () => stopAll(), []);
   return (
     <div>
       <h1 className="page-title">★ Favorites</h1>
@@ -252,6 +344,7 @@ export function Favorites() {
       ) : (
         <>
           <div className="page-actions">
+            <PlayAll items={items} label="Listen to all" />
             <a className="btn small" href="#/practice/favorites">
               🗣️ Practice favorites
             </a>
@@ -284,6 +377,7 @@ export function Search() {
       <input
         className="search"
         autoFocus
+        type="search"
         placeholder="English, transliteration (addesh, marhaba…) or Arabic"
         value={q}
         onChange={(e) => setQ(e.target.value)}
@@ -292,6 +386,131 @@ export function Search() {
       {results.slice(0, 80).map((i) => (
         <PhraseCard key={i.key} item={i} showCategory />
       ))}
+    </div>
+  );
+}
+
+function OfflinePanel() {
+  const [cached, setCached] = useState(null);
+  const [progress, setProgress] = useState(null);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    audioCacheCount().then(setCached);
+  }, []);
+  if (!offlineSupported()) {
+    return <p className="muted">Offline mode isn't available in this browser.</p>;
+  }
+  const run = async () => {
+    setError(null);
+    try {
+      await downloadAllAudio((done, total) => setProgress({ done, total }));
+      setCached(await audioCacheCount());
+    } catch (e) {
+      setError(String(e?.message || e));
+    }
+    setProgress(null);
+  };
+  return (
+    <div>
+      <p>
+        Pages you open are kept for offline use automatically. To hear every phrase without a connection, download
+        all audio (about 25 MB) while you're on Wi-Fi.
+      </p>
+      <div className="page-actions">
+        <button type="button" className="btn primary" onClick={run} disabled={!!progress} data-testid="download-audio">
+          {progress ? `Downloading… ${progress.done}/${progress.total}` : "⬇ Download all audio"}
+        </button>
+        {cached != null && (
+          <span className="muted small-text" data-testid="cached-count">
+            {cached} audio files saved on this device
+          </span>
+        )}
+      </div>
+      {error && <p className="bad-text">Download stopped: {error}</p>}
+    </div>
+  );
+}
+
+export function Settings() {
+  const [settings, update] = useSettings();
+  const { learned, reset } = useLearned();
+  const toggle = (key, label, hint) => (
+    <label className="setting">
+      <input type="checkbox" checked={!!settings[key]} onChange={(e) => update({ [key]: e.target.checked })} />
+      <span>
+        <b>{label}</b>
+        {hint && <span className="muted"> — {hint}</span>}
+      </span>
+    </label>
+  );
+  return (
+    <div>
+      <h1 className="page-title">⚙️ Settings</h1>
+
+      <section className="panel">
+        <h2>Appearance</h2>
+        <div className="segmented" role="radiogroup" aria-label="Theme">
+          {[
+            ["auto", "🖥️ Auto"],
+            ["light", "☀️ Light"],
+            ["dark", "🌙 Dark"],
+          ].map(([v, l]) => (
+            <button
+              type="button"
+              key={v}
+              role="radio"
+              aria-checked={settings.theme === v}
+              className={settings.theme === v ? "on" : ""}
+              onClick={() => update({ theme: v })}
+              data-testid={`theme-${v}`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+        {toggle("showArabic", "Show Arabic script", "next to the transliteration")}
+      </section>
+
+      <section className="panel">
+        <h2>Learning</h2>
+        {toggle("hideEnglish", "Hide meanings", "test yourself; tap a blurred meaning to reveal it")}
+        {toggle("playReplies", "Include replies in “Listen to all”", "hear each greeting followed by its answer")}
+        <p className="muted">
+          {learned.size} phrases marked learned.{" "}
+          {learned.size > 0 && (
+            <button
+              type="button"
+              className="linklike"
+              onClick={() => window.confirm("Reset all learning progress?") && reset()}
+            >
+              Reset progress
+            </button>
+          )}
+        </p>
+      </section>
+
+      <section className="panel">
+        <h2>Offline</h2>
+        <OfflinePanel />
+      </section>
+
+      <section className="panel">
+        <h2>Keyboard shortcuts</h2>
+        <ul className="shortcuts">
+          <li>
+            <kbd>1</kbd>–<kbd>4</kbd> choose an answer in a quiz
+          </li>
+          <li>
+            <kbd>Enter</kbd> next question / check a flashcard
+          </li>
+          <li>
+            <kbd>Space</kbd> replay the audio
+          </li>
+          <li>
+            In Speak practice: <kbd>1</kbd> again, <kbd>2</kbd> got it
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }

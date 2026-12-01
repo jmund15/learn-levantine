@@ -1,0 +1,246 @@
+{
+  "id": "small-talk",
+  "order": 8,
+  "title": "Small Talk & People",
+  "icon": "🫖",
+  "blurb": "Introduce yourself, answer the questions Syrians ask, family and feelings.",
+  "intro": "Syrians are curious and hospitable: expect friendly questions about where you're from, your family and how you like Syria, often over tea. Short, warm answers go a long way, and a few words about family make conversation easy.",
+  "tips": [
+    "Questions about marriage and children are normal friendly small talk, not intrusive.",
+    "Swap your own name and country into ismi… and ana min…"
+  ],
+  "sections": [
+    {
+      "title": "Introducing yourself",
+      "items": [
+        {
+          "id": "ismi",
+          "translit": "Ismi Ādam",
+          "ar": "اسْمي آدَم",
+          "en": "My name is Adam",
+          "note": "Swap in your own name.",
+          "breakdown": [
+            { "translit": "ism-", "en": "name" },
+            { "translit": "-i", "en": "my" },
+            { "translit": "Ādam", "ar": "آدَم", "en": "Adam" }
+          ],
+          "grammar": ["possessives"]
+        },
+        {
+          "id": "ana-min",
+          "translit": "Ana min Amērka",
+          "ar": "أنا مِن أميرْكا",
+          "en": "I'm from America",
+          "alt": [
+            { "label": "also", "translit": "Ana min Kanada", "ar": "أنا مِن كَنَدا", "en": "I'm from Canada" },
+            { "label": "also", "translit": "Ana min Brīṭānya", "ar": "أنا مِن بْريطانْيا", "en": "I'm from Britain" }
+          ],
+          "breakdown": [
+            { "translit": "ana", "ar": "أنا", "en": "I" },
+            { "translit": "min", "ar": "مِن", "en": "from" },
+            { "translit": "Amērka", "ar": "أميرْكا", "en": "America" }
+          ]
+        },
+        {
+          "id": "ana-jay-siyaha",
+          "translit": "Ana jāy siyāḥa",
+          "ar": "أنا جاي سِياحة",
+          "en": "I'm here as a tourist (male speaker)",
+          "alt": [{ "label": "female speaker", "translit": "Ana jāye siyāḥa", "ar": "أنا جايِة سِياحة" }],
+          "breakdown": [
+            { "translit": "ana", "ar": "أنا", "en": "I" },
+            { "translit": "jāy", "ar": "جاي", "en": "coming" },
+            { "translit": "siyāḥa", "ar": "سِياحة", "en": "(for) tourism" }
+          ],
+          "grammar": ["speaker-gender"]
+        },
+        {
+          "id": "ana-nazel",
+          "translit": "Ana nāzel bi-funduq",
+          "ar": "أنا نازِل بْفُنْدُق",
+          "en": "I'm staying at a hotel (male speaker)",
+          "alt": [{ "label": "female speaker", "translit": "Ana nāzle bi-funduq", "ar": "أنا نازْلة بْفُنْدُق" }],
+          "breakdown": [
+            { "translit": "ana", "ar": "أنا", "en": "I" },
+            { "translit": "nāzel", "ar": "نازِل", "en": "staying" },
+            { "translit": "bi-funduq", "ar": "بْفُنْدُق", "en": "in a hotel" }
+          ],
+          "grammar": ["speaker-gender"]
+        },
+        {
+          "id": "ana-taleb",
+          "translit": "Ana ṭāleb",
+          "ar": "أنا طالِب",
+          "en": "I'm a student (male speaker)",
+          "alt": [{ "label": "female speaker", "translit": "Ana ṭālbe", "ar": "أنا طالْبة" }],
+          "grammar": ["speaker-gender"]
+        },
+        {
+          "id": "bahki-arabi-shwayy-st",
+          "translit": "Baḥki ʿarabi shwayy",
+          "ar": "بَحْكي عَرَبي شْوَيّ",
+          "en": "I speak a little Arabic"
+        }
+      ]
+    },
+    {
+      "title": "Questions Syrians will ask you",
+      "items": [
+        {
+          "id": "shu-ismak-st",
+          "translit": "Shū ismak?",
+          "ar": "شو اسْمَك؟",
+          "en": "What's your name? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "Shū ismik?", "ar": "شو اسْمِك؟" }],
+          "replies": [{ "translit": "Ismi Ādam", "ar": "اسْمي آدَم", "en": "My name is Adam" }]
+        },
+        {
+          "id": "enta-mnen-st",
+          "translit": "Enta mnēn?",
+          "ar": "إنْتَ مْنين؟",
+          "en": "Where are you from? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "Enti mnēn?", "ar": "إنْتي مْنين؟" }],
+          "replies": [{ "translit": "Ana min Amērka", "ar": "أنا مِن أميرْكا", "en": "I'm from America" }]
+        },
+        {
+          "id": "awwal-marra",
+          "translit": "Awwal marra bi-Sūrya?",
+          "ar": "أوَّل مَرّة بْسورْيا؟",
+          "en": "Is this your first time in Syria?",
+          "replies": [
+            { "translit": "Ē, awwal marra", "ar": "إي، أوَّل مَرّة", "en": "Yes, the first time" },
+            { "translit": "Laʾ, tāni marra", "ar": "لأ، تاني مَرّة", "en": "No, the second time" }
+          ]
+        },
+        {
+          "id": "ajabatak-esh-sham",
+          "translit": "ʿAjabatak esh-Shām?",
+          "ar": "عَجَبَتَك الشّام؟",
+          "en": "Do you like Damascus? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "ʿAjabatik esh-Shām?", "ar": "عَجَبَتِك الشّام؟" }],
+          "note": "esh-Shām is what locals call Damascus (and, more broadly, the Levant).",
+          "replies": [
+            { "translit": "Ktīr ḥilwe!", "ar": "كْتير حِلْوة!", "en": "It's very beautiful!" },
+            { "translit": "Ē, ktīr!", "ar": "إي، كْتير!", "en": "Yes, a lot!" }
+          ]
+        },
+        {
+          "id": "shu-btishtighil",
+          "translit": "Shū btishtighil?",
+          "ar": "شو بْتِشْتِغِل؟",
+          "en": "What do you do for work? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "Shū btishtighli?", "ar": "شو بْتِشْتِغْلي؟" }],
+          "replies": [{ "translit": "Ana ṭāleb", "ar": "أنا طالِب", "en": "I'm a student" }]
+        },
+        {
+          "id": "enta-mjawwaz",
+          "translit": "Enta mjawwaz?",
+          "ar": "إنْتَ مْجَوَّز؟",
+          "en": "Are you married? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "Enti mjawwaze?", "ar": "إنْتي مْجَوَّزة؟" }],
+          "replies": [
+            { "translit": "Ē, mjawwaz", "ar": "إي، مْجَوَّز", "en": "Yes, married (man)" },
+            { "translit": "Laʾ, lissa", "ar": "لأ، لِسّا", "en": "No, not yet" }
+          ]
+        },
+        {
+          "id": "andak-wlad",
+          "translit": "ʿAndak wlād?",
+          "ar": "عِنْدَك وْلاد؟",
+          "en": "Do you have children? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "ʿAndik wlād?", "ar": "عِنْدِك وْلاد؟" }],
+          "replies": [
+            { "translit": "Ē, ʿandi etnēn", "ar": "إي، عِنْدي إتْنين", "en": "Yes, I have two" },
+            { "translit": "Laʾ, mā ʿandi", "ar": "لأ، ما عِنْدي", "en": "No, I don't" }
+          ],
+          "grammar": ["pseudo-verbs"]
+        },
+        {
+          "id": "addesh-umrak",
+          "translit": "ʾAddēsh ʿumrak?",
+          "ar": "أدّيش عُمْرَك؟",
+          "en": "How old are you? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "ʾAddēsh ʿumrik?", "ar": "أدّيش عُمْرِك؟" }],
+          "replies": [{ "translit": "ʿUmri tlātīn sene", "ar": "عُمْري تْلاتين سِنة", "en": "I'm thirty" }]
+        },
+        {
+          "id": "btehki-arabi-mnih",
+          "translit": "Bteḥki ʿarabi mnīḥ!",
+          "ar": "بْتِحْكي عَرَبي منيح!",
+          "en": "You speak Arabic well!",
+          "replies": [
+            { "translit": "Shukran, ʿam itʿallam", "ar": "شُكْراً، عَم إتْعَلَّم", "en": "Thanks, I'm learning" },
+            { "translit": "Lissa shwayy", "ar": "لِسّا شْوَيّ", "en": "Still only a little" }
+          ]
+        },
+        {
+          "id": "andak-whatsapp",
+          "translit": "ʿAndak wātsāb?",
+          "ar": "عِنْدَك واتْساب؟",
+          "en": "Do you have WhatsApp? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "ʿAndik wātsāb?", "ar": "عِنْدِك واتْساب؟" }],
+          "note": "The usual way to swap contact details."
+        },
+        {
+          "id": "shu-raamak",
+          "translit": "Shū raʾmak?",
+          "ar": "شو رَأْمَك؟",
+          "en": "What's your number? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "Shū raʾmik?", "ar": "شو رَأْمِك؟" }]
+        }
+      ]
+    },
+    {
+      "title": "People: I, you, he, she…",
+      "items": [
+        { "id": "ana", "translit": "ana", "ar": "أنا", "en": "I", "grammar": ["pronouns"] },
+        { "id": "enta", "translit": "enta", "ar": "إنْتَ", "en": "You (to a man)", "alt": [{ "label": "to a woman", "translit": "enti", "ar": "إنْتي" }], "grammar": ["pronouns"] },
+        { "id": "huwwe", "translit": "huwwe", "ar": "هُوِّي", "en": "He", "grammar": ["pronouns"] },
+        { "id": "hiyye", "translit": "hiyye", "ar": "هِيِّي", "en": "She", "grammar": ["pronouns"] },
+        { "id": "nehna", "translit": "neḥna", "ar": "نِحْنا", "en": "We", "grammar": ["pronouns"] },
+        { "id": "entu", "translit": "entu", "ar": "إنْتو", "en": "You (plural)", "grammar": ["pronouns"] },
+        { "id": "henne", "translit": "henne", "ar": "هِنِّي", "en": "They", "grammar": ["pronouns"] }
+      ]
+    },
+    {
+      "title": "Family",
+      "note": "Words with -i mean \"my\": bayyi (my father), marti (my wife).",
+      "items": [
+        { "id": "ele", "translit": "ʿēle", "ar": "عيلة", "en": "Family" },
+        { "id": "bayyi", "translit": "bayyi", "ar": "بَيّي", "en": "My father", "note": "Damascene; textbook abi." },
+        { "id": "immi", "translit": "immi", "ar": "إمّي", "en": "My mother" },
+        { "id": "khayyi", "translit": "khayyi", "ar": "خَيّي", "en": "My brother", "note": "Damascene; also used warmly to any man, like \"bro\"." },
+        { "id": "ukhti", "translit": "ukhti", "ar": "أُخْتي", "en": "My sister" },
+        { "id": "marti", "translit": "marti", "ar": "مَرْتي", "en": "My wife" },
+        { "id": "jozi", "translit": "jōzi", "ar": "جوزي", "en": "My husband" },
+        { "id": "ibni", "translit": "ibni", "ar": "إبْني", "en": "My son" },
+        { "id": "binti", "translit": "binti", "ar": "بِنْتي", "en": "My daughter" },
+        { "id": "wlad", "translit": "wlād", "ar": "وْلاد", "en": "Children / kids" },
+        { "id": "rfiai", "translit": "rfīʾi", "ar": "رْفيأي", "en": "My friend (male)", "alt": [{ "label": "female friend", "translit": "rfīʾti", "ar": "رْفيأْتي" }] }
+      ]
+    },
+    {
+      "title": "How you feel",
+      "note": "Male speaker first; women add -e or -a.",
+      "items": [
+        { "id": "mabsut", "translit": "Ana mabsūṭ", "ar": "أنا مَبْسوط", "en": "I'm happy", "alt": [{ "label": "female speaker", "translit": "Ana mabsūṭa", "ar": "أنا مَبْسوطة" }], "grammar": ["speaker-gender"] },
+        { "id": "zalan", "translit": "Ana zaʿlān", "ar": "أنا زَعْلان", "en": "I'm upset", "alt": [{ "label": "female speaker", "translit": "Ana zaʿlāne", "ar": "أنا زَعْلانة" }], "grammar": ["speaker-gender"] },
+        { "id": "mashghul", "translit": "Ana mashghūl", "ar": "أنا مَشْغول", "en": "I'm busy", "alt": [{ "label": "female speaker", "translit": "Ana mashghūle", "ar": "أنا مَشْغولة" }], "grammar": ["speaker-gender"] },
+        { "id": "nasan", "translit": "Ana naʿsān", "ar": "أنا نَعْسان", "en": "I'm sleepy", "alt": [{ "label": "female speaker", "translit": "Ana naʿsāne", "ar": "أنا نَعْسانة" }], "grammar": ["speaker-gender"] },
+        { "id": "bardan", "translit": "Ana bardān", "ar": "أنا بَرْدان", "en": "I'm cold", "alt": [{ "label": "female speaker", "translit": "Ana bardāne", "ar": "أنا بَرْدانة" }], "grammar": ["speaker-gender"] },
+        { "id": "shoban", "translit": "Ana shōbān", "ar": "أنا شوبان", "en": "I'm hot", "alt": [{ "label": "female speaker", "translit": "Ana shōbāne", "ar": "أنا شوبانة" }], "grammar": ["speaker-gender"] },
+        { "id": "khayef", "translit": "Ana khāyef", "ar": "أنا خايِف", "en": "I'm scared", "alt": [{ "label": "female speaker", "translit": "Ana khāyfe", "ar": "أنا خايْفة" }], "grammar": ["speaker-gender"] },
+        { "id": "ana-bi-kher", "translit": "Ana bi-khēr", "ar": "أنا بْخير", "en": "I'm fine / I'm okay" }
+      ]
+    },
+    {
+      "title": "Weather talk",
+      "items": [
+        { "id": "shob-el-yom", "translit": "Shōb el-yōm!", "ar": "شوب اليوم!", "en": "It's hot today!" },
+        { "id": "bard-el-yom", "translit": "Bard el-yōm!", "ar": "بَرْد اليوم!", "en": "It's cold today!" },
+        { "id": "rah-tshatti", "translit": "Raḥ tshatti", "ar": "رَح تْشَتّي", "en": "It's going to rain", "grammar": ["verb-tenses"] },
+        { "id": "tas-helu", "translit": "Eṭ-ṭaʾs ḥilu", "ar": "الطَّأْس حِلو", "en": "The weather is nice" }
+      ]
+    }
+  ]
+}

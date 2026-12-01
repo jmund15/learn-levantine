@@ -1,0 +1,416 @@
+{
+  "id": "health",
+  "order": 14,
+  "title": "Health & Emergencies",
+  "icon": "🩺",
+  "blurb": "Help, hospital, pharmacy, pain and allergies.",
+  "intro": "Keep these phrases in your pocket just in case. In Arab countries, pharmacists (ṣaydali) commonly advise on minor ailments directly, before you need a hospital.",
+  "tips": [
+    "ḥakīm is the traditional Levantine word for doctor; ḥakīme for a female doctor.",
+    "When describing pain, point at the spot while you speak: ʿandi wajaʿ hōn."
+  ],
+  "sections": [
+    {
+      "title": "Getting help",
+      "items": [
+        {
+          "id": "musaade",
+          "translit": "Musāʿade!",
+          "ar": "مُساعَدة!",
+          "en": "Help!"
+        },
+        {
+          "id": "mumkin-tsaedni",
+          "translit": "Mumkin tsāʿedni?",
+          "ar": "مُمْكِن تْساعِدْني؟",
+          "en": "Can you help me? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Mumkin tsāʿdīni?",
+              "ar": "مُمْكِن تْساعْديني؟"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Finding care",
+      "items": [
+        {
+          "id": "wen-el-mashfa",
+          "translit": "Wēn el-mashfa?",
+          "ar": "وين المَشْفى؟",
+          "en": "Where is the hospital?",
+          "breakdown": [
+            {
+              "translit": "wēn",
+              "ar": "وين",
+              "en": "where"
+            },
+            {
+              "translit": "el-mashfa",
+              "ar": "المَشْفى",
+              "en": "the hospital"
+            }
+          ]
+        },
+        {
+          "id": "fi-saydaliyye",
+          "translit": "Fī ṣaydaliyye ʾarībe?",
+          "ar": "في صَيْدَلِيّة أريبة؟",
+          "en": "Is there a pharmacy nearby?",
+          "breakdown": [
+            {
+              "translit": "fī",
+              "ar": "في",
+              "en": "is there"
+            },
+            {
+              "translit": "ṣaydaliyye",
+              "ar": "صَيْدَلِيّة",
+              "en": "a pharmacy"
+            },
+            {
+              "translit": "ʾarībe",
+              "ar": "أريبة",
+              "en": "nearby"
+            }
+          ]
+        },
+        {
+          "id": "saydali",
+          "translit": "ṣaydali",
+          "ar": "صَيْدَلي",
+          "en": "Pharmacist"
+        },
+        {
+          "id": "baddi-duktur",
+          "translit": "Baddi duktūr",
+          "ar": "بَدّي دُكْتور",
+          "en": "I need a doctor",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "duktūr",
+              "ar": "دُكْتور",
+              "en": "doctor"
+            }
+          ]
+        },
+        {
+          "id": "baddi-shuf-el-hakim",
+          "translit": "Baddi shūf el-ḥakīm",
+          "ar": "بَدّي شوف الحَكيم",
+          "en": "I want to see the doctor",
+          "alt": [
+            {
+              "label": "female doctor",
+              "translit": "Baddi shūf el-ḥakīme",
+              "ar": "بَدّي شوف الحَكيمة"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "shūf",
+              "ar": "شوف",
+              "en": "(to) see"
+            },
+            {
+              "translit": "el-ḥakīm",
+              "ar": "الحَكيم",
+              "en": "the doctor"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Describing how you feel",
+      "items": [
+        {
+          "id": "ana-marid",
+          "translit": "Ana marīḍ",
+          "ar": "أنا مَريض",
+          "en": "I'm sick (male speaker)",
+          "alt": [
+            {
+              "label": "female speaker",
+              "translit": "Ana marīḍa",
+              "ar": "أنا مَريضة"
+            }
+          ],
+          "grammar": [
+            "speaker-gender"
+          ]
+        },
+        {
+          "id": "ana-taban",
+          "translit": "Ana taʿbān",
+          "ar": "أنا تَعْبان",
+          "en": "I'm unwell / exhausted (male speaker)",
+          "alt": [
+            {
+              "label": "female speaker",
+              "translit": "Ana taʿbāne",
+              "ar": "أنا تَعْبانة"
+            }
+          ],
+          "grammar": [
+            "speaker-gender"
+          ]
+        },
+        {
+          "id": "rasi-am-yujani",
+          "translit": "Rāsi ʿam yūjaʿni",
+          "ar": "راسي عَم يوجَعْني",
+          "en": "My head hurts",
+          "breakdown": [
+            {
+              "translit": "rāsi",
+              "ar": "راسي",
+              "en": "my head"
+            },
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "yūjaʿni",
+              "ar": "يوجَعْني",
+              "en": "hurts me"
+            }
+          ],
+          "grammar": [
+            "verb-tenses"
+          ]
+        },
+        {
+          "id": "medti-am-tujani",
+          "translit": "Meʿdti ʿam tūjaʿni",
+          "ar": "مِعِدْتي عَم توجَعْني",
+          "en": "My stomach hurts",
+          "breakdown": [
+            {
+              "translit": "meʿdti",
+              "ar": "مِعِدْتي",
+              "en": "my stomach"
+            },
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "tūjaʿni",
+              "ar": "توجَعْني",
+              "en": "hurts me"
+            }
+          ],
+          "grammar": [
+            "verb-tenses"
+          ]
+        },
+        {
+          "id": "andi-waja-hon",
+          "translit": "ʿAndi wajaʿ hōn",
+          "ar": "عِنْدي وَجَع هون",
+          "en": "I have pain here (point while you say it)",
+          "breakdown": [
+            {
+              "translit": "ʿandi",
+              "ar": "عِنْدي",
+              "en": "I have"
+            },
+            {
+              "translit": "wajaʿ",
+              "ar": "وَجَع",
+              "en": "pain"
+            },
+            {
+              "translit": "hōn",
+              "ar": "هون",
+              "en": "here"
+            }
+          ]
+        },
+        {
+          "id": "andi-hasasiyye",
+          "translit": "ʿAndi ḥasāsiyye min el-ḥalīb",
+          "ar": "عِنْدي حَساسِيّة مِن الحَليب",
+          "en": "I'm allergic to milk",
+          "note": "Pattern: ʿandi ḥasāsiyye min… (I'm allergic to…). Swap in what you react to.",
+          "breakdown": [
+            {
+              "translit": "ʿandi",
+              "ar": "عِنْدي",
+              "en": "I have"
+            },
+            {
+              "translit": "ḥasāsiyye",
+              "ar": "حَساسِيّة",
+              "en": "allergy"
+            },
+            {
+              "translit": "min",
+              "ar": "مِن",
+              "en": "from"
+            },
+            {
+              "translit": "el-ḥalīb",
+              "ar": "الحَليب",
+              "en": "the milk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wishing someone well",
+      "items": [
+        {
+          "id": "salamtak",
+          "translit": "Salāmtak",
+          "ar": "سَلامْتَك",
+          "en": "Get well soon (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Salāmtik",
+              "ar": "سَلامْتِك"
+            }
+          ],
+          "replies": [
+            {
+              "translit": "Allāh yisallmak",
+              "ar": "الله يْسَلّْمَك",
+              "en": "May God preserve you"
+            }
+          ],
+          "grammar": [
+            "paired-replies"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Emergencies and problems",
+      "items": [
+        {
+          "id": "ilhauni",
+          "translit": "Ilḥaʾūni!",
+          "ar": "إلْحَأوني!",
+          "en": "Help me! (urgent, to people around)"
+        },
+        {
+          "id": "ittaslu-bil-isaf",
+          "translit": "Ittaṣlu bil-isʿāf!",
+          "ar": "إتَّصْلوا بِالإسْعاف!",
+          "en": "Call an ambulance!"
+        },
+        {
+          "id": "wen-esh-shurta",
+          "translit": "Wēn esh-shurṭa?",
+          "ar": "وين الشُّرْطة؟",
+          "en": "Where are the police?"
+        },
+        {
+          "id": "harami",
+          "translit": "Ḥarāmi!",
+          "ar": "حَرامي!",
+          "en": "Thief!"
+        },
+        {
+          "id": "da-jawazi",
+          "translit": "Ḍāʿ jawāzi",
+          "ar": "ضاع جَوازي",
+          "en": "I've lost my passport (lit. my passport got lost)"
+        },
+        {
+          "id": "daet-mahfazti",
+          "translit": "Ḍāʿet maḥfazti",
+          "ar": "ضاعِت مَحْفَظْتي",
+          "en": "I've lost my wallet"
+        },
+        {
+          "id": "ana-bi-kher-h",
+          "translit": "Ana bi-khēr",
+          "ar": "أنا بْخير",
+          "en": "I'm okay"
+        }
+      ]
+    },
+    {
+      "title": "At the pharmacy",
+      "items": [
+        {
+          "id": "baddi-dawa",
+          "translit": "Baddi dawa la-wajaʿ er-rās",
+          "ar": "بَدّي دَوا لَوَجَع الرّاس",
+          "en": "I need medicine for a headache",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "dawa",
+              "ar": "دَوا",
+              "en": "medicine"
+            },
+            {
+              "translit": "la-",
+              "en": "for"
+            },
+            {
+              "translit": "wajaʿ er-rās",
+              "ar": "وَجَع الرّاس",
+              "en": "headache"
+            }
+          ]
+        },
+        {
+          "id": "andi-sukhune",
+          "translit": "ʿAndi sukhūne",
+          "ar": "عِنْدي سُخونة",
+          "en": "I have a fever"
+        },
+        {
+          "id": "andi-rashh",
+          "translit": "ʿAndi rashḥ",
+          "ar": "عِنْدي رَشْح",
+          "en": "I have a cold"
+        },
+        {
+          "id": "andi-sukkari",
+          "translit": "ʿAndi sukkari",
+          "ar": "عِنْدي سُكَّري",
+          "en": "I'm diabetic (lit. I have diabetes)"
+        },
+        {
+          "id": "kam-marra",
+          "translit": "Kam marra bil-yōm?",
+          "ar": "كَم مَرّة بِاليوم؟",
+          "en": "How many times a day?",
+          "grammar": [
+            "questions"
+          ]
+        }
+      ]
+    }
+  ]
+}

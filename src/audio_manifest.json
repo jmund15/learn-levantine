@@ -7,6 +7,10 @@
   "normal": "719db4d1796b28c7.mp3",
   "slow": "8a5f64aaf01d4d44.mp3"
  },
+ "آدَم": {
+  "normal": "8b173ab6d1863f17.mp3",
+  "slow": "d1e0bfdab6c393d4.mp3"
+ },
  "آسِف": {
   "normal": "764b64d3cd5c96a7.mp3",
   "slow": "6f86c32799f92c6a.mp3"
@@ -14,6 +18,10 @@
  "أدّيش": {
   "normal": "0d6099c1e5058844.mp3",
   "slow": "15271164aebceba0.mp3"
+ },
+ "أدّيش الدّولار اليوم؟": {
+  "normal": "121be96577ab1b8a.mp3",
+  "slow": "d7b7688e4aa30cca.mp3"
  },
  "أدّيش السّاعة؟": {
   "normal": "9f0262d20ba9e95f.mp3",
@@ -26,6 +34,18 @@
  "أدّيش بَدّها تاخُد الطَّريء؟": {
   "normal": "81ca0ebd06178786.mp3",
   "slow": "985610c4bac520d0.mp3"
+ },
+ "أدّيش عُمْرَك؟": {
+  "normal": "72ad9512cc0b0b66.mp3",
+  "slow": "6c8c67c101e8a1b0.mp3"
+ },
+ "أدّيش عُمْرِك؟": {
+  "normal": "11c802d266e5a18e.mp3",
+  "slow": "de58aa9f750d88ae.mp3"
+ },
+ "أدّيش لازِم إدْفَع؟": {
+  "normal": "e80dabe9f7d2a038.mp3",
+  "slow": "ed156c59bf38e878.mp3"
  },
  "أدّيش هاد؟": {
   "normal": "b00da42a92f6d842.mp3",
@@ -71,6 +91,10 @@
   "normal": "78e26f8992c3ca8e.mp3",
   "slow": "a7bc23a7e5d87062.mp3"
  },
+ "أكيد": {
+  "normal": "f18c1f33524052e4.mp3",
+  "slow": "6ba284670f35783b.mp3"
+ },
  "ألْب": {
   "normal": "4c564b800c56f32e.mp3",
   "slow": "19b05b35626145f0.mp3"
@@ -83,9 +107,25 @@
   "normal": "879c8834567a5ac0.mp3",
   "slow": "e3f064e5cb2e5318.mp3"
  },
+ "أميرْكا": {
+  "normal": "18d6f7ef9ba4054d.mp3",
+  "slow": "191179a87d29315d.mp3"
+ },
  "أنا": {
   "normal": "6ce7349c64de8f0a.mp3",
   "slow": "a617948a12f72cb8.mp3"
+ },
+ "أنا بَرْدان": {
+  "normal": "873b289ea7115690.mp3",
+  "slow": "835d5cafad7d0edb.mp3"
+ },
+ "أنا بَرْدانة": {
+  "normal": "73ac3e5008533452.mp3",
+  "slow": "38204ab23203c81e.mp3"
+ },
+ "أنا بْخير": {
+  "normal": "7be75469c00ad008.mp3",
+  "slow": "d7e4860dcbce6d86.mp3"
  },
  "أنا تَعْبان": {
   "normal": "a8cbd6567d6203fd.mp3",
@@ -95,6 +135,14 @@
   "normal": "25a147b951c8caf4.mp3",
   "slow": "6bcc3bcd4a6d1e8b.mp3"
  },
+ "أنا جاي سِياحة": {
+  "normal": "d301d1fddc87b7ab.mp3",
+  "slow": "4c3c5f07324d0d44.mp3"
+ },
+ "أنا جايِة سِياحة": {
+  "normal": "3a6d7216c8b0b504.mp3",
+  "slow": "5f97fbdd6e2bf35f.mp3"
+ },
  "أنا جوعان": {
   "normal": "d444170694aa366e.mp3",
   "slow": "58f58b0c6b446322.mp3"
@@ -102,6 +150,22 @@
  "أنا جوعانة": {
   "normal": "64caa61679d0a0cd.mp3",
   "slow": "c37b7c606b12c0c3.mp3"
+ },
+ "أنا خايِف": {
+  "normal": "69c392082740193a.mp3",
+  "slow": "27bca5293b818f6c.mp3"
+ },
+ "أنا خايْفة": {
+  "normal": "b0965cb93fc7bbe1.mp3",
+  "slow": "09973fd3c3492288.mp3"
+ },
+ "أنا زَعْلان": {
+  "normal": "91932ae7fb68ae3a.mp3",
+  "slow": "40924bb1ffc6857a.mp3"
+ },
+ "أنا زَعْلانة": {
+  "normal": "c174eb1b2b3adea9.mp3",
+  "slow": "cbabd69ccf1c5fcc.mp3"
  },
  "أنا سائِح": {
   "normal": "0a9e71fecc3eee58.mp3",
@@ -111,6 +175,14 @@
   "normal": "c33eeb2d8a744d76.mp3",
   "slow": "52581022a10b7fd1.mp3"
  },
+ "أنا شوبان": {
+  "normal": "da87c8c011508d05.mp3",
+  "slow": "5e819b1abd6e65d9.mp3"
+ },
+ "أنا شوبانة": {
+  "normal": "231a593710cc3102.mp3",
+  "slow": "14a7b3fdce278707.mp3"
+ },
  "أنا ضايِع": {
   "normal": "601b2178e86ae93b.mp3",
   "slow": "93a27524dba44704.mp3"
@@ -118,6 +190,14 @@
  "أنا ضايْعة": {
   "normal": "3879d7a932276a50.mp3",
   "slow": "7cf3793ab23c4616.mp3"
+ },
+ "أنا طالِب": {
+  "normal": "31ac93d575872c94.mp3",
+  "slow": "b33e7af0ee0d319e.mp3"
+ },
+ "أنا طالْبة": {
+  "normal": "aab707b72aab0199.mp3",
+  "slow": "bbd8b9256db51d78.mp3"
  },
  "أنا عَطْشان": {
   "normal": "747b9b5c7d6348ad.mp3",
@@ -127,6 +207,10 @@
   "normal": "e2c16608e70c37a5.mp3",
   "slow": "c6133653a9a02f21.mp3"
  },
+ "أنا كَمان": {
+  "normal": "06853c6f503aa424.mp3",
+  "slow": "5b64fc2a8ccbe1b6.mp3"
+ },
  "أنا منيح": {
   "normal": "aea42560a9b97213.mp3",
   "slow": "6446ae0b62ca8f6b.mp3"
@@ -135,6 +219,14 @@
   "normal": "e20716aec887e073.mp3",
   "slow": "0391fe21355990ab.mp3"
  },
+ "أنا مَبْسوط": {
+  "normal": "8ed63d53583b8052.mp3",
+  "slow": "d403472979ae5ba9.mp3"
+ },
+ "أنا مَبْسوطة": {
+  "normal": "6d6fcd66a8b720f6.mp3",
+  "slow": "ef9ead178835e751.mp3"
+ },
  "أنا مَريض": {
   "normal": "198989175167acb3.mp3",
   "slow": "a41c5c11d2c5ddaa.mp3"
@@ -142,6 +234,42 @@
  "أنا مَريضة": {
   "normal": "32a495852f44f35a.mp3",
   "slow": "10e8bb5423b6e034.mp3"
+ },
+ "أنا مَشْغول": {
+  "normal": "1f01aceb23d33389.mp3",
+  "slow": "9b7e51d3daf67a22.mp3"
+ },
+ "أنا مَشْغولة": {
+  "normal": "6833d90f6187f018.mp3",
+  "slow": "4247aca8be2e6935.mp3"
+ },
+ "أنا مِن أميرْكا": {
+  "normal": "543859064685b953.mp3",
+  "slow": "78cd703686b9e22c.mp3"
+ },
+ "أنا مِن بْريطانْيا": {
+  "normal": "61714ad2864111ed.mp3",
+  "slow": "15e400ab5b9cdede.mp3"
+ },
+ "أنا مِن كَنَدا": {
+  "normal": "b1b203d1d94d8088.mp3",
+  "slow": "ec3d325d6377d8b9.mp3"
+ },
+ "أنا نازِل بْفُنْدُق": {
+  "normal": "62e95a11f943cde3.mp3",
+  "slow": "8a190c299d5dfec4.mp3"
+ },
+ "أنا نازْلة بْفُنْدُق": {
+  "normal": "f025fb063a42ad6e.mp3",
+  "slow": "7d87fbc551fb1964.mp3"
+ },
+ "أنا نَعْسان": {
+  "normal": "389b41723d2c11c6.mp3",
+  "slow": "75e1db1b9b715ca4.mp3"
+ },
+ "أنا نَعْسانة": {
+  "normal": "90e4ed69bb6962f7.mp3",
+  "slow": "66083a5fa1499ac9.mp3"
  },
  "أنو؟": {
   "normal": "cfdc8ce34b119f4a.mp3",
@@ -163,6 +291,10 @@
   "normal": "7ac44acafc33a298.mp3",
   "slow": "99b9d67b993f5d1d.mp3"
  },
+ "أهْلاً فيك بْسورْيا": {
+  "normal": "5629709aa578bffc.mp3",
+  "slow": "fc590e8a1d6ea5c9.mp3"
+ },
  "أهْوة": {
   "normal": "d895523e12858bc6.mp3",
   "slow": "623accf35ea969ac.mp3"
@@ -175,9 +307,45 @@
   "normal": "8a3c0ddd4f5d77ce.mp3",
   "slow": "cea5039866480441.mp3"
  },
+ "أهْوة، سُكَّر وَسَط": {
+  "normal": "857a71765ad4276e.mp3",
+  "slow": "a2119914901c0c73.mp3"
+ },
+ "أوَّل شارِع": {
+  "normal": "847628aec91f05f7.mp3",
+  "slow": "9587952a73b9b286.mp3"
+ },
+ "أوَّل مَرّة بْسورْيا؟": {
+  "normal": "ce6b2f2c7a1063a2.mp3",
+  "slow": "5e8f77f4493327e8.mp3"
+ },
+ "أوَّل مْبارِح": {
+  "normal": "3e293c45472ce4b4.mp3",
+  "slow": "5a31fd93fdfcff2b.mp3"
+ },
  "أيّ؟": {
   "normal": "db75d4fd36bda4f6.mp3",
   "slow": "02d66cbd6183a5bd.mp3"
+ },
+ "أُخْتي": {
+  "normal": "f91a6590ff0bc80c.mp3",
+  "slow": "17f6f8c2b8d4affc.mp3"
+ },
+ "أُدّام": {
+  "normal": "439e978826759f1c.mp3",
+  "slow": "435e1314747f126c.mp3"
+ },
+ "إبْني": {
+  "normal": "ed8b04db423ba57b.mp3",
+  "slow": "15cd1a218b2999f1.mp3"
+ },
+ "إتَّصْلوا بِالإسْعاف!": {
+  "normal": "5e78aae61fea6915.mp3",
+  "slow": "d857d2f06d322e0a.mp3"
+ },
+ "إتْعَلَّم": {
+  "normal": "4b81606c3675e64b.mp3",
+  "slow": "0409dad90d5c6aee.mp3"
  },
  "إتْنين": {
   "normal": "ee33376c72fa2a3a.mp3",
@@ -187,13 +355,65 @@
   "normal": "121bb1880fe29a8c.mp3",
   "slow": "93e1d00be05adeaa.mp3"
  },
+ "إذْنَك مَعَك": {
+  "normal": "46e600660a7b57ef.mp3",
+  "slow": "1c25e17718ac28bc.mp3"
+ },
+ "إرْتاح": {
+  "normal": "5e97b7ff62e576f7.mp3",
+  "slow": "09ac56ed5ab425cd.mp3"
+ },
+ "إسْتَنّى": {
+  "normal": "f89fffed69250450.mp3",
+  "slow": "aef05ebd1b36a7d0.mp3"
+ },
+ "إسْتَنّى شْوَيّ": {
+  "normal": "dad88a48c5f69e24.mp3",
+  "slow": "b9af49464673de00.mp3"
+ },
+ "إسْتَنّي شْوَيّ": {
+  "normal": "d0f13b699a6b51d9.mp3",
+  "slow": "8268f8194c99dc3d.mp3"
+ },
+ "إشْتِري": {
+  "normal": "244a00d20fcf7194.mp3",
+  "slow": "4b8f05e749ec2a84.mp3"
+ },
+ "إشْرَب": {
+  "normal": "663f2d5216e2e462.mp3",
+  "slow": "669dab653e2fc178.mp3"
+ },
  "إطْنَعْش": {
   "normal": "b069ec4842477fe9.mp3",
   "slow": "846699ccf7ef3680.mp3"
  },
+ "إلّا رِبْع": {
+  "normal": "5b8b3ad39db662e8.mp3",
+  "slow": "f9d645614d45fe95.mp3"
+ },
+ "إلْحَأوني!": {
+  "normal": "b2d5d46a58ce5e25.mp3",
+  "slow": "80c8fae53f0a6280.mp3"
+ },
+ "إمّي": {
+  "normal": "396584c2bec9edfd.mp3",
+  "slow": "30958cd483e2b5fb.mp3"
+ },
  "إنْ شاءَ الله": {
   "normal": "fca7d96c39803a42.mp3",
   "slow": "3e7cf504fd761ff4.mp3"
+ },
+ "إنْتو": {
+  "normal": "c9f5ca546442a332.mp3",
+  "slow": "1086b4d6cef74865.mp3"
+ },
+ "إنْتي": {
+  "normal": "1e66a03e64dd930b.mp3",
+  "slow": "45e3c89130185076.mp3"
+ },
+ "إنْتي مْجَوَّزة؟": {
+  "normal": "d9e94295d828eebf.mp3",
+  "slow": "dc2fc934d16ad9a9.mp3"
  },
  "إنْتي مْنين؟": {
   "normal": "d31136925b5fda0a.mp3",
@@ -202,6 +422,10 @@
  "إنْتَ": {
   "normal": "2df743aa61ea5960.mp3",
   "slow": "e695621a62638679.mp3"
+ },
+ "إنْتَ مْجَوَّز؟": {
+  "normal": "ac1ec810f5d454d1.mp3",
+  "slow": "33f6b1950bc33603.mp3"
  },
  "إنْتَ مْنين؟": {
   "normal": "e111f5177eb7918f.mp3",
@@ -215,6 +439,26 @@
   "normal": "6544a21c87cd7b66.mp3",
   "slow": "c5f833a9a3b9f091.mp3"
  },
+ "إي، أوَّل مَرّة": {
+  "normal": "0ec56e2a99c503b2.mp3",
+  "slow": "45f729853b4988bf.mp3"
+ },
+ "إي، عِنْدي إتْنين": {
+  "normal": "5b83523bb7e268ec.mp3",
+  "slow": "448547ddc9c3f579.mp3"
+ },
+ "إي، كْتير!": {
+  "normal": "1e9934db3b438183.mp3",
+  "slow": "e2f555a8d0d99d79.mp3"
+ },
+ "إي، مْجَوَّز": {
+  "normal": "ac8d67ff49cc14d0.mp3",
+  "slow": "4a181ba5bd9f9d4e.mp3"
+ },
+ "إي، وْصِلْنا": {
+  "normal": "5af0aedc6cfc6361.mp3",
+  "slow": "d52fa34b655dc5ba.mp3"
+ },
  "إيمْتى": {
   "normal": "fbdf6e45de0184f8.mp3",
   "slow": "4ce141648cbe7e74.mp3"
@@ -227,9 +471,29 @@
   "normal": "425e25adabd4c49b.mp3",
   "slow": "69a5951be41f00d5.mp3"
  },
+ "إيمْتى بْتِفْتَح؟": {
+  "normal": "acec7daa82d0bc65.mp3",
+  "slow": "02c5c4eed877ca99.mp3"
+ },
+ "إيمْتى بْتْسَكِّر؟": {
+  "normal": "d278b8700dc7a9eb.mp3",
+  "slow": "75050c2b5b9306c6.mp3"
+ },
  "إيمْتى؟": {
   "normal": "66f5dffac3cdb7e9.mp3",
   "slow": "de3d0d644231797e.mp3"
+ },
+ "اسْمي آدَم": {
+  "normal": "947adacc3bca7f9a.mp3",
+  "slow": "c0c572043ac47c8f.mp3"
+ },
+ "الأحَد": {
+  "normal": "49ea8e82e6051f3d.mp3",
+  "slow": "10129db718ccdb1a.mp3"
+ },
+ "الأرْبَعا": {
+  "normal": "8fd333ca9aa8d0c1.mp3",
+  "slow": "33654c36be5a4921.mp3"
  },
  "الأكِل": {
   "normal": "5b2a3c8cf43e1175.mp3",
@@ -239,9 +503,49 @@
   "normal": "145a3acc610dfe01.mp3",
   "slow": "473a728a4a54ab16.mp3"
  },
+ "الأهْوة": {
+  "normal": "e9ccef9e7acb986d.mp3",
+  "slow": "dcdf1a14c68c905e.mp3"
+ },
+ "الأُسْبوع الجاي": {
+  "normal": "34321902bbd4934e.mp3",
+  "slow": "e887ee5395508917.mp3"
+ },
+ "الإتْنين": {
+  "normal": "472dd2e78d7ad69b.mp3",
+  "slow": "6662da97cac8b55b.mp3"
+ },
+ "البيت": {
+  "normal": "f0481050b8e8012b.mp3",
+  "slow": "fadceba3dcbf848d.mp3"
+ },
+ "البَأيِّة بْحَياتَك": {
+  "normal": "6153e19ed05a9f77.mp3",
+  "slow": "8054e18ba115a93a.mp3"
+ },
+ "البَأيِّة بْحَياتِك": {
+  "normal": "7b1861af257fb296.mp3",
+  "slow": "596229d2a6008fc0.mp3"
+ },
+ "البَنْك": {
+  "normal": "c004b574f73a1de5.mp3",
+  "slow": "26f2b0a5aa1c3e07.mp3"
+ },
+ "التَّلاتا": {
+  "normal": "aacba89369ab4f25.mp3",
+  "slow": "d0f11d4bf17df77c.mp3"
+ },
  "التَّوْصيلة": {
   "normal": "07b72aae28a45d77.mp3",
   "slow": "37ecbd19d891393b.mp3"
+ },
+ "الجامِع": {
+  "normal": "d6c7f994b7b0954f.mp3",
+  "slow": "7f2d6de11864883e.mp3"
+ },
+ "الجُمْعة": {
+  "normal": "a6be966a27403e9d.mp3",
+  "slow": "2fbc9f8acf6fb67c.mp3"
  },
  "الحَفْلة": {
   "normal": "d9dba18369155f56.mp3",
@@ -275,6 +579,14 @@
   "normal": "974a2cf45f95481a.mp3",
   "slow": "34d46e5354cfd3fc.mp3"
  },
+ "الخَميس": {
+  "normal": "62e89ada3c25254c.mp3",
+  "slow": "48a62a4a7a6d0dae.mp3"
+ },
+ "السَّبْت": {
+  "normal": "969bf09c34255793.mp3",
+  "slow": "f0c9cb21e08f3096.mp3"
+ },
  "السَّلامُ عَلَيْكُم": {
   "normal": "5ddd2db63c628def.mp3",
   "slow": "03fa3096b765a1d8.mp3"
@@ -282,6 +594,38 @@
  "السّاعة": {
   "normal": "8ca5d319b57928cf.mp3",
   "slow": "7efd6b0512a64883.mp3"
+ },
+ "السّاعة أرْبَعة إلّا رِبْع": {
+  "normal": "75a8a553c83a288d.mp3",
+  "slow": "30a44b5591aad26a.mp3"
+ },
+ "السّاعة تْلاتة": {
+  "normal": "d95a07c825c68340.mp3",
+  "slow": "52a382e99149147f.mp3"
+ },
+ "السّاعة تْلاتة وْرِبْع": {
+  "normal": "84ac2bec2422aa38.mp3",
+  "slow": "d76c06224234ddc6.mp3"
+ },
+ "السّاعة تْلاتة وْنُصّ": {
+  "normal": "f73e1cd4eb5013e8.mp3",
+  "slow": "9dc30f901da317bd.mp3"
+ },
+ "الصَّرّاف": {
+  "normal": "1399a7ad8894c485.mp3",
+  "slow": "aa9c0110329ac5e9.mp3"
+ },
+ "الصُّبْح": {
+  "normal": "1bb2f813c2a6fcb3.mp3",
+  "slow": "f1fc3285bc6acccc.mp3"
+ },
+ "الضُّهْر": {
+  "normal": "e2b51fe455b8d8ec.mp3",
+  "slow": "8eb69d1904e80047.mp3"
+ },
+ "الطَّأْس حِلو": {
+  "normal": "8ccfd1063d278be1.mp3",
+  "slow": "dc8e165b56b87d7c.mp3"
  },
  "الطَّريء": {
   "normal": "172275ae53bdbe5c.mp3",
@@ -299,13 +643,37 @@
   "normal": "dea7c44195936c81.mp3",
   "slow": "1f1f47854589dace.mp3"
  },
+ "الكَراج": {
+  "normal": "25d603f3ad92df43.mp3",
+  "slow": "9582d5b69deb7e94.mp3"
+ },
+ "الكَنيسة": {
+  "normal": "18e6fbdb934ea5ba.mp3",
+  "slow": "e907d159fc99863a.mp3"
+ },
  "الكَهْرَبا": {
   "normal": "85c4c84c9eaecd2a.mp3",
   "slow": "d314f2fc3fd31b97.mp3"
  },
+ "الله أكْرَم": {
+  "normal": "25fd3cae476504de.mp3",
+  "slow": "1b24ddcdd3b96c0a.mp3"
+ },
  "الله مَعَك": {
   "normal": "58b532cfbcd7dbec.mp3",
   "slow": "ae0aa0452ca6cf9e.mp3"
+ },
+ "الله يِرْحَما": {
+  "normal": "c6d09917c85ea8c4.mp3",
+  "slow": "798d0651ac556b86.mp3"
+ },
+ "الله يِرْحَمو": {
+  "normal": "9f8cb00c70be083f.mp3",
+  "slow": "6194df020e0371cc.mp3"
+ },
+ "الله يِنْعَم عَليك": {
+  "normal": "4c4a495e35f3e026.mp3",
+  "slow": "00999212e27e45f5.mp3"
  },
  "الله يْبارِك فيك": {
   "normal": "ad59136d2f3c5b40.mp3",
@@ -327,6 +695,18 @@
   "normal": "d55f2b83e6191db1.mp3",
   "slow": "8c9473844c7c75ba.mp3"
  },
+ "اللّيل": {
+  "normal": "2939109173ac67b7.mp3",
+  "slow": "d69a4e5ac8ddf049.mp3"
+ },
+ "المَحَطّة": {
+  "normal": "518447ba0ed7b9d8.mp3",
+  "slow": "3bcc3cd322199268.mp3"
+ },
+ "المَسا": {
+  "normal": "b1c27e2ee8890584.mp3",
+  "slow": "aa054b692cfc11a5.mp3"
+ },
  "المَسافة": {
   "normal": "9c21ef3df23938af.mp3",
   "slow": "b90f062b17a9e14e.mp3"
@@ -335,9 +715,37 @@
   "normal": "d1586211f3b5a58d.mp3",
   "slow": "77218b4db8be068b.mp3"
  },
+ "المَطار": {
+  "normal": "d68d5629fab2f66c.mp3",
+  "slow": "40573684fc55148e.mp3"
+ },
+ "المَطْعَم": {
+  "normal": "f6b2b82bce05cb16.mp3",
+  "slow": "98b44296ee461b00.mp3"
+ },
  "اليوم": {
   "normal": "10d5a7502510635d.mp3",
   "slow": "c94ef9d2fed5a5ce.mp3"
+ },
+ "باخُد هادا": {
+  "normal": "a80828d44e28d15b.mp3",
+  "slow": "8b35d86125a05597.mp3"
+ },
+ "بيتو": {
+  "normal": "52c7ad77c73d6822.mp3",
+  "slow": "51212eaf6e64b471.mp3"
+ },
+ "بيتي": {
+  "normal": "1f0416b2b030ace0.mp3",
+  "slow": "cf152975b6dbed39.mp3"
+ },
+ "بيتَك": {
+  "normal": "7dabe542e9c064cd.mp3",
+  "slow": "2f91643802e7af9f.mp3"
+ },
+ "بيتْنا": {
+  "normal": "9a678005854c1de6.mp3",
+  "slow": "b12e9b210f63c8e4.mp3"
  },
  "بيروح": {
   "normal": "ad48ad90dcb3ca6a.mp3",
@@ -346,6 +754,10 @@
  "بيروح عَلى حُمْص؟": {
   "normal": "df3c4293ac753324.mp3",
   "slow": "530693933cb11f91.mp3"
+ },
+ "بيكَفّي، شُكْراً": {
+  "normal": "a55dde6c2c6f1468.mp3",
+  "slow": "55c57dea9f767063.mp3"
  },
  "بَحْكي": {
   "normal": "3b03f5fe423b0454.mp3",
@@ -375,6 +787,26 @@
   "normal": "0e001c33c8045566.mp3",
   "slow": "3c4352a24312c29f.mp3"
  },
+ "بَدّي إتْعَلَّم عَرَبي": {
+  "normal": "d61a00029eea7f73.mp3",
+  "slow": "16fbf6fca6253b5c.mp3"
+ },
+ "بَدّي إرْتاح": {
+  "normal": "e16165f1d203a7e0.mp3",
+  "slow": "aea24fa0a4e0a368.mp3"
+ },
+ "بَدّي إشْتِري": {
+  "normal": "9843c0008e38c9bc.mp3",
+  "slow": "49c614b541679d4a.mp3"
+ },
+ "بَدّي إشْرَب": {
+  "normal": "5adc323facde43f9.mp3",
+  "slow": "d30301523bc94d2b.mp3"
+ },
+ "بَدّي دَوا لَوَجَع الرّاس": {
+  "normal": "0697cf6c6bc82298.mp3",
+  "slow": "338ecc4620737aab.mp3"
+ },
  "بَدّي دُكْتور": {
   "normal": "5f8314bc69a12511.mp3",
   "slow": "3edded130af0b56a.mp3"
@@ -382,6 +814,10 @@
  "بَدّي روح": {
   "normal": "defddc22ee0dc6d1.mp3",
   "slow": "f1245ee18d76cde4.mp3"
+ },
+ "بَدّي روح عَالبيت": {
+  "normal": "c59dab13f99088fa.mp3",
+  "slow": "f9269ac90006e629.mp3"
  },
  "بَدّي روح عَالسّوء": {
   "normal": "e1adb59de16b0a2a.mp3",
@@ -391,6 +827,10 @@
   "normal": "e016ceb0f0a7806e.mp3",
   "slow": "1f74f8e046762448.mp3"
  },
+ "بَدّي شوف": {
+  "normal": "cad3371c45b8411e.mp3",
+  "slow": "fbdf4dc684cca8f2.mp3"
+ },
  "بَدّي شوف الحَكيم": {
   "normal": "cbb2eafef59f4cd8.mp3",
   "slow": "b165b2b0ed9bfe67.mp3"
@@ -399,9 +839,37 @@
   "normal": "511f651606a5264c.mp3",
   "slow": "358d41b69fa55cbc.mp3"
  },
+ "بَدّي صَرِّف دولارات": {
+  "normal": "359e8ae243d6a226.mp3",
+  "slow": "c5ffea5e08a0c133.mp3"
+ },
+ "بَدّي صَرِّف مَصاري": {
+  "normal": "5c160a38f15fe9ce.mp3",
+  "slow": "c88591817c365266.mp3"
+ },
+ "بَدّي كول": {
+  "normal": "be09692fe937d31a.mp3",
+  "slow": "678e162c370609d6.mp3"
+ },
+ "بَدّي نام": {
+  "normal": "9611ec36e0a05416.mp3",
+  "slow": "e97d23817c419a18.mp3"
+ },
+ "بَرْد اليوم!": {
+  "normal": "8bb7cb962e96c856.mp3",
+  "slow": "15907c5d0e257690.mp3"
+ },
  "بَس": {
   "normal": "5ed7a5f48cff198b.mp3",
   "slow": "2a69405a3e19299a.mp3"
+ },
+ "بَس شْوَيّ": {
+  "normal": "524c7e72f9e8138e.mp3",
+  "slow": "aceaca4286ef6611.mp3"
+ },
+ "بَس عَم شوف، شُكْراً": {
+  "normal": "4e50b9646836a337.mp3",
+  "slow": "74b27d6096d50c16.mp3"
  },
  "بَسيطة": {
   "normal": "c41003fb200cf798.mp3",
@@ -414,6 +882,18 @@
  "بَعيدة؟": {
   "normal": "1bd2c0466e342f33.mp3",
   "slow": "c1a92a8935349fcc.mp3"
+ },
+ "بَعْد الضُّهْر": {
+  "normal": "c629135a1362b20d.mp3",
+  "slow": "ab520f2bd7154b24.mp3"
+ },
+ "بَعْد بُكْرا": {
+  "normal": "53cb7891de243432.mp3",
+  "slow": "58b9e5d7e43a3bd2.mp3"
+ },
+ "بَعْد شْوَيّ": {
+  "normal": "b0193728030b329f.mp3",
+  "slow": "31a8cc073de3cf30.mp3"
  },
  "بَعْدين": {
   "normal": "ead980755f1c7da0.mp3",
@@ -435,9 +915,17 @@
   "normal": "e946eb9f14569dd8.mp3",
   "slow": "f19fb7e181c570c5.mp3"
  },
+ "بَيّي": {
+  "normal": "b580420abcf8b5a7.mp3",
+  "slow": "347e0f983418f7ff.mp3"
+ },
  "بُكْرا": {
   "normal": "7fd21b584c75d778.mp3",
   "slow": "e8e3f25411abc84e.mp3"
+ },
+ "بُكْرا الصُّبْح": {
+  "normal": "4a18e69ea3298d98.mp3",
+  "slow": "17b83ddb50fcdfb5.mp3"
  },
  "بِأدّيش": {
   "normal": "faa6d237bd6732c8.mp3",
@@ -450,6 +938,18 @@
  "بِأدّيش هادا؟": {
   "normal": "6665a04645881686.mp3",
   "slow": "0848abb7141cef01.mp3"
+ },
+ "بِالعَرَبي": {
+  "normal": "c56c27140197584d.mp3",
+  "slow": "cf805469108421f4.mp3"
+ },
+ "بِاللّيرة الجْديدة؟": {
+  "normal": "3e355fa7572a21cf.mp3",
+  "slow": "1d7b0e85ffd599ed.mp3"
+ },
+ "بِتْأول": {
+  "normal": "a55214b3659c6984.mp3",
+  "slow": "5b5918c90004c17c.mp3"
  },
  "بِدون": {
   "normal": "1aff42fe4b080440.mp3",
@@ -466,6 +966,10 @@
  "بِفْهَم": {
   "normal": "fe2646c0c8ec5dc9.mp3",
   "slow": "976feb62f76a6a03.mp3"
+ },
+ "بِنْتي": {
+  "normal": "b81224cdf9e84ad2.mp3",
+  "slow": "d7a7000d0e32c5e5.mp3"
  },
  "بْتَخْتَصِر؟": {
   "normal": "7ee175260c1d0f78.mp3",
@@ -487,9 +991,25 @@
   "normal": "3d2f8b4de8cbbc92.mp3",
   "slow": "8fa80897dcd168a8.mp3"
  },
+ "بْتِحْكي عَرَبي منيح!": {
+  "normal": "a942d4c92456d38f.mp3",
+  "slow": "8903195f3dcea29f.mp3"
+ },
+ "بْتِفْتَح": {
+  "normal": "3e643c1c4630087c.mp3",
+  "slow": "bb9fddccd3cc42d7.mp3"
+ },
+ "بْتْسَكِّر": {
+  "normal": "5a22a38f8ac31b63.mp3",
+  "slow": "8a81734acdd16140.mp3"
+ },
  "بْعِشْرين": {
   "normal": "073b9eba0a0a7293.mp3",
   "slow": "b93fbf9fadd10bf4.mp3"
+ },
+ "بْفُنْدُق": {
+  "normal": "59a49597da9bb24b.mp3",
+  "slow": "de72c0856a48a076.mp3"
  },
  "بْوُجودَك": {
   "normal": "8ba894811020792b.mp3",
@@ -515,6 +1035,10 @@
   "normal": "f760c58bcf341934.mp3",
   "slow": "33e7c804f5f55616.mp3"
  },
+ "تاني شارِع": {
+  "normal": "0de61235aaae30fe.mp3",
+  "slow": "5cf1db29cb72bc82.mp3"
+ },
  "تانْية": {
   "normal": "abc6ac388444674b.mp3",
   "slow": "f60feeaec39a8bd9.mp3"
@@ -522,6 +1046,14 @@
  "توجَعْني": {
   "normal": "430f68435e144a10.mp3",
   "slow": "1b649f0f51404226.mp3"
+ },
+ "تَعا": {
+  "normal": "e33c46db26150e06.mp3",
+  "slow": "9a7d2999025aaaa8.mp3"
+ },
+ "تَعي": {
+  "normal": "938cc9d1a9cffde2.mp3",
+  "slow": "3957c2926fa4ad85.mp3"
  },
  "تَعْمِل": {
   "normal": "b583c5b452db6f54.mp3",
@@ -551,6 +1083,14 @@
   "normal": "ba9d1ed5cb1874f1.mp3",
   "slow": "6780884178189681.mp3"
  },
+ "تِصْبَح عَلى خير": {
+  "normal": "59a912ea8c3432b0.mp3",
+  "slow": "e7480f85885d51c6.mp3"
+ },
+ "تِصْبَحي عَلى خير": {
+  "normal": "4fbf45ef0951d648.mp3",
+  "slow": "5d43190bdff9a833.mp3"
+ },
  "تِعْمِل": {
   "normal": "dc53cb77a97f191e.mp3",
   "slow": "dc381321149e5931.mp3"
@@ -570,6 +1110,14 @@
  "تِنْتين": {
   "normal": "f48ad007f95e98d4.mp3",
   "slow": "5baa8e6ab87d5ade.mp3"
+ },
+ "تْأَخَّرْت، آسِف": {
+  "normal": "8c2ce5c3254fbd70.mp3",
+  "slow": "99bc2518b3d7952e.mp3"
+ },
+ "تْأَخَّرْت، آسْفة": {
+  "normal": "6c95bf1aa2920d36.mp3",
+  "slow": "0a24068a31cb3c7f.mp3"
  },
  "تْروح وْتِرْجَع بِالسَّلامة": {
   "normal": "982cac9f43cb52a0.mp3",
@@ -643,9 +1191,25 @@
   "normal": "ab273c578c0f3959.mp3",
   "slow": "18cf476c6764f2bb.mp3"
  },
+ "جاي": {
+  "normal": "3d2cc191f1ad62c1.mp3",
+  "slow": "4c054673197565d6.mp3"
+ },
+ "جوزي": {
+  "normal": "754a78e1a2a324d9.mp3",
+  "slow": "442937db2693b4da.mp3"
+ },
  "جوعان": {
   "normal": "94558c6bed4681c5.mp3",
   "slow": "538691ead2a1ae42.mp3"
+ },
+ "جَنْب": {
+  "normal": "447572565f0acc4a.mp3",
+  "slow": "e06a7928aa8cac03.mp3"
+ },
+ "جَنْب الجامِع": {
+  "normal": "3bd3561209711c36.mp3",
+  "slow": "8e261e34183f74fe.mp3"
  },
  "جَواز السَّفَر": {
   "normal": "df6401ef5b02d0cd.mp3",
@@ -667,6 +1231,10 @@
   "normal": "d50fa2b251fe78b0.mp3",
   "slow": "638a2ab2e1cf5d9f.mp3"
  },
+ "حَرامي!": {
+  "normal": "397a277c095cdb01.mp3",
+  "slow": "20073995181afd94.mp3"
+ },
  "حَساسِيّة": {
   "normal": "db0678d96c0fe8f1.mp3",
   "slow": "94eb61a1b33efc2a.mp3"
@@ -683,6 +1251,14 @@
   "normal": "dc5844a0faba39a7.mp3",
   "slow": "a0af61e65eefd350.mp3"
  },
+ "حِلو!": {
+  "normal": "9dc9b2b0c3f4de92.mp3",
+  "slow": "2bfbf151570ea40a.mp3"
+ },
+ "حِلْوة!": {
+  "normal": "750894e5e72e987a.mp3",
+  "slow": "7620a43d759c9034.mp3"
+ },
  "خير": {
   "normal": "642a02bafad3423c.mp3",
   "slow": "9002fa6d144aff9c.mp3"
@@ -698,6 +1274,10 @@
  "خَمِس دولارات": {
   "normal": "8de736ecc57cf781.mp3",
   "slow": "493ebccf72201b12.mp3"
+ },
+ "خَمِس دَأايِأ": {
+  "normal": "9eb405023774c950.mp3",
+  "slow": "e6bf06f46f7b6ee6.mp3"
  },
  "خَمِسْطَعْش": {
   "normal": "267a9b9e49d19bfb.mp3",
@@ -739,9 +1319,17 @@
   "normal": "f691e35bfcfbf014.mp3",
   "slow": "361a825c85d442c8.mp3"
  },
+ "خَيّي": {
+  "normal": "9c37c37e83317b1f.mp3",
+  "slow": "22a0a8e9853583e1.mp3"
+ },
  "خُبِز": {
   "normal": "df9d73ef0e0fa9be.mp3",
   "slow": "498b00042f396ead.mp3"
+ },
+ "دايْمة بْوُجودَك": {
+  "normal": "fe6f0e40b5d65416.mp3",
+  "slow": "26a45fff10a1f820.mp3"
  },
  "دولار واحِد": {
   "normal": "bd4500741b0a060a.mp3",
@@ -751,13 +1339,29 @@
   "normal": "9ea0518dd4cacbf5.mp3",
   "slow": "4c95b00491b154e4.mp3"
  },
+ "دَأيأة": {
+  "normal": "ae3f56eb2fd4e739.mp3",
+  "slow": "066b498b00f012dc.mp3"
+ },
  "دَرَسْنا": {
   "normal": "fa2dd62c030a9cae.mp3",
   "slow": "30add1f34efb2632.mp3"
  },
+ "دَوا": {
+  "normal": "0de529d37458bae0.mp3",
+  "slow": "19bee6c69d0b74a5.mp3"
+ },
+ "دَوِّر": {
+  "normal": "cd9a16a1e18f87be.mp3",
+  "slow": "671fb0b524808c35.mp3"
+ },
  "دُغْري": {
   "normal": "f0de93a5815fbd55.mp3",
   "slow": "16a27b82de5da836.mp3"
+ },
+ "دُغْري، بَعْدين يَمين": {
+  "normal": "1d91ecc9c0f2457b.mp3",
+  "slow": "14787b5f8f47a9b4.mp3"
  },
  "دُكْتور": {
   "normal": "70be10d6213570f7.mp3",
@@ -779,13 +1383,29 @@
   "normal": "76d99a08821ec081.mp3",
   "slow": "45b4b26016df8bc3.mp3"
  },
+ "رَح تْشَتّي": {
+  "normal": "bd2c13380f1f089f.mp3",
+  "slow": "a9786ac7012c5018.mp3"
+ },
  "رَح روح": {
   "normal": "09afcc3cf3f171f7.mp3",
   "slow": "931e26830965c209.mp3"
  },
+ "رَمَضان كَريم": {
+  "normal": "8133208b3bf6c840.mp3",
+  "slow": "4d2306cecce537a7.mp3"
+ },
  "رُزّ": {
   "normal": "9705925b865f418d.mp3",
   "slow": "55ca2616c694923c.mp3"
+ },
+ "رْفيأي": {
+  "normal": "6c740bb2dd0fcea8.mp3",
+  "slow": "15cbd71a6f1bd53a.mp3"
+ },
+ "رْفيأْتي": {
+  "normal": "a4c745c55746ed8f.mp3",
+  "slow": "90040724f7b03c7e.mp3"
  },
  "زاكي": {
   "normal": "6a06ae883e9ae6a9.mp3",
@@ -843,6 +1463,10 @@
   "normal": "04b38cc90c8f3f57.mp3",
   "slow": "ddefe33d41ed8e38.mp3"
  },
+ "سُفْرة دايْمة": {
+  "normal": "31d9b63894af775c.mp3",
+  "slow": "3a06d5d3a0b9f9fe.mp3"
+ },
  "سُكَّر": {
   "normal": "df1475f04bcc4327.mp3",
   "slow": "2c354d72f31612c2.mp3"
@@ -867,6 +1491,10 @@
   "normal": "576d910d2f909079.mp3",
   "slow": "c32dd80da6d7d49a.mp3"
  },
+ "سِياحة": {
+  "normal": "1fa523079e32af06.mp3",
+  "slow": "55cfa02b099a851e.mp3"
+ },
  "شاي": {
   "normal": "65f83c923bdacd2f.mp3",
   "slow": "1d8e7051fa973a16.mp3"
@@ -874,6 +1502,10 @@
  "شو": {
   "normal": "9dd6df5b655afde4.mp3",
   "slow": "fc5681da6863b394.mp3"
+ },
+ "شو أُلْت؟": {
+  "normal": "b5e9173d669f7dd6.mp3",
+  "slow": "6d6084271f7dd2c9.mp3"
  },
  "شو اسْمَك؟": {
   "normal": "69a719680b39407f.mp3",
@@ -887,6 +1519,38 @@
   "normal": "f2a577efa0fa8af4.mp3",
   "slow": "ec601cd54a50a3a4.mp3"
  },
+ "شو بَدَّك؟": {
+  "normal": "9372ef31088a5635.mp3",
+  "slow": "5a443dc8f633af5e.mp3"
+ },
+ "شو بَدِّك؟": {
+  "normal": "118f6c8453cb754d.mp3",
+  "slow": "164c82a1e3357c2e.mp3"
+ },
+ "شو بْتِشْتِغِل؟": {
+  "normal": "502bfff5e5af4ad8.mp3",
+  "slow": "adb4821948a02fc0.mp3"
+ },
+ "شو بْتِشْتِغْلي؟": {
+  "normal": "40e0da04245b6850.mp3",
+  "slow": "05bc1dbdb931bed6.mp3"
+ },
+ "شو بْتِنْصَحْني؟": {
+  "normal": "8fa13a1c33bb1c66.mp3",
+  "slow": "54e622f9927c01cf.mp3"
+ },
+ "شو رَأْمَك؟": {
+  "normal": "636d2cee57d30168.mp3",
+  "slow": "008739217709cb3a.mp3"
+ },
+ "شو رَأْمِك؟": {
+  "normal": "9d9ebfaed26045aa.mp3",
+  "slow": "c579ce3dae9c9c2d.mp3"
+ },
+ "شو صار؟": {
+  "normal": "902844b5b06f3912.mp3",
+  "slow": "bf3e204e5172f4ca.mp3"
+ },
  "شو عَم تَعْمِل؟": {
   "normal": "33a807179568c9d9.mp3",
   "slow": "4b248c483718ad6a.mp3"
@@ -899,21 +1563,45 @@
   "normal": "1aa54eecc947aba1.mp3",
   "slow": "e2565ef2bc576941.mp3"
  },
+ "شو يَعْني هالكِلْمة؟": {
+  "normal": "b85f4ea3b221b270.mp3",
+  "slow": "299366cfeb3fd246.mp3"
+ },
  "شو؟": {
   "normal": "b52ff88966bcc7e8.mp3",
   "slow": "2471b3fe33d54d70.mp3"
+ },
+ "شوب اليوم!": {
+  "normal": "6fa9b94194dca476.mp3",
+  "slow": "265dcdf3b4fec912.mp3"
  },
  "شوف": {
   "normal": "acf4c79fd65308b2.mp3",
   "slow": "becd6f38db19e8c4.mp3"
  },
+ "شوفي": {
+  "normal": "103ce9389f1ddac2.mp3",
+  "slow": "eeea8327c3121a61.mp3"
+ },
  "شي": {
   "normal": "92399522425a1e08.mp3",
   "slow": "86d241d1bd7d7f28.mp3"
  },
+ "شَغِّل العَدّاد، لَو سَمَحْت": {
+  "normal": "dab7d18ad128414b.mp3",
+  "slow": "25cff4b8188cb048.mp3"
+ },
  "شُكْراً": {
   "normal": "ffa6b0539cd241ce.mp3",
   "slow": "02e8b162f75b93b0.mp3"
+ },
+ "شُكْراً، عَم إتْعَلَّم": {
+  "normal": "029844f8d843b601.mp3",
+  "slow": "4164ee422ff0227d.mp3"
+ },
+ "شْبِعْت، الحَمْدُلِلّه": {
+  "normal": "9499f6a1a818f670.mp3",
+  "slow": "3f46d49a4d16af09.mp3"
  },
  "شْلون؟": {
   "normal": "a109a4d6dcdb1114.mp3",
@@ -938,6 +1626,10 @@
  "شْوَيّ شْوَيّ، لَو سَمَحْت": {
   "normal": "6ef6d59999aaab69.mp3",
   "slow": "31d3ffe0b06b95c6.mp3"
+ },
+ "صار مْأَخَّر": {
+  "normal": "5973cca1171da36f.mp3",
+  "slow": "8b3842f32ccaaee6.mp3"
  },
  "صَباح": {
   "normal": "607fc70dbbcd33f9.mp3",
@@ -971,6 +1663,18 @@
   "normal": "0c90fd4be156c851.mp3",
   "slow": "9b9e8529fcf1bbde.mp3"
  },
+ "صَرِّف": {
+  "normal": "b82fbce9a25c0416.mp3",
+  "slow": "fc7b77da896b13c9.mp3"
+ },
+ "صَرّاف": {
+  "normal": "2799c42d549db8aa.mp3",
+  "slow": "158fe9a971aa5195.mp3"
+ },
+ "صَوِّر": {
+  "normal": "01a48d72c78af9db.mp3",
+  "slow": "02360ca9ff3985ee.mp3"
+ },
  "صَيْدَلي": {
   "normal": "c99b444b8023bfef.mp3",
   "slow": "26ccb2df34d8968a.mp3"
@@ -979,9 +1683,25 @@
   "normal": "b3b130b2d5e0bcda.mp3",
   "slow": "5178a8ecee80a16a.mp3"
  },
+ "ضاع جَوازي": {
+  "normal": "dac0e22f8d953b50.mp3",
+  "slow": "a344fbc83131cdbe.mp3"
+ },
+ "ضاعِت مَحْفَظْتي": {
+  "normal": "ab1d42ced335782a.mp3",
+  "slow": "ae7083b8a73174cd.mp3"
+ },
+ "طاوْلة لَتْنين، لَو سَمَحْت": {
+  "normal": "75549d974830481a.mp3",
+  "slow": "c66f113e4dacacc3.mp3"
+ },
  "طَب": {
   "normal": "2a1ee56da2e93084.mp3",
   "slow": "b697cbb7e9a41930.mp3"
+ },
+ "طَبْعاً": {
+  "normal": "ac1c45e721972f99.mp3",
+  "slow": "acfb148ff67e120e.mp3"
  },
  "طَريء": {
   "normal": "571b0ec71fd2ee73.mp3",
@@ -995,6 +1715,26 @@
   "normal": "34c1797973bc8c32.mp3",
   "slow": "eb6a5b722eef053f.mp3"
  },
+ "عيد مْبارَك": {
+  "normal": "bb7bdbff84419985.mp3",
+  "slow": "0863457d10972f71.mp3"
+ },
+ "عيلة": {
+  "normal": "67d9841cd780c446.mp3",
+  "slow": "6a2574128ce36c05.mp3"
+ },
+ "عَالبيت": {
+  "normal": "ae4d552f9323eca9.mp3",
+  "slow": "026224f2d17b4724.mp3"
+ },
+ "عَالسّاعة": {
+  "normal": "e3bd4f8dba07e785.mp3",
+  "slow": "f3be7720a7af674b.mp3"
+ },
+ "عَالسّاعة خَمْسة": {
+  "normal": "ba2343c977560616.mp3",
+  "slow": "abf52942a463a33a.mp3"
+ },
  "عَالسّوء": {
   "normal": "15ab3f49aeb67f2c.mp3",
   "slow": "3cf14fd8dd3f28a4.mp3"
@@ -1002,6 +1742,14 @@
  "عَالسّوء، لَو سَمَحْت": {
   "normal": "cec7a77e76711560.mp3",
   "slow": "ccc7f9a8e946b52a.mp3"
+ },
+ "عَجَبَتَك الشّام؟": {
+  "normal": "a54d22000366b1df.mp3",
+  "slow": "68f1dd4f81613714.mp3"
+ },
+ "عَجَبَتِك الشّام؟": {
+  "normal": "81ba43899e969e6f.mp3",
+  "slow": "eb1e6876db71af24.mp3"
  },
  "عَرَبي": {
   "normal": "b882943433bcf04f.mp3",
@@ -1035,13 +1783,49 @@
   "normal": "2fc929850d0bcbb5.mp3",
   "slow": "4aa23c311ac4f91d.mp3"
  },
+ "عَلى راحْتَك": {
+  "normal": "9fea288b542204a6.mp3",
+  "slow": "c16b6ce94d40ef83.mp3"
+ },
+ "عَلى راحْتِك": {
+  "normal": "5fdb8f48095362ec.mp3",
+  "slow": "6e67b56750649534.mp3"
+ },
  "عَلى راسي": {
   "normal": "01ac37a0fea45f8c.mp3",
   "slow": "340c3ce98c723902.mp3"
  },
+ "عَلى يَسارَك": {
+  "normal": "4ef15ea31393ba7a.mp3",
+  "slow": "83f09ca411eda9c6.mp3"
+ },
+ "عَلى يَسارِك": {
+  "normal": "d9910ba970e0aff6.mp3",
+  "slow": "7a6fa5e6445e96a5.mp3"
+ },
+ "عَلى يَمينَك": {
+  "normal": "3c5dd1f3e33acb95.mp3",
+  "slow": "67cc8b271f55e651.mp3"
+ },
+ "عَلى يَمينِك": {
+  "normal": "c5efb6255d4fc934.mp3",
+  "slow": "2f647f25ec1e6499.mp3"
+ },
+ "عَلينا وْعَليك": {
+  "normal": "e75e1df1c4c5d2fb.mp3",
+  "slow": "7d2e764bcc3ff717.mp3"
+ },
  "عَم": {
   "normal": "5d0bb3d33e6a6ae2.mp3",
   "slow": "570b9c44c878b6da.mp3"
+ },
+ "عَم إتْعَلَّم عَرَبي": {
+  "normal": "b11cfc9790f6c58d.mp3",
+  "slow": "35c4596d0d5fc52e.mp3"
+ },
+ "عَم إسْتَنّى حَدا": {
+  "normal": "e33d946f085807f7.mp3",
+  "slow": "88280950511ca7c1.mp3"
  },
  "عَم بِشْرَب": {
   "normal": "660fd4cbee3a9cbb.mp3",
@@ -1051,6 +1835,26 @@
   "normal": "f856e00dd0a9e03d.mp3",
   "slow": "2e6209b4e658ce9c.mp3"
  },
+ "عَم دَوِّر عَلى فُنْدُق": {
+  "normal": "b21cc09cf1aa4394.mp3",
+  "slow": "af3e92242691a597.mp3"
+ },
+ "عَن إذْنَك": {
+  "normal": "88c11141e601b2a2.mp3",
+  "slow": "58cb352f52b328f7.mp3"
+ },
+ "عَن إذْنِك": {
+  "normal": "92b3f86a22d2da2e.mp3",
+  "slow": "6d85e9902d65483a.mp3"
+ },
+ "عَن جَدّ؟": {
+  "normal": "2ecd253011ea20a0.mp3",
+  "slow": "d84f16d0e55881b9.mp3"
+ },
+ "عُمْري تْلاتين سِنة": {
+  "normal": "2c7e6cff9dbff5fc.mp3",
+  "slow": "9806df7ba33acb25.mp3"
+ },
  "عِشْرين": {
   "normal": "818c6927d76cd28f.mp3",
   "slow": "402fbd35d761f007.mp3"
@@ -1058,6 +1862,10 @@
  "عِشْرين ألْف": {
   "normal": "48be639c5b07c9fd.mp3",
   "slow": "b2a9eee1168c9c68.mp3"
+ },
+ "عِنْد الإشارة": {
+  "normal": "e1b32fe78c1207dd.mp3",
+  "slow": "33440b747490859c.mp3"
  },
  "عِنْدي": {
   "normal": "d7b702d46c71f7d8.mp3",
@@ -1071,6 +1879,18 @@
   "normal": "0af5913a448f2d9d.mp3",
   "slow": "0a866eb06249d2ec.mp3"
  },
+ "عِنْدي رَشْح": {
+  "normal": "d331e1f55a93bf39.mp3",
+  "slow": "84e533b72a6650bd.mp3"
+ },
+ "عِنْدي سُخونة": {
+  "normal": "3954223c48d841d0.mp3",
+  "slow": "6d38d2163c5a4a3c.mp3"
+ },
+ "عِنْدي سُكَّري": {
+  "normal": "0ca1566140909916.mp3",
+  "slow": "6b4d3d6b1d42a521.mp3"
+ },
  "عِنْدي وَجَع هون": {
   "normal": "ca19592a2c4da3d6.mp3",
   "slow": "e5e69f8306745bc8.mp3"
@@ -1083,6 +1903,14 @@
   "normal": "2f3f92960a31292e.mp3",
   "slow": "d93cfbb957af2b2f.mp3"
  },
+ "عِنْدَك واتْساب؟": {
+  "normal": "1584d6cedef044e2.mp3",
+  "slow": "d93648097fe60683.mp3"
+ },
+ "عِنْدَك وْلاد؟": {
+  "normal": "0d8adf8808fcf899.mp3",
+  "slow": "4f0ee9319af8aed0.mp3"
+ },
  "عِنْدَك؟": {
   "normal": "20d41e3a8e06bf0b.mp3",
   "slow": "2b04e80a27c94a97.mp3"
@@ -1091,9 +1919,25 @@
   "normal": "0fe2608dbe3da748.mp3",
   "slow": "1d3f22901d34fcc7.mp3"
  },
+ "عِنْدِك واتْساب؟": {
+  "normal": "bd5ed208c4922551.mp3",
+  "slow": "638c84434d0b7c11.mp3"
+ },
+ "عِنْدِك وْلاد؟": {
+  "normal": "0eb45805d7b8b304.mp3",
+  "slow": "ecf012d298296171.mp3"
+ },
  "عِنْدِك؟": {
   "normal": "6dfe63a027bf530b.mp3",
   "slow": "ec67503ac5363709.mp3"
+ },
+ "عْطيني": {
+  "normal": "44e8a181fb15b7f0.mp3",
+  "slow": "94d67120fb9b0f71.mp3"
+ },
+ "عْطيني هادا، لَو سَمَحْت": {
+  "normal": "f5e5d4a09dc8c785.mp3",
+  "slow": "384e29addd677b09.mp3"
  },
  "غالي": {
   "normal": "5e223b82152bcf74.mp3",
@@ -1119,9 +1963,21 @@
   "normal": "da4979cdcae33288.mp3",
   "slow": "7f6315e2e0a75700.mp3"
  },
+ "فوت": {
+  "normal": "6e6a4401b3c932c2.mp3",
+  "slow": "1bab36062f67edb0.mp3"
+ },
+ "فوتي": {
+  "normal": "e548ce9165a7a0dd.mp3",
+  "slow": "a150256217ebf0fb.mp3"
+ },
  "في": {
   "normal": "b4ec8c32abeb6cbb.mp3",
   "slow": "d53d7b4d833768e3.mp3"
+ },
+ "في أْياس تاني؟": {
+  "normal": "3a9ad338f9bae132.mp3",
+  "slow": "c3608e2317625996.mp3"
  },
  "في تاكْسي هون؟": {
   "normal": "4c4521893673fee9.mp3",
@@ -1131,17 +1987,33 @@
   "normal": "e1aea3c9743233be.mp3",
   "slow": "e5e079b364867312.mp3"
  },
+ "في حَمّام هون؟": {
+  "normal": "bbf7d0d5b98e5c0f.mp3",
+  "slow": "859dc0eddb112656.mp3"
+ },
  "في زَحْمة اليوم؟": {
   "normal": "a1e6b980b157772f.mp3",
   "slow": "33bc8a4c5f9e47fe.mp3"
+ },
+ "في صَرّاف أريب؟": {
+  "normal": "240f19494f26db56.mp3",
+  "slow": "7a1177602f267c55.mp3"
  },
  "في صَيْدَلِيّة أريبة؟": {
   "normal": "aa8bcc2189cb7430.mp3",
   "slow": "ac02a5c5b80f1325.mp3"
  },
+ "في كيس؟": {
+  "normal": "5198469d0370ec30.mp3",
+  "slow": "f2089b19de7f284a.mp3"
+ },
  "في كَهْرَبا هَلّأ؟": {
   "normal": "5306cd78a19e968a.mp3",
   "slow": "13c1c937fd31605d.mp3"
+ },
+ "في لون تاني؟": {
+  "normal": "970b44065159910f.mp3",
+  "slow": "c81be87cde52de70.mp3"
  },
  "في واي فاي؟": {
   "normal": "7621b69f01a8289b.mp3",
@@ -1167,13 +2039,37 @@
   "normal": "37e5c48abacd112e.mp3",
   "slow": "9d2c764a44529de1.mp3"
  },
+ "فيني جَرّبو؟": {
+  "normal": "9b001eeebc642356.mp3",
+  "slow": "9de4f09b0f4ba61c.mp3"
+ },
+ "فيني صَوِّر؟": {
+  "normal": "b952df1fb1e7dfe7.mp3",
+  "slow": "4d848d010acb9b7d.mp3"
+ },
+ "فيني فوت؟": {
+  "normal": "5958bf621d6330f2.mp3",
+  "slow": "fe2cf441112c6f26.mp3"
+ },
+ "فُنْدُق": {
+  "normal": "6e22bd73ca9743d9.mp3",
+  "slow": "87f9a5cf25767c94.mp3"
+ },
  "قَهْوة": {
   "normal": "3e0ec03974db7b9b.mp3",
   "slow": "db4bd32b08f9b89d.mp3"
  },
+ "كول": {
+  "normal": "60fd0a7ea56793ff.mp3",
+  "slow": "4595f31783997a07.mp3"
+ },
  "كيف": {
   "normal": "04aee7863a79447c.mp3",
   "slow": "21717b74636edb39.mp3"
+ },
+ "كيف بِتْأول هادا بِالعَرَبي؟": {
+  "normal": "da10060e27fb7e13.mp3",
+  "slow": "b2f5e06fecc3bde1.mp3"
  },
  "كيف فيني روح عَالسّوء؟": {
   "normal": "03b6ca6a0586acab.mp3",
@@ -1203,6 +2099,10 @@
   "normal": "b72c0b01d0b710e0.mp3",
   "slow": "221212d46afd11f2.mp3"
  },
+ "كَم مَرّة بِاليوم؟": {
+  "normal": "a11b9cd441649c48.mp3",
+  "slow": "ab341d632aa610a2.mp3"
+ },
  "كَم وَلَد عِنْدَك؟": {
   "normal": "9ad76b2fe6f49fe9.mp3",
   "slow": "0676fcd1c25f8493.mp3"
@@ -1211,9 +2111,21 @@
   "normal": "e1a214dee3e41471.mp3",
   "slow": "2deb5181c1619400.mp3"
  },
+ "كَمان واحِد، لَو سَمَحْت": {
+  "normal": "04f59588824c2ee6.mp3",
+  "slow": "f7ddcc223de41c2a.mp3"
+ },
  "كَهْرَبا": {
   "normal": "2f8b73c43533d529.mp3",
   "slow": "2a7c3b5d7bb4913f.mp3"
+ },
+ "كِلّ سِنة وْإنْتي سالْمة": {
+  "normal": "45242d53c3918bfb.mp3",
+  "slow": "c0ab457cd949dc94.mp3"
+ },
+ "كِلّ سِنة وْإنْتَ سالِم": {
+  "normal": "b445e5d950bc45d9.mp3",
+  "slow": "ffe6da859ae2337d.mp3"
  },
  "كِلّ شي": {
   "normal": "45379e6529422996.mp3",
@@ -1223,9 +2135,17 @@
   "normal": "128011c5c3a8fc29.mp3",
   "slow": "5e6670cee982ba29.mp3"
  },
+ "كِلّ يوم": {
+  "normal": "ad44d12828c0fb3e.mp3",
+  "slow": "bb66a25297d9ee5e.mp3"
+ },
  "كْتير": {
   "normal": "0312c78631c5b9d3.mp3",
   "slow": "4d98264bddbdc0fc.mp3"
+ },
+ "كْتير حِلْوة!": {
+  "normal": "c81f674bf8ae7ea7.mp3",
+  "slow": "8d8ef3e4406e4958.mp3"
  },
  "كْتير هيك، يا مْعَلِّم!": {
   "normal": "fe262a8938bd838b.mp3",
@@ -1235,6 +2155,18 @@
   "normal": "667816c3955e0eba.mp3",
   "slow": "d386519b0045e180.mp3"
  },
+ "لأ، تاني مَرّة": {
+  "normal": "4752f74db817456c.mp3",
+  "slow": "a8bab58d410671ae.mp3"
+ },
+ "لأ، لِسّا": {
+  "normal": "dc47599eadb8632d.mp3",
+  "slow": "fb34d910bea69001.mp3"
+ },
+ "لأ، ما عِنْدي": {
+  "normal": "3babcba307731818.mp3",
+  "slow": "0d1a061c5ca84e95.mp3"
+ },
  "لا تِنْسى": {
   "normal": "e750dc59130f1567.mp3",
   "slow": "8244a118029a2002.mp3"
@@ -1242,6 +2174,10 @@
  "لا، شُكْراً": {
   "normal": "18b0837168e27ae8.mp3",
   "slow": "4f0719fd842c6f34.mp3"
+ },
+ "لاأي": {
+  "normal": "d428b94cfb5532b7.mp3",
+  "slow": "83f8ad2e6974cb99.mp3"
  },
  "لازِم": {
   "normal": "64a217ec3a414450.mp3",
@@ -1315,9 +2251,29 @@
   "normal": "a9de4749d303e199.mp3",
   "slow": "f48e08a0a6b13ea7.mp3"
  },
+ "لِسّا بَكّير": {
+  "normal": "6c7391588a2c5a90.mp3",
+  "slow": "78282f658cfcdba4.mp3"
+ },
+ "لِسّا شْوَيّ": {
+  "normal": "9ddf2f45612fe094.mp3",
+  "slow": "55b15728c5658662.mp3"
+ },
+ "لِفّ يَسار": {
+  "normal": "0176cce24fbe46b5.mp3",
+  "slow": "7b8173e0f4d40cb7.mp3"
+ },
+ "لِفّ يَمين": {
+  "normal": "679277ccbdcc7977.mp3",
+  "slow": "21110ca2011ff940.mp3"
+ },
  "ما": {
   "normal": "2d7c75fa6ebf3bf7.mp3",
   "slow": "d6811ef56d59b6bb.mp3"
+ },
+ "ما باكُل لَحْمة": {
+  "normal": "d6ec25ce498fb0d6.mp3",
+  "slow": "dfa089d6e9e8d6f8.mp3"
  },
  "ما بَحْكي عَرَبي": {
   "normal": "1a1d0714a46104d1.mp3",
@@ -1347,9 +2303,17 @@
   "normal": "c4aabdbe906285f9.mp3",
   "slow": "9d9867f079cf231d.mp3"
  },
+ "ما عِنْدي فِكْرة": {
+  "normal": "5b37e55016ee5aae.mp3",
+  "slow": "6f0a7bbb04e32943.mp3"
+ },
  "ما في": {
   "normal": "77c9592fc0292904.mp3",
   "slow": "5383d7dd4a063429.mp3"
+ },
+ "ما في داعي": {
+  "normal": "dd1102e9e93bb6fc.mp3",
+  "slow": "52ccb6096b99fe3a.mp3"
  },
  "ما في شي جْديد": {
   "normal": "972e682febb350c9.mp3",
@@ -1359,6 +2323,10 @@
   "normal": "dd2a12c0ee026951.mp3",
   "slow": "0ea3a007553de892.mp3"
  },
+ "ما فيني": {
+  "normal": "a866ce33f34d2573.mp3",
+  "slow": "8b39d563813874c1.mp3"
+ },
  "ما فْهِمْت": {
   "normal": "c34b20c5f50f8073.mp3",
   "slow": "b39b2d4dbb9a2c0a.mp3"
@@ -1366,6 +2334,10 @@
  "ما مَعي": {
   "normal": "1be5349ba517978e.mp3",
   "slow": "25bc42ffaef08dc0.mp3"
+ },
+ "ما مَعي فْراطة": {
+  "normal": "54fa370e0386bd3c.mp3",
+  "slow": "b0b05ed6dc41b2d1.mp3"
  },
  "ماشي": {
   "normal": "df69e99c13afa6a0.mp3",
@@ -1439,6 +2411,10 @@
   "normal": "4aedee7345abe6c5.mp3",
   "slow": "15c038fd64614dd2.mp3"
  },
+ "مَرْتي": {
+  "normal": "89162a369b05e1c9.mp3",
+  "slow": "be339a3f5ce737f5.mp3"
+ },
  "مَرْحَبا": {
   "normal": "631b24f79a1155fa.mp3",
   "slow": "8276818e2a0c82dc.mp3"
@@ -1467,6 +2443,10 @@
   "normal": "774314b64937a74f.mp3",
   "slow": "91f4b82f747a8115.mp3"
  },
+ "مَصاري": {
+  "normal": "8a8e72093474aa90.mp3",
+  "slow": "0c4f4cdd51cfb75c.mp3"
+ },
  "مَظْبوط": {
   "normal": "baa250b10632db84.mp3",
   "slow": "1b25734147384d4e.mp3"
@@ -1479,25 +2459,69 @@
   "normal": "7bb230500b58a7ae.mp3",
   "slow": "8def658a7047d481.mp3"
  },
+ "مَعَك فْراطة؟": {
+  "normal": "a9cec0f307164da0.mp3",
+  "slow": "66455f3de1ef4a32.mp3"
+ },
+ "مَعِك فْراطة؟": {
+  "normal": "bccfa5b8c4acbd43.mp3",
+  "slow": "7f7cba0f3c6b3a13.mp3"
+ },
+ "مَعْأول؟": {
+  "normal": "572f8125db31c33c.mp3",
+  "slow": "e0a52d629d0b3a3d.mp3"
+ },
  "مَعْليش": {
   "normal": "d04057ddd2453563.mp3",
   "slow": "f1afdb361852b63e.mp3"
+ },
+ "مَفْتوح": {
+  "normal": "4fa1cb53d29d9a1f.mp3",
+  "slow": "4d3dde512df9a110.mp3"
+ },
+ "مَفْتوح يوم الجُمْعة؟": {
+  "normal": "c08b3b1a0af1b201.mp3",
+  "slow": "b0edf87e9284966a.mp3"
+ },
+ "مَفْتوح؟": {
+  "normal": "fe357cd0bdb6ed9d.mp3",
+  "slow": "34450933c9777a6b.mp3"
  },
  "مَيّ": {
   "normal": "77a6577b3ab399c0.mp3",
   "slow": "b0fc053f9922319f.mp3"
  },
+ "مَيّ مَعْدَنِيّة": {
+  "normal": "63a83e561442b2de.mp3",
+  "slow": "cdbebd56942ed5b3.mp3"
+ },
  "مُساعَدة!": {
   "normal": "b48ccce2dc25f95a.mp3",
   "slow": "74165993862c3715.mp3"
+ },
+ "مُمْتاز!": {
+  "normal": "c7e819d1af6cab21.mp3",
+  "slow": "76d5807e94df5dcf.mp3"
  },
  "مُمْكِن": {
   "normal": "e9a4dca4a0759c92.mp3",
   "slow": "b3095d9ee8cf5483.mp3"
  },
+ "مُمْكِن المِنْيو؟": {
+  "normal": "1e03b4abb490d55f.mp3",
+  "slow": "fdb3b8ee0760a8ae.mp3"
+ },
  "مُمْكِن بْخَمْسين؟": {
   "normal": "3988539938523c1e.mp3",
   "slow": "95fec4e3a5673cb5.mp3"
+ },
+ "مُمْكِن تِسْتَنّى شْوَيّ؟": {
+  "normal": "85adeb8071d86d64.mp3",
+  "slow": "9766ed0efc622050.mp3"
+ },
+ "مُمْكِن تِكْتِبْلي ياها؟": {
+  "normal": "ec2039ded6d498a6.mp3",
+  "slow": "4be289923f5fa049.mp3"
  },
  "مُمْكِن تْساعِدْني؟": {
   "normal": "855ecb111d4b65ac.mp3",
@@ -1583,6 +2607,10 @@
   "normal": "96bf43b44730f0e8.mp3",
   "slow": "544de026102da1b6.mp3"
  },
+ "مْسَكَّر": {
+  "normal": "554359092b1cd173.mp3",
+  "slow": "54375c2018ec77bf.mp3"
+ },
  "مْنين": {
   "normal": "9c1c0044390df32a.mp3",
   "slow": "3221cb948e99852a.mp3"
@@ -1591,9 +2619,25 @@
   "normal": "fe59b86fffbec5c3.mp3",
   "slow": "081ec0f027fdf2b6.mp3"
  },
+ "نازِل": {
+  "normal": "3aa232a605c89926.mp3",
+  "slow": "c0bba7808b728fed.mp3"
+ },
+ "نام": {
+  "normal": "06dc6f93bb740155.mp3",
+  "slow": "2ea0bb5bca23e0b0.mp3"
+ },
  "نَباتي": {
   "normal": "5feb0505051a3dac.mp3",
   "slow": "fb45064e252318f4.mp3"
+ },
+ "نَزِّلْني هون، لَو سَمَحْت": {
+  "normal": "d0e97a01c771535b.mp3",
+  "slow": "518a18f6f223be14.mp3"
+ },
+ "نَعيماً": {
+  "normal": "abf61828775a6c7f.mp3",
+  "slow": "ae01d94a640fac95.mp3"
  },
  "نَفْس الشّي": {
   "normal": "4cd978f1685ab67b.mp3",
@@ -1607,6 +2651,14 @@
   "normal": "ce3c011a89c00edf.mp3",
   "slow": "7dbdd09ba7b3171e.mp3"
  },
+ "نِحْنا": {
+  "normal": "ff370ae7556cd634.mp3",
+  "slow": "9c8f295f78e0170c.mp3"
+ },
+ "نْروح": {
+  "normal": "361c35f6002d57e6.mp3",
+  "slow": "0d0743d7a33b3b43.mp3"
+ },
  "هاد": {
   "normal": "f2110f82475daf0c.mp3",
   "slow": "1442ce5120324530.mp3"
@@ -1614,6 +2666,14 @@
  "هادا": {
   "normal": "9badfaf092807943.mp3",
   "slow": "35f5a664201836fd.mp3"
+ },
+ "هالأُسْبوع": {
+  "normal": "4d3f4ef4291045bc.mp3",
+  "slow": "8a93f67339c39a5f.mp3"
+ },
+ "هالكِلْمة": {
+  "normal": "910dd85408276ef9.mp3",
+  "slow": "60a16ede0a371497.mp3"
  },
  "هاي": {
   "normal": "3169d7bedae9e6b9.mp3",
@@ -1631,6 +2691,10 @@
   "normal": "c5d43819676306d8.mp3",
   "slow": "3275cee44cf96712.mp3"
  },
+ "هيك صَحّ؟": {
+  "normal": "5dbcb5dda16230a8.mp3",
+  "slow": "917c61c42e9306b7.mp3"
+ },
  "هَداك": {
   "normal": "d6fa900d7e7f8d0d.mp3",
   "slow": "3415356f57cd944c.mp3"
@@ -1646,6 +2710,26 @@
  "هَلّأ": {
   "normal": "1afd35685eb58a76.mp3",
   "slow": "bf3a06b7f4f346c1.mp3"
+ },
+ "هَلّأ هَلّأ": {
+  "normal": "02897a1cccaa9132.mp3",
+  "slow": "7913fa192e93f25d.mp3"
+ },
+ "هُوِّي": {
+  "normal": "571b1e0bf192e649.mp3",
+  "slow": "544b24ef10ecd58e.mp3"
+ },
+ "هُوِّي هون": {
+  "normal": "afd2feac47d163fb.mp3",
+  "slow": "d26f55ce05751734.mp3"
+ },
+ "هِنِّي": {
+  "normal": "40ddd053a4b23aa7.mp3",
+  "slow": "7b488317ccca7b54.mp3"
+ },
+ "هِيِّي": {
+  "normal": "ca8fd5e2ff961790.mp3",
+  "slow": "744d7dbb06fd0208.mp3"
  },
  "واحِد": {
   "normal": "028c86e24798dbf1.mp3",
@@ -1663,13 +2747,25 @@
   "normal": "1fab90f4ba9603d9.mp3",
   "slow": "9ea8473c5634972f.mp3"
  },
+ "وين الشُّرْطة؟": {
+  "normal": "266672848210f38d.mp3",
+  "slow": "f983918c88fc3b87.mp3"
+ },
  "وين الفُنْدُق؟": {
   "normal": "f17a675f1b80435c.mp3",
   "slow": "2e705fdc6a21cf50.mp3"
  },
+ "وين الكَراج؟": {
+  "normal": "8ab041c08933da42.mp3",
+  "slow": "def979b8f9192e09.mp3"
+ },
  "وين المَشْفى؟": {
   "normal": "0a64e919ec0d78fd.mp3",
   "slow": "ebeee1a00e3e77bc.mp3"
+ },
+ "وين فيني لاأي صَرّاف؟": {
+  "normal": "4b99f59002bc9435.mp3",
+  "slow": "af7598deb0c2726d.mp3"
  },
  "وين؟": {
   "normal": "494c3ec87d810836.mp3",
@@ -1695,9 +2791,17 @@
   "normal": "a840dfdebf029bae.mp3",
   "slow": "9a2e9137c0fada08.mp3"
  },
+ "وَجَع الرّاس": {
+  "normal": "fed0a010d5539d2d.mp3",
+  "slow": "d61de0222b0370ee.mp3"
+ },
  "وَحْدة": {
   "normal": "ee25849b6ac18dca.mp3",
   "slow": "426a815e9f08f293.mp3"
+ },
+ "وَرا": {
+  "normal": "245df332f67dad8b.mp3",
+  "slow": "2158fb61e7005d02.mp3"
  },
  "وَعَلَيْكُم السَّلام": {
   "normal": "b54e9e69cf76034f.mp3",
@@ -1715,13 +2819,49 @@
   "normal": "9a7b333db224329b.mp3",
   "slow": "0ddb64e5742a2c9d.mp3"
  },
+ "وْإنْتي مِن أهْلو": {
+  "normal": "86a6e40fbcb96137.mp3",
+  "slow": "487e1f5b47c40c9d.mp3"
+ },
  "وْإنْتي؟": {
   "normal": "e40920de827ed328.mp3",
   "slow": "da390ff1ee0bc50a.mp3"
  },
+ "وْإنْتَ سالِم": {
+  "normal": "7e30b555d83ed01b.mp3",
+  "slow": "f537229ee5949bc0.mp3"
+ },
+ "وْإنْتَ مِن أهْلو": {
+  "normal": "1e7a2e9e24dd5e80.mp3",
+  "slow": "f89cbb3a9011170f.mp3"
+ },
  "وْإنْتَ؟": {
   "normal": "65eb4396e49a3883.mp3",
   "slow": "fba166f79a0935f9.mp3"
+ },
+ "وْرِبْع": {
+  "normal": "5e3f6821e6beaf3b.mp3",
+  "slow": "b115a0decc2ed19a.mp3"
+ },
+ "وْصِلْنا؟": {
+  "normal": "8f54359cce99fcf1.mp3",
+  "slow": "d51d8b5bf1b2c543.mp3"
+ },
+ "وْلاد": {
+  "normal": "00e8c973ff160fb5.mp3",
+  "slow": "4352bdad43c981eb.mp3"
+ },
+ "وْنُصّ": {
+  "normal": "1af49d935dd75367.mp3",
+  "slow": "9711529acd00d999.mp3"
+ },
+ "يا حَرام": {
+  "normal": "ec723588f772444a.mp3",
+  "slow": "1d95f5d7a1bfd4de.mp3"
+ },
+ "يا ريت": {
+  "normal": "57e9784a08b1785f.mp3",
+  "slow": "702057799e0f5bed.mp3"
  },
  "يا مْعَلِّم": {
   "normal": "058567c303b38dc7.mp3",
@@ -1747,6 +2887,10 @@
   "normal": "54283ca8cf4d413e.mp3",
   "slow": "a345788c3255792f.mp3"
  },
+ "يوم": {
+  "normal": "f40bc97ad54f0e8a.mp3",
+  "slow": "19bef64d94bef4af.mp3"
+ },
  "يَسار": {
   "normal": "358bb345755b179b.mp3",
   "slow": "90ed377d06b22980.mp3"
@@ -1758,6 +2902,10 @@
  "يَلّا": {
   "normal": "a481abf39eba491e.mp3",
   "slow": "7537786ad4fa1993.mp3"
+ },
+ "يَلّا نْروح": {
+  "normal": "2ae3a0aefc350335.mp3",
+  "slow": "79ece3c1194952ea.mp3"
  },
  "يَمين": {
   "normal": "59febd59cd6925e4.mp3",

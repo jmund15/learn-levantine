@@ -1,0 +1,392 @@
+{
+  "id": "reactions",
+  "order": 6,
+  "title": "Reactions & Fillers",
+  "icon": "💬",
+  "blurb": "Yes, no, okay, wallah, inshāʾallāh: keep real-time speech flowing.",
+  "intro": "Short reactions and fillers keep a live conversation moving. Watch especially for mbala: if someone asks a negative question (\"Don't you speak Arabic?\", \"You don't want tea?\"), answering ē (yes) confirms the negative. mbala contradicts it: \"yes, actually I do!\"",
+  "tips": [
+    "laʾ ends in a crisp glottal stop: cut the air off sharply.",
+    "Add mū hēk? to the end of a statement with rising tone to check someone agrees."
+  ],
+  "sections": [
+    {
+      "title": "Yes, no, okay",
+      "items": [
+        {
+          "id": "e",
+          "translit": "Ē",
+          "ar": "إي",
+          "en": "Yes",
+          "note": "Distinctly Syrian. Also heard as ā or āh."
+        },
+        {
+          "id": "laa",
+          "translit": "Laʾ",
+          "ar": "لأ",
+          "en": "No"
+        },
+        {
+          "id": "mbala",
+          "translit": "Mbala",
+          "ar": "مْبَلى",
+          "en": "Yes (contradicting a negative question)",
+          "grammar": [
+            "mbala"
+          ]
+        },
+        {
+          "id": "tayyeb",
+          "translit": "Ṭayyeb",
+          "ar": "طَيِّب",
+          "en": "Okay",
+          "alt": [
+            {
+              "label": "short",
+              "translit": "Ṭab",
+              "ar": "طَب"
+            }
+          ]
+        },
+        {
+          "id": "mashi",
+          "translit": "Māshi",
+          "ar": "ماشي",
+          "en": "Will do / fine",
+          "note": "Accepting a fare, confirming a plan."
+        },
+        {
+          "id": "tamam",
+          "translit": "Tamām",
+          "ar": "تَمام",
+          "en": "Perfect / all good"
+        },
+        {
+          "id": "mazbut",
+          "translit": "Maẓbūṭ",
+          "ar": "مَظْبوط",
+          "en": "Exactly / that's right",
+          "note": "Confirm directions, numbers or an assumption."
+        },
+        {
+          "id": "sahh",
+          "translit": "Ṣaḥḥ",
+          "ar": "صَحّ",
+          "en": "Correct"
+        },
+        {
+          "id": "ghalat",
+          "translit": "Ghalaṭ",
+          "ar": "غَلَط",
+          "en": "Wrong / a mistake"
+        }
+      ]
+    },
+    {
+      "title": "Happy to help",
+      "note": "Enthusiastic replies to a favor or request, from a host or a taxi driver.",
+      "items": [
+        {
+          "id": "tekram-aynak",
+          "translit": "Tekram ʿaynak",
+          "ar": "تِكْرَم عَينَك",
+          "en": "With pleasure (lit. your eye will be honored)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Tekram ʿaynek",
+              "ar": "تِكْرَم عَينِك"
+            },
+            {
+              "label": "short",
+              "translit": "Tekram",
+              "ar": "تِكْرَم"
+            }
+          ]
+        },
+        {
+          "id": "min-uyuni",
+          "translit": "Min ʿyūni",
+          "ar": "مِن عْيوني",
+          "en": "Gladly (lit. from my eyes)"
+        },
+        {
+          "id": "ala-rasi",
+          "translit": "ʿAla rāsi",
+          "ar": "عَلى راسي",
+          "en": "Gladly (lit. on my head)"
+        }
+      ]
+    },
+    {
+      "title": "Conversation glue",
+      "items": [
+        {
+          "id": "yani",
+          "translit": "Yaʿni",
+          "ar": "يَعْني",
+          "en": "I mean / sort of / so-so",
+          "note": "Use it when pausing to think, or as a mild answer to \"how was it?\""
+        },
+        {
+          "id": "wallah",
+          "translit": "Wallah",
+          "ar": "وَالله",
+          "en": "By God / really / seriously",
+          "note": "Adds emphasis, sincerity or mild surprise."
+        },
+        {
+          "id": "inshallah",
+          "translit": "Inshāʾallāh",
+          "ar": "إنْ شاءَ الله",
+          "en": "God willing",
+          "note": "For any future plan, or as a polite, non-committal \"hopefully\"."
+        },
+        {
+          "id": "mu-hek",
+          "translit": "Mū hēk?",
+          "ar": "مو هيك؟",
+          "en": "Isn't it? / right?",
+          "alt": [
+            {
+              "label": "short",
+              "translit": "Mū?",
+              "ar": "مو؟"
+            }
+          ]
+        },
+        {
+          "id": "yalla",
+          "translit": "Yalla",
+          "ar": "يَلّا",
+          "en": "Let's go / come on / alright, bye",
+          "note": "Ready to move, leaving a café, hurrying gently, wrapping up a chat."
+        },
+        {
+          "id": "shwayy-shwayy",
+          "translit": "Shwayy shwayy",
+          "ar": "شْوَيّ شْوَيّ",
+          "en": "Slowly / take it easy",
+          "note": "Traffic, queues, or asking someone to speak more slowly."
+        },
+        {
+          "id": "lahza",
+          "translit": "Laḥẓa, law samaḥt",
+          "ar": "لَحْظة، لَو سَمَحْت",
+          "en": "Just a moment, please",
+          "note": "Buys you time while you count banknotes or check a landmark.",
+          "breakdown": [
+            {
+              "translit": "laḥẓa",
+              "ar": "لَحْظة",
+              "en": "a moment"
+            },
+            {
+              "translit": "law samaḥt",
+              "ar": "لَو سَمَحْت",
+              "en": "please"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Good news and blessings",
+      "items": [
+        {
+          "id": "mabruk",
+          "translit": "Mabrūk",
+          "ar": "مَبْروك",
+          "en": "Congratulations",
+          "note": "When someone buys something new or shares good news.",
+          "replies": [
+            {
+              "translit": "Allāh yibārek fīk",
+              "ar": "الله يْبارِك فيك",
+              "en": "God bless you"
+            }
+          ],
+          "grammar": [
+            "paired-replies"
+          ]
+        },
+        {
+          "id": "mashallah",
+          "translit": "Māshāʾallāh",
+          "ar": "ما شاءَ الله",
+          "en": "God has willed it (admiration, awe)"
+        },
+        {
+          "id": "sahha",
+          "translit": "Ṣaḥḥa",
+          "ar": "صَحّة",
+          "en": "To your health (to someone eating or drinking)",
+          "alt": [
+            {
+              "label": "also",
+              "translit": "Ṣaḥtēn",
+              "ar": "صَحْتين",
+              "en": "Two healths"
+            }
+          ],
+          "note": "ṣaḥḥa can also politely decline offered food or drink.",
+          "replies": [
+            {
+              "translit": "ʿAla ʾalbak",
+              "ar": "عَلى ألْبَك",
+              "en": "On your heart (to a man)",
+              "alt": [
+                {
+                  "label": "to a woman",
+                  "translit": "ʿAla ʾalbik",
+                  "ar": "عَلى ألْبِك"
+                }
+              ]
+            }
+          ],
+          "grammar": [
+            "paired-replies"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sorry, never mind",
+      "items": [
+        {
+          "id": "malesh",
+          "translit": "Maʿlēsh",
+          "ar": "مَعْليش",
+          "en": "Never mind"
+        },
+        {
+          "id": "basita",
+          "translit": "Basīṭa",
+          "ar": "بَسيطة",
+          "en": "It's nothing (lit. it's simple)"
+        },
+        {
+          "id": "ma-fi-mushkile",
+          "translit": "Mā fī mushkile",
+          "ar": "ما في مُشْكِلة",
+          "en": "No problem"
+        },
+        {
+          "id": "asef",
+          "translit": "Āsef",
+          "ar": "آسِف",
+          "en": "I'm sorry",
+          "note": "For apologizing directly."
+        },
+        {
+          "id": "afwan-excuse",
+          "translit": "ʿAfwan",
+          "ar": "عَفْواً",
+          "en": "Excuse me (squeezing past)",
+          "note": "Also \"you're welcome\" after thanks."
+        }
+      ]
+    },
+    {
+      "title": "More everyday reactions",
+      "items": [
+        {
+          "id": "an-jadd",
+          "translit": "ʿAn jadd?",
+          "ar": "عَن جَدّ؟",
+          "en": "Really? / Seriously?"
+        },
+        {
+          "id": "maaul",
+          "translit": "Maʿʾūl?",
+          "ar": "مَعْأول؟",
+          "en": "No way! / Is that possible?"
+        },
+        {
+          "id": "akid",
+          "translit": "Akīd",
+          "ar": "أكيد",
+          "en": "Sure / definitely"
+        },
+        {
+          "id": "taban",
+          "translit": "Ṭabʿan",
+          "ar": "طَبْعاً",
+          "en": "Of course"
+        },
+        {
+          "id": "ana-kaman",
+          "translit": "Ana kamān",
+          "ar": "أنا كَمان",
+          "en": "Me too"
+        },
+        {
+          "id": "helu",
+          "translit": "Ḥilu!",
+          "ar": "حِلو!",
+          "en": "Nice! / pretty / sweet",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "Ḥilwe!",
+              "ar": "حِلْوة!"
+            }
+          ]
+        },
+        {
+          "id": "mumtaz",
+          "translit": "Mumtāz!",
+          "ar": "مُمْتاز!",
+          "en": "Excellent!"
+        },
+        {
+          "id": "ya-ret",
+          "translit": "Ya rēt",
+          "ar": "يا ريت",
+          "en": "I wish / if only"
+        },
+        {
+          "id": "ya-haram",
+          "translit": "Ya ḥarām",
+          "ar": "يا حَرام",
+          "en": "Oh, what a pity / poor thing"
+        },
+        {
+          "id": "ala-rahtak",
+          "translit": "ʿAla rāḥtak",
+          "ar": "عَلى راحْتَك",
+          "en": "As you like / take your time (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "ʿAla rāḥtik",
+              "ar": "عَلى راحْتِك"
+            }
+          ]
+        },
+        {
+          "id": "ma-fi-dai",
+          "translit": "Mā fī dāʿi",
+          "ar": "ما في داعي",
+          "en": "No need / don't bother",
+          "note": "A polite way to turn down a favor or an offer."
+        },
+        {
+          "id": "bikaffi",
+          "translit": "Bikaffi, shukran",
+          "ar": "بيكَفّي، شُكْراً",
+          "en": "That's enough, thanks"
+        },
+        {
+          "id": "ma-andi-fikra",
+          "translit": "Mā ʿandi fikra",
+          "ar": "ما عِنْدي فِكْرة",
+          "en": "I have no idea",
+          "grammar": [
+            "negation"
+          ]
+        }
+      ]
+    }
+  ]
+}

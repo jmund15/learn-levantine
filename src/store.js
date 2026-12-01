@@ -50,8 +50,35 @@ export function useFavorites() {
   return { favs, isFav: (key) => favs.includes(key), toggle };
 }
 
+export const DEFAULT_SETTINGS = {
+  showArabic: true,
+  hideEnglish: false, // self-test: meanings blurred until tapped
+  theme: "auto", // auto | light | dark
+  playReplies: true, // "Play all" also plays the first reply
+};
+
 export function useSettings() {
-  return useStored("ll-settings", { showArabic: true });
+  const [stored, setStored] = useStored("ll-settings", DEFAULT_SETTINGS);
+  const settings = { ...DEFAULT_SETTINGS, ...stored };
+  const update = useCallback((patch) => setStored((s) => ({ ...DEFAULT_SETTINGS, ...s, ...patch })), [setStored]);
+  return [settings, update];
+}
+
+/** Phrases marked as learned (by Speak practice "Got it" or by hand). */
+export function useLearned() {
+  const [learned, setLearned] = useStored("ll-learned", []);
+  const set = new Set(learned);
+  const mark = useCallback(
+    (key, on = true) =>
+      setLearned((l) => {
+        const has = l.includes(key);
+        if (on && !has) return [...l, key];
+        if (!on && has) return l.filter((k) => k !== key);
+        return l;
+      }),
+    [setLearned]
+  );
+  return { learned: set, isLearned: (k) => set.has(k), mark, reset: () => setLearned([]) };
 }
 
 /** Minimal hash router: "#/c/greetings" → ["c", "greetings"]. */

@@ -10,9 +10,21 @@
         "Listen for the vowel: kīfak / kīfik, baddak / baddik, fīk / fīki. Plural \"you\" (a group) often ends in -u: tfaḍḍalu."
       ],
       "examples": [
-        { "translit": "Kīfak?", "ar": "كيفَك؟", "en": "How are you? (to a man)" },
-        { "translit": "Kīfik?", "ar": "كيفِك؟", "en": "How are you? (to a woman)" },
-        { "translit": "Yaʿṭīki el-ʿāfye", "ar": "يعطيكي العافية", "en": "May God give you strength (to a woman)" }
+        {
+          "translit": "Kīfak?",
+          "ar": "كيفَك؟",
+          "en": "How are you? (to a man)"
+        },
+        {
+          "translit": "Kīfik?",
+          "ar": "كيفِك؟",
+          "en": "How are you? (to a woman)"
+        },
+        {
+          "translit": "Yaʿṭīki el-ʿāfye",
+          "ar": "يعطيكي العافية",
+          "en": "May God give you strength (to a woman)"
+        }
       ]
     },
     {
@@ -24,9 +36,21 @@
         "The same goes for describing things: a feminine noun takes ʾarībe (close) or baʿīde (far)."
       ],
       "examples": [
-        { "translit": "ana mnīḥ", "ar": "أنا منيح", "en": "I'm well (man)" },
-        { "translit": "ana mnīḥa", "ar": "أنا منيحة", "en": "I'm well (woman)" },
-        { "translit": "ana jūʿāne", "ar": "أنا جوعانة", "en": "I'm hungry (woman)" }
+        {
+          "translit": "ana mnīḥ",
+          "ar": "أنا منيح",
+          "en": "I'm well (man)"
+        },
+        {
+          "translit": "ana mnīḥa",
+          "ar": "أنا منيحة",
+          "en": "I'm well (woman)"
+        },
+        {
+          "translit": "ana jūʿāne",
+          "ar": "أنا جوعانة",
+          "en": "I'm hungry (woman)"
+        }
       ]
     },
     {
@@ -39,10 +63,26 @@
         "Add mā in front to negate any of them: mā baddi, mā ʿandi, mā maʿi, mā fī."
       ],
       "examples": [
-        { "translit": "baddi", "ar": "بَدّي", "en": "I want" },
-        { "translit": "ʿandak?", "ar": "عِنْدَك؟", "en": "Do you have? (to a man)" },
-        { "translit": "mā maʿi", "ar": "ما مَعي", "en": "I don't have it on me" },
-        { "translit": "fī?", "ar": "في؟", "en": "Is there?" }
+        {
+          "translit": "baddi",
+          "ar": "بَدّي",
+          "en": "I want"
+        },
+        {
+          "translit": "ʿandak?",
+          "ar": "عِنْدَك؟",
+          "en": "Do you have? (to a man)"
+        },
+        {
+          "translit": "mā maʿi",
+          "ar": "ما مَعي",
+          "en": "I don't have it on me"
+        },
+        {
+          "translit": "fī?",
+          "ar": "في؟",
+          "en": "Is there?"
+        }
       ]
     },
     {
@@ -55,9 +95,21 @@
         "Put raḥ in front for the future: raḥ rūḥ (I will go). In fast speech raḥ shortens to ra or ḥa."
       ],
       "examples": [
-        { "translit": "baḥki", "ar": "بَحْكي", "en": "I speak" },
-        { "translit": "ʿam beshrab", "ar": "عَم بِشْرَب", "en": "I'm drinking" },
-        { "translit": "raḥ rūḥ", "ar": "رَح روح", "en": "I will go" }
+        {
+          "translit": "baḥki",
+          "ar": "بَحْكي",
+          "en": "I speak"
+        },
+        {
+          "translit": "ʿam beshrab",
+          "ar": "عَم بِشْرَب",
+          "en": "I'm drinking"
+        },
+        {
+          "translit": "raḥ rūḥ",
+          "ar": "رَح روح",
+          "en": "I will go"
+        }
       ]
     },
     {
@@ -68,9 +120,21 @@
         "Whenever a verb follows baddi (I want), lāzem (must), mumkin (can / may) or raḥ (will), use the bare verb without b-."
       ],
       "examples": [
-        { "translit": "baddi rūḥ", "ar": "بَدّي روح", "en": "I want to go" },
-        { "translit": "Mumkin twaqqef hōn?", "ar": "مُمْكِن تْوَقِّف هون؟", "en": "Can you stop here?" },
-        { "translit": "raḥ rūḥ", "ar": "رَح روح", "en": "I will go" }
+        {
+          "translit": "baddi rūḥ",
+          "ar": "بَدّي روح",
+          "en": "I want to go"
+        },
+        {
+          "translit": "Mumkin twaqqef hōn?",
+          "ar": "مُمْكِن تْوَقِّف هون؟",
+          "en": "Can you stop here?"
+        },
+        {
+          "translit": "raḥ rūḥ",
+          "ar": "رَح روح",
+          "en": "I will go"
+        }
       ]
     },
     {
@@ -83,10 +147,26 @@
         "Damascus uses a bare mā: mā baʿref. Don't add the -sh ending you hear in Jordan, Palestine or Egypt (mā baʿref-sh)."
       ],
       "examples": [
-        { "translit": "mā baʿref", "ar": "ما بَعْرِف", "en": "I don't know" },
-        { "translit": "mā fī", "ar": "ما في", "en": "There isn't" },
-        { "translit": "mū ghāli", "ar": "مو غالي", "en": "Not expensive" },
-        { "translit": "mū hōn", "ar": "مو هون", "en": "Not here" }
+        {
+          "translit": "mā baʿref",
+          "ar": "ما بَعْرِف",
+          "en": "I don't know"
+        },
+        {
+          "translit": "mā fī",
+          "ar": "ما في",
+          "en": "There isn't"
+        },
+        {
+          "translit": "mū ghāli",
+          "ar": "مو غالي",
+          "en": "Not expensive"
+        },
+        {
+          "translit": "mū hōn",
+          "ar": "مو هون",
+          "en": "Not here"
+        }
       ]
     },
     {
@@ -97,8 +177,16 @@
         "For a negative command, put mā or lā before the bare verb."
       ],
       "examples": [
-        { "translit": "mā tinsa", "ar": "ما تِنْسى", "en": "Don't forget" },
-        { "translit": "lā tinsa", "ar": "لا تِنْسى", "en": "Don't forget" }
+        {
+          "translit": "mā tinsa",
+          "ar": "ما تِنْسى",
+          "en": "Don't forget"
+        },
+        {
+          "translit": "lā tinsa",
+          "ar": "لا تِنْسى",
+          "en": "Don't forget"
+        }
       ]
     },
     {
@@ -112,10 +200,26 @@
         "kam takes a singular noun: kam sāʿa? (how many hours?)."
       ],
       "examples": [
-        { "translit": "Shū hād?", "ar": "شو هاد؟", "en": "What is this?" },
-        { "translit": "Fī taksi hōn?", "ar": "في تاكْسي هون؟", "en": "Is there a taxi here?" },
-        { "translit": "Wēnak?", "ar": "وينَك؟", "en": "Where are you?" },
-        { "translit": "Kam sāʿa?", "ar": "كَم ساعة؟", "en": "How many hours?" }
+        {
+          "translit": "Shū hād?",
+          "ar": "شو هاد؟",
+          "en": "What is this?"
+        },
+        {
+          "translit": "Fī taksi hōn?",
+          "ar": "في تاكْسي هون؟",
+          "en": "Is there a taxi here?"
+        },
+        {
+          "translit": "Wēnak?",
+          "ar": "وينَك؟",
+          "en": "Where are you?"
+        },
+        {
+          "translit": "Kam sāʿa?",
+          "ar": "كَم ساعة؟",
+          "en": "How many hours?"
+        }
       ]
     },
     {
@@ -126,9 +230,21 @@
         "If someone asks a negative question (\"Don't you speak Arabic?\", \"You don't want tea?\"), answering ē (yes) confirms the negative: \"yes, I don't\". mbala contradicts it: \"yes, actually I do!\""
       ],
       "examples": [
-        { "translit": "Mbala", "ar": "مْبَلى", "en": "Yes I do! (contradicting)" },
-        { "translit": "Ē", "ar": "إي", "en": "Yes" },
-        { "translit": "Laʾ", "ar": "لأ", "en": "No" }
+        {
+          "translit": "Mbala",
+          "ar": "مْبَلى",
+          "en": "Yes I do! (contradicting)"
+        },
+        {
+          "translit": "Ē",
+          "ar": "إي",
+          "en": "Yes"
+        },
+        {
+          "translit": "Laʾ",
+          "ar": "لأ",
+          "en": "No"
+        }
       ]
     },
     {
@@ -140,9 +256,21 @@
         "Never skip the greeting before asking a direction or a price. Knowing the reply keeps the exchange natural and signals respect."
       ],
       "examples": [
-        { "translit": "Ṣabāḥ el-khēr", "ar": "صَباح الخير", "en": "Good morning" },
-        { "translit": "Ṣabāḥ en-nūr", "ar": "صَباح النّور", "en": "Morning of light (reply)" },
-        { "translit": "Marḥabtēn", "ar": "مَرْحَبْتين", "en": "Two hellos (reply)" }
+        {
+          "translit": "Ṣabāḥ el-khēr",
+          "ar": "صَباح الخير",
+          "en": "Good morning"
+        },
+        {
+          "translit": "Ṣabāḥ en-nūr",
+          "ar": "صَباح النّور",
+          "en": "Morning of light (reply)"
+        },
+        {
+          "translit": "Marḥabtēn",
+          "ar": "مَرْحَبْتين",
+          "en": "Two hellos (reply)"
+        }
       ]
     },
     {
@@ -156,9 +284,21 @@
         "For two of something, add -ēn or -tēn instead of using the word for two: līrtēn (2 pounds), sāʿtēn (2 hours)."
       ],
       "examples": [
-        { "translit": "tlatt līrāt", "ar": "تْلَتّ ليرات", "en": "three pounds" },
-        { "translit": "khamse w-ʿeshrīn", "ar": "خَمْسة وْعِشْرين", "en": "twenty-five" },
-        { "translit": "līrtēn", "ar": "ليرْتين", "en": "two pounds" }
+        {
+          "translit": "tlatt līrāt",
+          "ar": "تْلَتّ ليرات",
+          "en": "three pounds"
+        },
+        {
+          "translit": "khamse w-ʿeshrīn",
+          "ar": "خَمْسة وْعِشْرين",
+          "en": "twenty-five"
+        },
+        {
+          "translit": "līrtēn",
+          "ar": "ليرْتين",
+          "en": "two pounds"
+        }
       ]
     },
     {
@@ -171,9 +311,112 @@
         "If a price for something everyday includes alf, hold up the new note and confirm the new number before paying."
       ],
       "examples": [
-        { "translit": "alf", "ar": "ألْف", "en": "1,000 (old) = 10 new" },
-        { "translit": "ʿashar līrāt", "ar": "عَشِر ليرات", "en": "10 new pounds" },
-        { "translit": "Khamsīn līra?", "ar": "خَمْسين ليرة؟", "en": "Fifty pounds?" }
+        {
+          "translit": "alf",
+          "ar": "ألْف",
+          "en": "1,000 (old) = 10 new"
+        },
+        {
+          "translit": "ʿashar līrāt",
+          "ar": "عَشِر ليرات",
+          "en": "10 new pounds"
+        },
+        {
+          "translit": "Khamsīn līra?",
+          "ar": "خَمْسين ليرة؟",
+          "en": "Fifty pounds?"
+        }
+      ]
+    },
+    {
+      "id": "pronouns",
+      "title": "I, you, he, she: pronouns",
+      "summary": "ana, enta / enti, huwwe, hiyye, neḥna, entu, henne.",
+      "body": [
+        "ana (I), enta (you, to a man), enti (you, to a woman), huwwe (he), hiyye (she), neḥna (we), entu (you all), henne (they).",
+        "There is no word for \"am / is / are\": ana mnīḥ is literally \"I good\", huwwe hōn is \"he here\".",
+        "Pronouns are often dropped because the verb already shows who: baḥki (I speak) needs no ana."
+      ],
+      "examples": [
+        {
+          "translit": "ana",
+          "ar": "أنا",
+          "en": "I"
+        },
+        {
+          "translit": "enta",
+          "ar": "إنْتَ",
+          "en": "you (to a man)"
+        },
+        {
+          "translit": "neḥna",
+          "ar": "نِحْنا",
+          "en": "we"
+        },
+        {
+          "translit": "Huwwe hōn",
+          "ar": "هُوِّي هون",
+          "en": "He's here"
+        }
+      ]
+    },
+    {
+      "id": "possessives",
+      "title": "My, your, his: possessive endings",
+      "summary": "Add -i (my), -ak / -ik (your), -o (his), -a (her).",
+      "body": [
+        "Possession is an ending on the noun: bēt (house) → bēti (my house), bētak (your house, m), bētik (your house, f), bēto (his house), bēta (her house), bētna (our house), bētkon (your house, plural), bēton (their house).",
+        "Words ending in -a or -e add a t before the ending: sāʿa (watch) → sāʿti (my watch), mara (woman, wife) → marti (my wife).",
+        "The same endings go on pseudo-verbs and prepositions: ʿandi, maʿak, fīk."
+      ],
+      "examples": [
+        {
+          "translit": "bēti",
+          "ar": "بيتي",
+          "en": "my house"
+        },
+        {
+          "translit": "bētak",
+          "ar": "بيتَك",
+          "en": "your house (to a man)"
+        },
+        {
+          "translit": "bēto",
+          "ar": "بيتو",
+          "en": "his house"
+        },
+        {
+          "translit": "bētna",
+          "ar": "بيتْنا",
+          "en": "our house"
+        }
+      ]
+    },
+    {
+      "id": "can",
+      "title": "fīni: \"I can\"",
+      "summary": "fīni + bare verb = I can. fīk? = can you?",
+      "body": [
+        "Damascene says \"can\" with fī + an ending: fīni (I can), fīk / fīki (you can), fī (he can), fīha (she can), fīna (we can).",
+        "Like baddi, it takes the bare verb without b-: fīni rūḥ (I can go), fīk tsāʿedni? (can you help me?).",
+        "Negate with mā: mā fīni (I can't)."
+      ],
+      "examples": [
+        {
+          "translit": "Fīni ṣawwer?",
+          "ar": "فيني صَوِّر؟",
+          "en": "May I take a photo?"
+        },
+        {
+          "translit": "Fīk tsāʿedni?",
+          "ar": "فيك تْساعِدْني؟",
+          "en": "Can you help me?"
+        },
+        {
+          "translit": "mā fīni",
+          "ar": "ما فيني",
+          "en": "I can't"
+        }
       ]
     }
   ]

@@ -20,7 +20,11 @@
           "en": "Hello",
           "note": "The everyday opener in shops, cafés and taxis.",
           "replies": [
-            { "translit": "Ahlan", "ar": "أهلا", "en": "Hi / welcome" }
+            {
+              "translit": "Ahlan",
+              "ar": "أهلا",
+              "en": "Hi / welcome"
+            }
           ]
         },
         {
@@ -28,13 +32,29 @@
           "translit": "law samaḥt",
           "ar": "لَو سَمَحْت",
           "en": "Excuse me / please (to a man)",
-          "alt": [{ "label": "to a woman", "translit": "law samaḥti", "ar": "لَو سَمَحْتي" }],
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "law samaḥti",
+              "ar": "لَو سَمَحْتي"
+            }
+          ],
           "note": "Your main way to get anyone's attention politely.",
           "breakdown": [
-            { "translit": "law", "ar": "لَو", "en": "if" },
-            { "translit": "samaḥt", "ar": "سَمَحْت", "en": "you allowed" }
+            {
+              "translit": "law",
+              "ar": "لَو",
+              "en": "if"
+            },
+            {
+              "translit": "samaḥt",
+              "ar": "سَمَحْت",
+              "en": "you allowed"
+            }
           ],
-          "grammar": ["addressing"]
+          "grammar": [
+            "addressing"
+          ]
         },
         {
           "id": "baddi",
@@ -42,14 +62,18 @@
           "ar": "بَدّي",
           "en": "I want",
           "note": "Also heard as beddi or biddi. Textbook Arabic says urīdu; nobody says that in a souq.",
-          "grammar": ["pseudo-verbs"]
+          "grammar": [
+            "pseudo-verbs"
+          ]
         },
         {
           "id": "wen",
           "translit": "wēn?",
           "ar": "وين؟",
           "en": "Where is?",
-          "grammar": ["questions"]
+          "grammar": [
+            "questions"
+          ]
         },
         {
           "id": "addesh",
@@ -57,7 +81,9 @@
           "ar": "أدّيش؟",
           "en": "How much?",
           "note": "The q of textbook Arabic becomes a glottal stop (ʾ) in Damascus.",
-          "grammar": ["questions"]
+          "grammar": [
+            "questions"
+          ]
         },
         {
           "id": "ma-baref",
@@ -65,10 +91,20 @@
           "ar": "ما بَعْرِف",
           "en": "I don't know",
           "breakdown": [
-            { "translit": "mā", "ar": "ما", "en": "not" },
-            { "translit": "baʿref", "ar": "بَعْرِف", "en": "I know" }
+            {
+              "translit": "mā",
+              "ar": "ما",
+              "en": "not"
+            },
+            {
+              "translit": "baʿref",
+              "ar": "بَعْرِف",
+              "en": "I know"
+            }
           ],
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "ma-bifham",
@@ -76,10 +112,20 @@
           "ar": "ما بِفْهَم",
           "en": "I don't understand",
           "breakdown": [
-            { "translit": "mā", "ar": "ما", "en": "not" },
-            { "translit": "bifham", "ar": "بِفْهَم", "en": "I understand" }
+            {
+              "translit": "mā",
+              "ar": "ما",
+              "en": "not"
+            },
+            {
+              "translit": "bifham",
+              "ar": "بِفْهَم",
+              "en": "I understand"
+            }
           ],
-          "grammar": ["negation"]
+          "grammar": [
+            "negation"
+          ]
         },
         {
           "id": "shukran",
@@ -87,7 +133,11 @@
           "ar": "شُكْراً",
           "en": "Thank you",
           "replies": [
-            { "translit": "ʿAfwan", "ar": "عَفْواً", "en": "You're welcome" }
+            {
+              "translit": "ʿAfwan",
+              "ar": "عَفْواً",
+              "en": "You're welcome"
+            }
           ]
         },
         {
@@ -95,14 +145,39 @@
           "translit": "yaʿṭīk el-ʿāfye",
           "ar": "يعطيك العافية",
           "en": "May God give you strength (thanks to anyone working)",
-          "alt": [{ "label": "to a woman", "translit": "yaʿṭīki el-ʿāfye", "ar": "يعطيكي العافية" }],
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "yaʿṭīki el-ʿāfye",
+              "ar": "يعطيكي العافية"
+            }
+          ],
           "note": "The warm everyday blessing for taxi drivers, shopkeepers, cooks and hosts. It wins instant goodwill.",
           "breakdown": [
-            { "translit": "yaʿṭīk", "ar": "يعطيك", "en": "may (God) give you" },
-            { "translit": "el-ʿāfye", "ar": "العافية", "en": "the strength / good health" }
+            {
+              "translit": "yaʿṭīk",
+              "ar": "يعطيك",
+              "en": "may (God) give you"
+            },
+            {
+              "translit": "el-ʿāfye",
+              "ar": "العافية",
+              "en": "the strength / good health"
+            }
           ],
           "replies": [
-            { "translit": "Allāh yʿāfīk", "ar": "الله يْعافيك", "en": "May God give you health", "alt": [{ "label": "to a woman", "translit": "Allāh yʿāfīki", "ar": "الله يْعافيكي" }] }
+            {
+              "translit": "Allāh yʿāfīk",
+              "ar": "الله يْعافيك",
+              "en": "May God give you health",
+              "alt": [
+                {
+                  "label": "to a woman",
+                  "translit": "Allāh yʿāfīki",
+                  "ar": "الله يْعافيكي"
+                }
+              ]
+            }
           ]
         }
       ]
