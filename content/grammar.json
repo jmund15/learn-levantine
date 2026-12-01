@@ -1,0 +1,180 @@
+{
+  "intro": "Spoken Syrian has no textbook case endings and no dual verbs. A few patterns carry most of what you need to say.",
+  "notes": [
+    {
+      "id": "addressing",
+      "title": "Talking to a man or a woman",
+      "summary": "-ak to a man, -ik to a woman.",
+      "body": [
+        "Many words change depending on who you are talking to. To a man add -ak (or -k after a vowel); to a woman add -ik (or -ki after a vowel).",
+        "Listen for the vowel: kīfak / kīfik, baddak / baddik, fīk / fīki. Plural \"you\" (a group) often ends in -u: tfaḍḍalu."
+      ],
+      "examples": [
+        { "translit": "Kīfak?", "ar": "كيفَك؟", "en": "How are you? (to a man)" },
+        { "translit": "Kīfik?", "ar": "كيفِك؟", "en": "How are you? (to a woman)" },
+        { "translit": "Yaʿṭīki el-ʿāfye", "ar": "يعطيكي العافية", "en": "May God give you strength (to a woman)" }
+      ]
+    },
+    {
+      "id": "speaker-gender",
+      "title": "Describing yourself: male and female speakers",
+      "summary": "Women add -e or -a to adjectives about themselves.",
+      "body": [
+        "When you describe your own state with an adjective (hungry, tired, well), a male speaker uses the base form and a female speaker adds -e or -a.",
+        "The same goes for describing things: a feminine noun takes ʾarībe (close) or baʿīde (far)."
+      ],
+      "examples": [
+        { "translit": "ana mnīḥ", "ar": "أنا منيح", "en": "I'm well (man)" },
+        { "translit": "ana mnīḥa", "ar": "أنا منيحة", "en": "I'm well (woman)" },
+        { "translit": "ana jūʿāne", "ar": "أنا جوعانة", "en": "I'm hungry (woman)" }
+      ]
+    },
+    {
+      "id": "pseudo-verbs",
+      "title": "The four pseudo-verbs",
+      "summary": "baddi, ʿandi, maʿi, fī: want, have, have on me, there is.",
+      "body": [
+        "Four words behave like verbs but take personal endings like nouns. They do most of the work in daily requests.",
+        "baddi (or beddi): I want → baddak / baddik (you want). ʿandi: I have (in general) → ʿandak / ʿandik. maʿi: I have on me right now (cash, passport, change). fī: there is / is there? — it never changes.",
+        "Add mā in front to negate any of them: mā baddi, mā ʿandi, mā maʿi, mā fī."
+      ],
+      "examples": [
+        { "translit": "baddi", "ar": "بَدّي", "en": "I want" },
+        { "translit": "ʿandak?", "ar": "عِنْدَك؟", "en": "Do you have? (to a man)" },
+        { "translit": "mā maʿi", "ar": "ما مَعي", "en": "I don't have it on me" },
+        { "translit": "fī?", "ar": "في؟", "en": "Is there?" }
+      ]
+    },
+    {
+      "id": "verb-tenses",
+      "title": "b-, ʿam, raḥ: habit, now, future",
+      "summary": "b- = usually, ʿam = right now, raḥ = will.",
+      "body": [
+        "Put b- on a verb for the habitual present: baḥki (I speak), baʿref (I know), birūḥ (it goes).",
+        "Put ʿam in front for what is happening right now: ʿam beshrab (I'm drinking). ʿam can also go straight onto the verb without b-: ʿam teʿmel (you're doing).",
+        "Put raḥ in front for the future: raḥ rūḥ (I will go). In fast speech raḥ shortens to ra or ḥa."
+      ],
+      "examples": [
+        { "translit": "baḥki", "ar": "بَحْكي", "en": "I speak" },
+        { "translit": "ʿam beshrab", "ar": "عَم بِشْرَب", "en": "I'm drinking" },
+        { "translit": "raḥ rūḥ", "ar": "رَح روح", "en": "I will go" }
+      ]
+    },
+    {
+      "id": "drop-b",
+      "title": "Drop the b- after baddi, lāzem, mumkin, raḥ",
+      "summary": "baddi rūḥ, never baddi brūḥ.",
+      "body": [
+        "Whenever a verb follows baddi (I want), lāzem (must), mumkin (can / may) or raḥ (will), use the bare verb without b-."
+      ],
+      "examples": [
+        { "translit": "baddi rūḥ", "ar": "بَدّي روح", "en": "I want to go" },
+        { "translit": "Mumkin twaqqef hōn?", "ar": "مُمْكِن تْوَقِّف هون؟", "en": "Can you stop here?" },
+        { "translit": "raḥ rūḥ", "ar": "رَح روح", "en": "I will go" }
+      ]
+    },
+    {
+      "id": "negation",
+      "title": "mā vs mū: two words for \"not\"",
+      "summary": "mā before verbs, mū before everything else.",
+      "body": [
+        "Put mā directly before verbs and pseudo-verbs to negate actions, wants or existence: mā baʿref, mā baddi, mā fī, mā maʿi, mā fhemt.",
+        "Put mū directly before nouns, adjectives and places: mū mnīḥ, mū ghāli, mū ktīr, mū hōn.",
+        "Damascus uses a bare mā: mā baʿref. Don't add the -sh ending you hear in Jordan, Palestine or Egypt (mā baʿref-sh)."
+      ],
+      "examples": [
+        { "translit": "mā baʿref", "ar": "ما بَعْرِف", "en": "I don't know" },
+        { "translit": "mā fī", "ar": "ما في", "en": "There isn't" },
+        { "translit": "mū ghāli", "ar": "مو غالي", "en": "Not expensive" },
+        { "translit": "mū hōn", "ar": "مو هون", "en": "Not here" }
+      ]
+    },
+    {
+      "id": "negative-imperative",
+      "title": "\"Don't…!\"",
+      "summary": "mā or lā before the bare verb.",
+      "body": [
+        "For a negative command, put mā or lā before the bare verb."
+      ],
+      "examples": [
+        { "translit": "mā tinsa", "ar": "ما تِنْسى", "en": "Don't forget" },
+        { "translit": "lā tinsa", "ar": "لا تِنْسى", "en": "Don't forget" }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Asking questions",
+      "summary": "Question word first; yes/no by rising tone.",
+      "body": [
+        "Put the question word at the front: shū (what), wēn (where), ʾaddēsh (how much), kam (how many), kīf / shlōn (how), ēmta (when), lēsh (why), mīn (who), ayy / anu (which).",
+        "Yes/no questions need no starter word: say the statement and raise your voice at the end (fī taksi hōn?). Avoid the textbook hal; it sounds rhetorical in everyday Syrian.",
+        "wēn and kīf take pronoun endings directly: wēnak? (where are you?), kīfak? (how are you?).",
+        "kam takes a singular noun: kam sāʿa? (how many hours?)."
+      ],
+      "examples": [
+        { "translit": "Shū hād?", "ar": "شو هاد؟", "en": "What is this?" },
+        { "translit": "Fī taksi hōn?", "ar": "في تاكْسي هون؟", "en": "Is there a taxi here?" },
+        { "translit": "Wēnak?", "ar": "وينَك؟", "en": "Where are you?" },
+        { "translit": "Kam sāʿa?", "ar": "كَم ساعة؟", "en": "How many hours?" }
+      ]
+    },
+    {
+      "id": "mbala",
+      "title": "mbala: \"yes I do!\"",
+      "summary": "Answer a negative question with mbala to mean yes.",
+      "body": [
+        "If someone asks a negative question (\"Don't you speak Arabic?\", \"You don't want tea?\"), answering ē (yes) confirms the negative: \"yes, I don't\". mbala contradicts it: \"yes, actually I do!\""
+      ],
+      "examples": [
+        { "translit": "Mbala", "ar": "مْبَلى", "en": "Yes I do! (contradicting)" },
+        { "translit": "Ē", "ar": "إي", "en": "Yes" },
+        { "translit": "Laʾ", "ar": "لأ", "en": "No" }
+      ]
+    },
+    {
+      "id": "paired-replies",
+      "title": "Call and response",
+      "summary": "Every greeting and blessing has an expected echo.",
+      "body": [
+        "Syrian social formulas come in pairs. The reply mirrors or expands on the same root word: ṣabāḥ el-khēr → ṣabāḥ en-nūr, marḥaba → marḥabtēn, yaʿṭīk el-ʿāfye → Allāh yʿāfīk.",
+        "Never skip the greeting before asking a direction or a price. Knowing the reply keeps the exchange natural and signals respect."
+      ],
+      "examples": [
+        { "translit": "Ṣabāḥ el-khēr", "ar": "صَباح الخير", "en": "Good morning" },
+        { "translit": "Ṣabāḥ en-nūr", "ar": "صَباح النّور", "en": "Morning of light (reply)" },
+        { "translit": "Marḥabtēn", "ar": "مَرْحَبْتين", "en": "Two hellos (reply)" }
+      ]
+    },
+    {
+      "id": "numbers",
+      "title": "Counting things",
+      "summary": "Clipped form before nouns; ones before tens; -ēn for two.",
+      "body": [
+        "Numbers 3–10 and 100 have a standalone form (tlāte, khamse, miyye) and a clipped form right before a noun (tlatt līrāt, khams dōlārāt, mīt līra). tmāne (8) becomes tman.",
+        "3–10 take the plural noun (līrāt, dōlārāt). From 11 up the noun stays singular, and 11–19 add -ar before it: khamasṭaʿshar līra.",
+        "From 21 to 99 the ones come before the tens, joined by w-: khamse w-ʿeshrīn (5 and 20 = 25).",
+        "For two of something, add -ēn or -tēn instead of using the word for two: līrtēn (2 pounds), sāʿtēn (2 hours)."
+      ],
+      "examples": [
+        { "translit": "tlatt līrāt", "ar": "تْلَتّ ليرات", "en": "three pounds" },
+        { "translit": "khamse w-ʿeshrīn", "ar": "خَمْسة وْعِشْرين", "en": "twenty-five" },
+        { "translit": "līrtēn", "ar": "ليرْتين", "en": "two pounds" }
+      ]
+    },
+    {
+      "id": "currency",
+      "title": "Old pounds and new pounds",
+      "summary": "100 old = 1 new. Watch for alf.",
+      "body": [
+        "Under Presidential Decree No. 293 of 2025, Syria introduced a redenominated pound on 1 January 2026, removing two zeros: 100 old pounds = 1 new pound. Old notes lost legal-tender status in shops on 31 July 2026.",
+        "Some people still quote prices aloud in old pounds. A 10-pound item may be quoted as alf (1,000); 200 pounds as ʿeshrīn alf (20,000); 500 pounds as khamsīn alf (50,000).",
+        "If a price for something everyday includes alf, hold up the new note and confirm the new number before paying."
+      ],
+      "examples": [
+        { "translit": "alf", "ar": "ألْف", "en": "1,000 (old) = 10 new" },
+        { "translit": "ʿashar līrāt", "ar": "عَشِر ليرات", "en": "10 new pounds" },
+        { "translit": "Khamsīn līra?", "ar": "خَمْسين ليرة؟", "en": "Fifty pounds?" }
+      ]
+    }
+  ]
+}

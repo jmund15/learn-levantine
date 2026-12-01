@@ -1,0 +1,141 @@
+{
+  "title": "How Syrian Sounds",
+  "intro": "Skip the alphabet and train your ear directly. Four sound shifts separate urban Syrian speech from textbook and Egyptian Arabic. Learn them and you will recognize words you already know in their Syrian form.",
+  "about": {
+    "title": "Which Arabic is this?",
+    "paragraphs": [
+      "The everyday spoken language across most of Syria is Levantine Arabic (Shāmi): the northern and central varieties heard in Damascus, Homs, Hama, Aleppo and along the Mediterranean coast. This app teaches Damascene Syrian, the dialect of Syrian TV drama and regional media, so it is recognized across Syria and the wider Arab world.",
+      "Textbook Modern Standard Arabic (MSA) is for newspapers, signs and formal broadcasts. In a souq, everyday words like baddi (I want) and hallaʾ (now) replace textbook urīdu and al-ān.",
+      "Damascene is understood nationwide, but accents shift outside central Syria. Aleppo (Ḥalabi) and the north say ēsh for \"what\" and shʾadd for \"how much\", with Turkish and Kurdish borrowings. Southern speech in Daraa and the Hauran leans toward Jordanian Arabic. The northeast (the Jazira and Euphrates) speaks Mesopotamian Arabic, closer to Iraqi, alongside Kurdish and Turoyo communities. Armenian is heard mainly in Aleppo."
+    ]
+  },
+  "shifts": [
+    {
+      "title": "1. q becomes a glottal stop (ʾ)",
+      "body": "The deep textbook q turns into a glottal stop — the catch in the middle of \"uh-oh\" — across Damascus, Aleppo and the cities. Don't replace that catch with k: ʾalb (heart) would become kalb (dog). Some coastal, rural central and Druze communities keep q in daily speech, as do formal loanwords and names.",
+      "examples": [
+        { "translit": "ʾahwe", "ar": "أهْوة", "en": "coffee (textbook qahwa)" },
+        { "translit": "qahwa", "ar": "قَهْوة", "en": "coffee, textbook pronunciation (for contrast)", "contrast": true },
+        { "translit": "ʾaddēsh", "ar": "أدّيش", "en": "how much" },
+        { "translit": "ʾalb", "ar": "ألْب", "en": "heart" },
+        { "translit": "kalb", "ar": "كَلْب", "en": "dog (don't mix them up!)", "contrast": true }
+      ]
+    },
+    {
+      "title": "2. j softens to zh in Damascus",
+      "body": "In Damascus, j becomes a smooth zh, like the s in \"measure\". Words written with j, like jāj (chicken), have that zh quality. In Aleppo you hear a harder English j as in \"jam\".",
+      "examples": [
+        { "translit": "zhdīd", "ar": "جْديد", "en": "new" },
+        { "translit": "jāj", "ar": "جاج", "en": "chicken (pronounced zhāzh in Damascus)" }
+      ]
+    },
+    {
+      "title": "3. No th or dh",
+      "body": "Urban Damascene drops the English-like th and dh. th becomes t (or s in formal loans) and dh becomes d (or z in formal loans).",
+      "examples": [
+        { "translit": "tlāte", "ar": "تْلاتة", "en": "three" },
+        { "translit": "ktīr", "ar": "كْتير", "en": "a lot" },
+        { "translit": "hāda", "ar": "هادا", "en": "this" }
+      ]
+    },
+    {
+      "title": "4. Final -a often becomes -e",
+      "body": "A final feminine -a commonly rises to a light -e after non-emphatic front consonants, but stays closer to -a after back or emphatic sounds. Egyptian madrasa and salāma become Syrian madrase and salāme. In Aleppo and the north, long ā also rises noticeably toward ē (called ʾimāla).",
+      "examples": [
+        { "translit": "madrase", "ar": "مَدْرَسة", "en": "school" },
+        { "translit": "salāme", "ar": "سَلامة", "en": "safety" }
+      ]
+    }
+  ],
+  "lengthStress": {
+    "title": "Long vowels, double consonants, stress",
+    "paragraphs": [
+      "A line over a vowel (ā, ē, ī, ō, ū) means hold it about twice as long as a short vowel. Vowel length changes meaning.",
+      "Doubled consonants (mm, ll, dd, tt) are held slightly longer than single ones.",
+      "Stress follows a three-step rule from the end of the word. (1) Stress the last syllable if it is \"superheavy\": a long vowel plus a consonant, or ending in two consonants (hōnī́k). (2) Otherwise stress the second-to-last syllable if it is heavy (darásna, ʾarī́be). (3) Otherwise stress the third-to-last (mádrase)."
+    ],
+    "examples": [
+      { "translit": "hōnī́k", "ar": "هونيك", "en": "over there (stress on the last syllable)" },
+      { "translit": "darásna", "ar": "دَرَسْنا", "en": "we studied (stress on second-to-last)" },
+      { "translit": "ʾarī́be", "ar": "أريبة", "en": "close (f) (stress on second-to-last)" },
+      { "translit": "mádrase", "ar": "مَدْرَسة", "en": "school (stress on third-to-last)" }
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "ʾ",
+      "name": "Glottal stop",
+      "how": "Cut off the airflow cleanly at your vocal cords, like the break in \"uh-oh\".",
+      "examples": [
+        { "translit": "ʾahwe", "ar": "أهْوة", "en": "coffee" },
+        { "translit": "ʾaddēsh", "ar": "أدّيش", "en": "how much" },
+        { "translit": "hallaʾ", "ar": "هَلّأ", "en": "now" }
+      ]
+    },
+    {
+      "symbol": "ḥ",
+      "name": "Tight, breathy h",
+      "how": "Breathe out as if fogging glasses, then squeeze your mid-throat into a loud whisper.",
+      "examples": [
+        { "translit": "marḥaba", "ar": "مَرْحَبا", "en": "hello" },
+        { "translit": "wāḥed", "ar": "واحِد", "en": "one" },
+        { "translit": "ṣaḥḥa", "ar": "صَحّة", "en": "health" }
+      ]
+    },
+    {
+      "symbol": "ʿ",
+      "name": "Voiced throat squeeze (ʿayn)",
+      "how": "Hold the same squeeze as ḥ and turn your voice on to hum through it.",
+      "examples": [
+        { "translit": "ʿarabi", "ar": "عَرَبي", "en": "Arabic" },
+        { "translit": "ʿafwan", "ar": "عَفْواً", "en": "excuse me" },
+        { "translit": "yaʿni", "ar": "يَعْني", "en": "I mean" }
+      ]
+    },
+    {
+      "symbol": "kh",
+      "name": "Scratchy throat rasp",
+      "how": "Rub air against the back of the palate, like Scottish \"loch\" or German \"Bach\".",
+      "examples": [
+        { "translit": "khamsīn", "ar": "خَمْسين", "en": "fifty" },
+        { "translit": "khubz", "ar": "خُبِز", "en": "bread" },
+        { "translit": "kheir", "ar": "خير", "en": "goodness" }
+      ]
+    },
+    {
+      "symbol": "gh",
+      "name": "Voiced gargle",
+      "how": "Same back-of-throat spot as kh with your voice on, like a French r or a light gargle.",
+      "examples": [
+        { "translit": "ghāli", "ar": "غالي", "en": "expensive" },
+        { "translit": "ghalaṭ", "ar": "غَلَط", "en": "mistake" },
+        { "translit": "gheir", "ar": "غير", "en": "different" }
+      ]
+    },
+    {
+      "symbol": "ṭ ṣ ḍ",
+      "name": "Heavy \"emphatic\" consonants",
+      "how": "Raise the back of your tongue to make t, s and d darker and deeper; nearby a sounds pull toward \"ah\". Textbook ẓ merges into ḍ in Syrian.",
+      "examples": [
+        { "translit": "ṭarīʾ", "ar": "طَريء", "en": "road" },
+        { "translit": "ṣabāḥ", "ar": "صَباح", "en": "morning" },
+        { "translit": "fāḍi", "ar": "فاضي", "en": "free / available" }
+      ]
+    }
+  ],
+  "compare": {
+    "title": "Say it the Damascus way",
+    "intro": "Egyptian izzayak (how are you?) or bikam (how much?) will still be understood in Damascus thanks to Egyptian media, just as Syrians understand Jordanian hassa (now) and Aleppine shʾadd (how much). But the Damascene column matches local speech immediately.",
+    "columns": ["Damascene Syrian", "Southern Levantine (Jordan / Palestine)", "Egyptian / textbook MSA (avoid)"],
+    "rows": [
+      { "en": "What?", "translit": "shū", "ar": "شو", "local": "Aleppo: ēsh", "south": "shū / ēsh", "avoid": "mādhā (MSA), ēh (Egyptian)" },
+      { "en": "How much?", "translit": "ʾaddēsh", "ar": "أدّيش", "local": "Aleppo: shʾadd", "south": "ʾaddēsh", "avoid": "kam (MSA), bikam (Egyptian)" },
+      { "en": "Now", "translit": "hallaʾ", "ar": "هَلّأ", "south": "hassa (Jordan) / hallaʾēt (Palestine)", "avoid": "al-ān (MSA), delwaʾti (Egyptian)" },
+      { "en": "I want", "translit": "baddi", "ar": "بَدّي", "local": "also beddi, biddi", "south": "biddi", "avoid": "urīdu (MSA), ʿāyez (Egyptian)" },
+      { "en": "Not (verbs)", "translit": "mā baʿref", "ar": "ما بَعْرِف", "local": "mā + verb", "south": "mā baʿref-sh (mā + verb + -sh)", "avoid": "lā (MSA), mā … -sh (Egyptian)" },
+      { "en": "Not (nouns/adjectives)", "translit": "mū mnīḥ", "ar": "مو منيح", "local": "mū + word", "south": "mish", "avoid": "laysa (MSA), mish (Egyptian)" },
+      { "en": "Yes", "translit": "ē", "ar": "إي", "local": "also ā / āh", "south": "ā / āh", "avoid": "naʿam (MSA), aywa (Egyptian)" },
+      { "en": "Good", "translit": "mnīḥ / mnīḥa", "ar": "منيح", "local": "m / f", "south": "mnīḥ", "avoid": "jayyid (MSA), kwayyes (Egyptian)" }
+    ]
+  }
+}

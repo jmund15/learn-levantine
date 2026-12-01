@@ -1,0 +1,123 @@
+{
+  "id": "numbers",
+  "order": 8,
+  "title": "Numbers & Money",
+  "icon": "🔢",
+  "blurb": "Counting, prices, and the 2026 new Syrian pound.",
+  "intro": "To understand spoken prices you need Syrian counting rules and the 2026 currency reset. Numbers 3–10 and 100 have a standalone form (tlāte, khamse, miyye) and a clipped counting form right before a noun (tlatt līrāt, khams dōlārāt, mīt līra). From 21 to 99 the ones come before the tens, joined by w-: 25 is \"five and twenty\", khamse w-ʿeshrīn. For two of something, add -ēn or -tēn: līrtēn (2 pounds), sāʿtēn (2 hours).",
+  "tips": [
+    "līra (pound) is feminine; dōlār (dollar) is masculine.",
+    "3–10 take the plural noun (khams dōlārāt); from 11 up the noun stays singular (khamasṭaʿshar līra).",
+    "Since 1 January 2026 the new Syrian pound drops two zeros: 100 old pounds = 1 new pound. Old notes stopped being legal tender in shops on 31 July 2026.",
+    "Some sellers still quote prices out loud in old pounds. If a price for a snack, fare or souvenir includes alf (thousand), hold up the new note and confirm the new number (khamsīn līra?). Don't accept retired old notes as change."
+  ],
+  "sections": [
+    {
+      "title": "1 and 2",
+      "items": [
+        { "id": "wahed", "value": 1, "translit": "wāḥed", "ar": "واحِد", "en": "One (masculine)", "alt": [{ "label": "feminine", "translit": "waḥde", "ar": "وَحْدة" }] },
+        { "id": "lira-wahde", "translit": "līra waḥde", "ar": "ليرة وَحْدة", "en": "One pound", "note": "līra is feminine, so the feminine one follows it." },
+        { "id": "dolar-wahed", "translit": "dōlār wāḥed", "ar": "دولار واحِد", "en": "One dollar" },
+        { "id": "etnen", "value": 2, "translit": "etnēn", "ar": "إتْنين", "en": "Two (masculine)", "alt": [{ "label": "feminine", "translit": "tentēn", "ar": "تِنْتين" }] },
+        { "id": "lirten", "translit": "līrtēn", "ar": "ليرْتين", "en": "Two pounds", "grammar": ["numbers"] },
+        { "id": "dolaren", "translit": "dōlārēn", "ar": "دولارين", "en": "Two dollars", "grammar": ["numbers"] },
+        { "id": "saaten", "translit": "sāʿtēn", "ar": "ساعْتين", "en": "Two hours", "grammar": ["numbers"] }
+      ]
+    },
+    {
+      "title": "3 to 10",
+      "note": "Standalone form first; the clipped form goes before a plural noun.",
+      "items": [
+        { "id": "tlate", "value": 3, "translit": "tlāte", "ar": "تْلاتة", "en": "Three", "alt": [{ "label": "before a noun", "translit": "tlatt līrāt", "ar": "تْلَتّ ليرات", "en": "three pounds" }] },
+        { "id": "arbaa", "value": 4, "translit": "arbaʿa", "ar": "أرْبَعة", "en": "Four", "alt": [{ "label": "before a noun", "translit": "arbaʿ līrāt", "ar": "أرْبَع ليرات", "en": "four pounds" }] },
+        { "id": "khamse", "value": 5, "translit": "khamse", "ar": "خَمْسة", "en": "Five", "alt": [{ "label": "before a noun", "translit": "khams dōlārāt", "ar": "خَمِس دولارات", "en": "five dollars" }] },
+        { "id": "sette", "value": 6, "translit": "sette", "ar": "سِتّة", "en": "Six", "alt": [{ "label": "before a noun", "translit": "sett līrāt", "ar": "سِتّ ليرات", "en": "six pounds" }] },
+        { "id": "saba", "value": 7, "translit": "sabʿa", "ar": "سَبْعة", "en": "Seven", "alt": [{ "label": "before a noun", "translit": "sabʿ līrāt", "ar": "سَبِع ليرات", "en": "seven pounds" }] },
+        { "id": "tmane", "value": 8, "translit": "tmāne", "ar": "تْمانْية", "en": "Eight", "note": "Before a noun it drops its final vowel: tman.", "alt": [{ "label": "before a noun", "translit": "tman līrāt", "ar": "تْمَن ليرات", "en": "eight pounds" }] },
+        { "id": "tesa", "value": 9, "translit": "tesʿa", "ar": "تِسْعة", "en": "Nine", "alt": [{ "label": "before a noun", "translit": "tesʿ līrāt", "ar": "تِسِع ليرات", "en": "nine pounds" }] },
+        { "id": "ashara", "value": 10, "translit": "ʿashara", "ar": "عَشَرة", "en": "Ten", "note": "The 10 new-pound note shows a Damask rose and a butterfly; it equals 1,000 old pounds.", "alt": [{ "label": "before a noun", "translit": "ʿashar līrāt", "ar": "عَشِر ليرات", "en": "ten pounds" }] }
+      ]
+    },
+    {
+      "title": "11 to 19",
+      "note": "Before a noun add -ar, and the noun stays singular.",
+      "items": [
+        { "id": "eddash", "value": 11, "translit": "eddaʿsh", "ar": "إدَّعْش", "en": "Eleven" },
+        { "id": "etnash", "value": 12, "translit": "eṭnaʿsh", "ar": "إطْنَعْش", "en": "Twelve" },
+        { "id": "tlatash", "value": 13, "translit": "tlaṭaʿsh", "ar": "تْلَطَّعْش", "en": "Thirteen" },
+        { "id": "arbatash", "value": 14, "translit": "arbaʿṭaʿsh", "ar": "أرْبَعْطَعْش", "en": "Fourteen" },
+        { "id": "khamastash", "value": 15, "translit": "khamasṭaʿsh", "ar": "خَمِسْطَعْش", "en": "Fifteen", "alt": [{ "label": "before a noun", "translit": "khamasṭaʿshar līra", "ar": "خَمِسْطَعْشَر ليرة", "en": "fifteen pounds" }] },
+        { "id": "settash", "value": 16, "translit": "seṭṭaʿsh", "ar": "سِطَّعْش", "en": "Sixteen" },
+        { "id": "sabatash", "value": 17, "translit": "sabaʿṭaʿsh", "ar": "سَبَعْطَعْش", "en": "Seventeen" },
+        { "id": "tmantash", "value": 18, "translit": "tmanṭaʿsh", "ar": "تْمَنْطَعْش", "en": "Eighteen" },
+        { "id": "tesatash", "value": 19, "translit": "tesʿaṭaʿsh", "ar": "تِسْعَطَعْش", "en": "Nineteen" }
+      ]
+    },
+    {
+      "title": "Tens",
+      "items": [
+        { "id": "eshrin", "value": 20, "translit": "ʿeshrīn", "ar": "عِشْرين", "en": "Twenty" },
+        {
+          "id": "khamse-w-eshrin",
+          "value": 25,
+          "translit": "khamse w-ʿeshrīn",
+          "ar": "خَمْسة وْعِشْرين",
+          "en": "Twenty-five (five and twenty)",
+          "note": "The 25 new-pound note shows Damask mulberries and a swallow; it equals 2,500 old.",
+          "alt": [{ "label": "before a noun", "translit": "khamse w-ʿeshrīn līra", "ar": "خَمْسة وْعِشْرين ليرة", "en": "twenty-five pounds" }],
+          "breakdown": [
+            { "translit": "khamse", "ar": "خَمْسة", "en": "five" },
+            { "translit": "w-", "en": "and" },
+            { "translit": "ʿeshrīn", "ar": "عِشْرين", "en": "twenty" }
+          ],
+          "grammar": ["numbers"]
+        },
+        { "id": "tlatin", "value": 30, "translit": "tlātīn", "ar": "تْلاتين", "en": "Thirty" },
+        { "id": "arbain", "value": 40, "translit": "arbaʿīn", "ar": "أرْبَعين", "en": "Forty" },
+        {
+          "id": "khamsin",
+          "value": 50,
+          "translit": "khamsīn",
+          "ar": "خَمْسين",
+          "en": "Fifty",
+          "note": "The 50 new-pound note shows citrus fruit; it equals 5,000 old.",
+          "alt": [{ "label": "before a noun", "translit": "khamsīn līra", "ar": "خَمْسين ليرة", "en": "fifty pounds" }]
+        },
+        { "id": "settin", "value": 60, "translit": "settīn", "ar": "سِتّين", "en": "Sixty" },
+        { "id": "sabin", "value": 70, "translit": "sabʿīn", "ar": "سَبْعين", "en": "Seventy" },
+        { "id": "tmanin", "value": 80, "translit": "tmānīn", "ar": "تْمانين", "en": "Eighty" },
+        { "id": "tesin", "value": 90, "translit": "tesʿīn", "ar": "تِسْعين", "en": "Ninety" }
+      ]
+    },
+    {
+      "title": "Hundreds, thousands, half",
+      "note": "New banknotes: 10, 25, 50, 100, 200 and 500 pounds, with roses, mulberries, citrus, cotton, olives and wheat instead of portraits. 100, 200 and 500 equal 10,000, 20,000 and 50,000 old pounds.",
+      "items": [
+        { "id": "miyye", "value": 100, "translit": "miyye", "ar": "مِيّة", "en": "One hundred", "alt": [{ "label": "before a noun", "translit": "mīt līra", "ar": "مِيت ليرة", "en": "a hundred pounds" }] },
+        { "id": "miten", "value": 200, "translit": "mītēn", "ar": "مِيتين", "en": "Two hundred", "alt": [{ "label": "before a noun", "translit": "mītēn līra", "ar": "مِيتين ليرة", "en": "two hundred pounds" }] },
+        { "id": "khams-miyye", "value": 500, "translit": "khams-miyye", "ar": "خَمِسْمِيّة", "en": "Five hundred" },
+        { "id": "alf", "value": 1000, "translit": "alf", "ar": "ألْف", "en": "One thousand", "note": "Still heard when people quote prices in old pounds.", "alt": [{ "label": "before a noun", "translit": "alf līra", "ar": "ألْف ليرة", "en": "a thousand pounds" }] },
+        { "id": "nuss", "translit": "nuṣṣ", "ar": "نُصّ", "en": "Half", "alt": [{ "label": "example", "translit": "līra w-nuṣṣ", "ar": "ليرة وْنُصّ", "en": "a pound and a half" }] }
+      ]
+    },
+    {
+      "title": "Old pounds vs new pounds",
+      "note": "What you may hear (old figures) and what you actually pay (new pounds).",
+      "items": [
+        { "id": "alf-old", "translit": "alf", "ar": "ألْف", "en": "1,000 (old) = 10 new pounds: ʿashar līrāt" },
+        { "id": "ashar-lirat", "translit": "ʿashar līrāt", "ar": "عَشِر ليرات", "en": "10 new pounds (quoted as alf, 1,000 old)" },
+        { "id": "eshrin-alf", "translit": "ʿeshrīn alf", "ar": "عِشْرين ألْف", "en": "20,000 (old) = 200 new pounds: mītēn līra" },
+        { "id": "miten-lira", "translit": "mītēn līra", "ar": "مِيتين ليرة", "en": "200 new pounds (quoted as ʿeshrīn alf, 20,000 old)" },
+        { "id": "khamsin-alf", "translit": "khamsīn alf", "ar": "خَمْسين ألْف", "en": "50,000 (old) = 500 new pounds: khams-miyye" },
+        {
+          "id": "khamsin-lira-q",
+          "translit": "Khamsīn līra?",
+          "ar": "خَمْسين ليرة؟",
+          "en": "Fifty pounds? (confirm the new-pound price)",
+          "note": "Hold up the new note and repeat the number before you pay.",
+          "grammar": ["currency"]
+        }
+      ]
+    }
+  ]
+}

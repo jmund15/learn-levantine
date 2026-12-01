@@ -1,0 +1,275 @@
+{
+  "id": "building-blocks",
+  "order": 2,
+  "title": "Building Blocks",
+  "icon": "🧱",
+  "blurb": "Pseudo-verbs, verb markers and negation: assemble your own sentences.",
+  "intro": "Rather than memorizing hundreds of fixed sentences, build almost any request from a compact core. Spoken Syrian has no textbook case endings or dual verbs, and four pseudo-verbs that take personal endings do most of the everyday work.",
+  "tips": [
+    "To a man add -ak (-k after a vowel); to a woman add -ik (-ki after a vowel).",
+    "After baddi, lāzem, mumkin or raḥ, drop the b- from the verb: baddi rūḥ, never baddi brūḥ.",
+    "mā goes before verbs and pseudo-verbs; mū goes before nouns, adjectives and places."
+  ],
+  "sections": [
+    {
+      "title": "The four pseudo-verbs",
+      "note": "baddi (want), ʿandi (have), maʿi (have on me) and fī (there is).",
+      "items": [
+        {
+          "id": "baddi",
+          "translit": "baddi",
+          "ar": "بَدّي",
+          "en": "I want",
+          "note": "Also beddi or biddi.",
+          "grammar": ["pseudo-verbs"]
+        },
+        {
+          "id": "baddak",
+          "translit": "baddak?",
+          "ar": "بَدَّك؟",
+          "en": "Do you want? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "baddik?", "ar": "بَدِّك؟" }],
+          "breakdown": [
+            { "translit": "badd-", "en": "want" },
+            { "translit": "-ak", "en": "you (m)" }
+          ],
+          "grammar": ["pseudo-verbs", "addressing"]
+        },
+        {
+          "id": "andi",
+          "translit": "ʿandi",
+          "ar": "عِنْدي",
+          "en": "I have (in general)",
+          "grammar": ["pseudo-verbs"]
+        },
+        {
+          "id": "andak",
+          "translit": "ʿandak?",
+          "ar": "عِنْدَك؟",
+          "en": "Do you have? (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "ʿandik?", "ar": "عِنْدِك؟" }],
+          "grammar": ["pseudo-verbs", "addressing"]
+        },
+        {
+          "id": "mai",
+          "translit": "maʿi",
+          "ar": "مَعي",
+          "en": "I have (on me, right now)",
+          "note": "For cash, a passport or change you are carrying.",
+          "grammar": ["pseudo-verbs"]
+        },
+        {
+          "id": "fi",
+          "translit": "fī",
+          "ar": "في",
+          "en": "There is / there are; Is there…?",
+          "note": "Invariable. Raise your voice at the end to make it a question: fī…?",
+          "grammar": ["pseudo-verbs"]
+        }
+      ]
+    },
+    {
+      "title": "Verbs: habit, right now, future",
+      "note": "b- marks the habitual present, ʿam marks what is happening right now, raḥ marks the future.",
+      "items": [
+        {
+          "id": "bahki",
+          "translit": "baḥki",
+          "ar": "بَحْكي",
+          "en": "I speak",
+          "grammar": ["verb-tenses"]
+        },
+        {
+          "id": "baref",
+          "translit": "baʿref",
+          "ar": "بَعْرِف",
+          "en": "I know",
+          "grammar": ["verb-tenses"]
+        },
+        {
+          "id": "biruh",
+          "translit": "birūḥ",
+          "ar": "بيروح",
+          "en": "It goes / he goes",
+          "grammar": ["verb-tenses"]
+        },
+        {
+          "id": "am-beshrab",
+          "translit": "ʿam beshrab",
+          "ar": "عَم بِشْرَب",
+          "en": "I'm drinking (right now)",
+          "breakdown": [
+            { "translit": "ʿam", "ar": "عَم", "en": "(right now)" },
+            { "translit": "beshrab", "ar": "بِشْرَب", "en": "I drink" }
+          ],
+          "grammar": ["verb-tenses"]
+        },
+        {
+          "id": "am-temel",
+          "translit": "ʿam teʿmel",
+          "ar": "عَم تِعْمِل",
+          "en": "You're doing (right now)",
+          "note": "ʿam can also go straight onto the verb without b-.",
+          "breakdown": [
+            { "translit": "ʿam", "ar": "عَم", "en": "(right now)" },
+            { "translit": "teʿmel", "ar": "تِعْمِل", "en": "you do" }
+          ],
+          "grammar": ["verb-tenses"]
+        },
+        {
+          "id": "rah-ruh",
+          "translit": "raḥ rūḥ",
+          "ar": "رَح روح",
+          "en": "I will go",
+          "note": "In fast speech raḥ shortens to ra or ḥa.",
+          "breakdown": [
+            { "translit": "raḥ", "ar": "رَح", "en": "will" },
+            { "translit": "rūḥ", "ar": "روح", "en": "I go" }
+          ],
+          "grammar": ["verb-tenses", "drop-b"]
+        },
+        {
+          "id": "baddi-ruh",
+          "translit": "baddi rūḥ",
+          "ar": "بَدّي روح",
+          "en": "I want to go",
+          "note": "Never baddi brūḥ: the verb loses its b- after baddi.",
+          "breakdown": [
+            { "translit": "baddi", "ar": "بَدّي", "en": "I want" },
+            { "translit": "rūḥ", "ar": "روح", "en": "(to) go" }
+          ],
+          "grammar": ["drop-b", "pseudo-verbs"]
+        },
+        {
+          "id": "lazem",
+          "translit": "lāzem",
+          "ar": "لازِم",
+          "en": "Must / need to",
+          "grammar": ["drop-b"]
+        },
+        {
+          "id": "mumkin",
+          "translit": "mumkin",
+          "ar": "مُمْكِن",
+          "en": "Possible / may I? / could you?",
+          "grammar": ["drop-b"]
+        }
+      ]
+    },
+    {
+      "title": "Saying no: mā and mū",
+      "note": "mā before verbs and pseudo-verbs; mū before nouns, adjectives and places.",
+      "items": [
+        {
+          "id": "ma-baref",
+          "translit": "mā baʿref",
+          "ar": "ما بَعْرِف",
+          "en": "I don't know",
+          "breakdown": [
+            { "translit": "mā", "ar": "ما", "en": "not" },
+            { "translit": "baʿref", "ar": "بَعْرِف", "en": "I know" }
+          ],
+          "grammar": ["negation"]
+        },
+        {
+          "id": "ma-baddi",
+          "translit": "mā baddi",
+          "ar": "ما بَدّي",
+          "en": "I don't want",
+          "breakdown": [
+            { "translit": "mā", "ar": "ما", "en": "not" },
+            { "translit": "baddi", "ar": "بَدّي", "en": "I want" }
+          ],
+          "grammar": ["negation"]
+        },
+        {
+          "id": "ma-fi",
+          "translit": "mā fī",
+          "ar": "ما في",
+          "en": "There isn't / there aren't",
+          "grammar": ["negation"]
+        },
+        {
+          "id": "ma-mai",
+          "translit": "mā maʿi",
+          "ar": "ما مَعي",
+          "en": "I don't have it on me",
+          "grammar": ["negation"]
+        },
+        {
+          "id": "ma-fhemt",
+          "translit": "mā fhemt",
+          "ar": "ما فْهِمْت",
+          "en": "I didn't understand",
+          "grammar": ["negation"]
+        },
+        {
+          "id": "mu-mnih",
+          "translit": "mū mnīḥ",
+          "ar": "مو منيح",
+          "en": "Not good",
+          "grammar": ["negation"]
+        },
+        {
+          "id": "mu-ghali",
+          "translit": "mū ghāli",
+          "ar": "مو غالي",
+          "en": "Not expensive",
+          "grammar": ["negation"]
+        },
+        {
+          "id": "mu-ktir",
+          "translit": "mū ktīr",
+          "ar": "مو كْتير",
+          "en": "Not very / not much",
+          "grammar": ["negation"]
+        },
+        {
+          "id": "mu-hon",
+          "translit": "mū hōn",
+          "ar": "مو هون",
+          "en": "Not here",
+          "grammar": ["negation"]
+        },
+        {
+          "id": "ma-tinsa",
+          "translit": "mā tinsa",
+          "ar": "ما تِنْسى",
+          "en": "Don't forget",
+          "alt": [{ "label": "also", "translit": "lā tinsa", "ar": "لا تِنْسى" }],
+          "grammar": ["negative-imperative"]
+        }
+      ]
+    },
+    {
+      "title": "Describing yourself",
+      "note": "Men use the base adjective; women add -e or -a.",
+      "items": [
+        {
+          "id": "ana-mnih",
+          "translit": "ana mnīḥ",
+          "ar": "أنا منيح",
+          "en": "I'm well (male speaker)",
+          "alt": [{ "label": "female speaker", "translit": "ana mnīḥa", "ar": "أنا منيحة" }],
+          "breakdown": [
+            { "translit": "ana", "ar": "أنا", "en": "I" },
+            { "translit": "mnīḥ", "ar": "منيح", "en": "good, well" }
+          ],
+          "grammar": ["speaker-gender"]
+        },
+        {
+          "id": "ana-juan",
+          "translit": "ana jūʿān",
+          "ar": "أنا جوعان",
+          "en": "I'm hungry (male speaker)",
+          "alt": [{ "label": "female speaker", "translit": "ana jūʿāne", "ar": "أنا جوعانة" }],
+          "breakdown": [
+            { "translit": "ana", "ar": "أنا", "en": "I" },
+            { "translit": "jūʿān", "ar": "جوعان", "en": "hungry" }
+          ],
+          "grammar": ["speaker-gender"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "start-here",
+  "order": 1,
+  "title": "Start Here",
+  "icon": "🌱",
+  "blurb": "The nine building blocks that carry most street interactions.",
+  "intro": "Everyday spoken Syrian (Damascene Shāmi) is what you hear in the street, on Syrian TV drama and across regional media. A small core carries most daily interactions. Always greet before you ask a price or a direction: diving straight into business sounds abrupt.",
+  "tips": [
+    "Damascene negates verbs with a bare mā and no -sh ending: mā baʿref, not ma baʿref-sh.",
+    "Greetings come in call-and-response pairs. Learn the reply along with the greeting."
+  ],
+  "sections": [
+    {
+      "title": "Core survival words",
+      "items": [
+        {
+          "id": "marhaba",
+          "translit": "marḥaba",
+          "ar": "مَرْحَبا",
+          "en": "Hello",
+          "note": "The everyday opener in shops, cafés and taxis.",
+          "replies": [
+            { "translit": "Ahlan", "ar": "أهلا", "en": "Hi / welcome" }
+          ]
+        },
+        {
+          "id": "law-samaht",
+          "translit": "law samaḥt",
+          "ar": "لَو سَمَحْت",
+          "en": "Excuse me / please (to a man)",
+          "alt": [{ "label": "to a woman", "translit": "law samaḥti", "ar": "لَو سَمَحْتي" }],
+          "note": "Your main way to get anyone's attention politely.",
+          "breakdown": [
+            { "translit": "law", "ar": "لَو", "en": "if" },
+            { "translit": "samaḥt", "ar": "سَمَحْت", "en": "you allowed" }
+          ],
+          "grammar": ["addressing"]
+        },
+        {
+          "id": "baddi",
+          "translit": "baddi",
+          "ar": "بَدّي",
+          "en": "I want",
+          "note": "Also heard as beddi or biddi. Textbook Arabic says urīdu; nobody says that in a souq.",
+          "grammar": ["pseudo-verbs"]
+        },
+        {
+          "id": "wen",
+          "translit": "wēn?",
+          "ar": "وين؟",
+          "en": "Where is?",
+          "grammar": ["questions"]
+        },
+        {
+          "id": "addesh",
+          "translit": "ʾaddēsh?",
+          "ar": "أدّيش؟",
+          "en": "How much?",
+          "note": "The q of textbook Arabic becomes a glottal stop (ʾ) in Damascus.",
+          "grammar": ["questions"]
+        },
+        {
+          "id": "ma-baref",
+          "translit": "mā baʿref",
+          "ar": "ما بَعْرِف",
+          "en": "I don't know",
+          "breakdown": [
+            { "translit": "mā", "ar": "ما", "en": "not" },
+            { "translit": "baʿref", "ar": "بَعْرِف", "en": "I know" }
+          ],
+          "grammar": ["negation"]
+        },
+        {
+          "id": "ma-bifham",
+          "translit": "mā bifham",
+          "ar": "ما بِفْهَم",
+          "en": "I don't understand",
+          "breakdown": [
+            { "translit": "mā", "ar": "ما", "en": "not" },
+            { "translit": "bifham", "ar": "بِفْهَم", "en": "I understand" }
+          ],
+          "grammar": ["negation"]
+        },
+        {
+          "id": "shukran",
+          "translit": "shukran",
+          "ar": "شُكْراً",
+          "en": "Thank you",
+          "replies": [
+            { "translit": "ʿAfwan", "ar": "عَفْواً", "en": "You're welcome" }
+          ]
+        },
+        {
+          "id": "yatik-el-afye",
+          "translit": "yaʿṭīk el-ʿāfye",
+          "ar": "يعطيك العافية",
+          "en": "May God give you strength (thanks to anyone working)",
+          "alt": [{ "label": "to a woman", "translit": "yaʿṭīki el-ʿāfye", "ar": "يعطيكي العافية" }],
+          "note": "The warm everyday blessing for taxi drivers, shopkeepers, cooks and hosts. It wins instant goodwill.",
+          "breakdown": [
+            { "translit": "yaʿṭīk", "ar": "يعطيك", "en": "may (God) give you" },
+            { "translit": "el-ʿāfye", "ar": "العافية", "en": "the strength / good health" }
+          ],
+          "replies": [
+            { "translit": "Allāh yʿāfīk", "ar": "الله يْعافيك", "en": "May God give you health", "alt": [{ "label": "to a woman", "translit": "Allāh yʿāfīki", "ar": "الله يْعافيكي" }] }
+          ]
+        }
+      ]
+    }
+  ]
+}

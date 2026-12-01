@@ -1,0 +1,322 @@
+{
+  "id": "everyday-words",
+  "order": 3,
+  "title": "Everyday Words",
+  "icon": "🗝️",
+  "blurb": "This and that, here and there, time, quantity and connectors.",
+  "intro": "Small words that glue spoken Syrian together. Combine them with the building blocks to say much more than any fixed phrase list.",
+  "tips": [
+    "hāda shortens to hād at the end of a question: shū hād?",
+    "In Damascus, hōn often sounds slightly like hūn."
+  ],
+  "sections": [
+    {
+      "title": "Pointing: this and that",
+      "items": [
+        {
+          "id": "hada",
+          "translit": "hāda",
+          "ar": "هادا",
+          "en": "This (masculine)"
+        },
+        {
+          "id": "hay",
+          "translit": "hāy",
+          "ar": "هاي",
+          "en": "This (feminine)"
+        },
+        {
+          "id": "hadol",
+          "translit": "hadōl",
+          "ar": "هَدول",
+          "en": "These"
+        },
+        {
+          "id": "shu-had",
+          "translit": "shū hād?",
+          "ar": "شو هاد؟",
+          "en": "What is this?",
+          "breakdown": [
+            {
+              "translit": "shū",
+              "ar": "شو",
+              "en": "what"
+            },
+            {
+              "translit": "hād",
+              "ar": "هاد",
+              "en": "this"
+            }
+          ],
+          "grammar": [
+            "questions"
+          ]
+        },
+        {
+          "id": "hadak",
+          "translit": "hadāk",
+          "ar": "هَداك",
+          "en": "That (masculine, distant)"
+        },
+        {
+          "id": "hadik",
+          "translit": "hadīk",
+          "ar": "هَديك",
+          "en": "That (feminine, distant)"
+        }
+      ]
+    },
+    {
+      "title": "Places",
+      "items": [
+        {
+          "id": "hon",
+          "translit": "hōn",
+          "ar": "هون",
+          "en": "Here"
+        },
+        {
+          "id": "honik",
+          "translit": "hōnīk",
+          "ar": "هونيك",
+          "en": "Over there"
+        }
+      ]
+    },
+    {
+      "title": "Existence and need",
+      "items": [
+        {
+          "id": "fi",
+          "translit": "fī",
+          "ar": "في",
+          "en": "There is",
+          "grammar": [
+            "pseudo-verbs"
+          ]
+        },
+        {
+          "id": "ma-fi",
+          "translit": "mā fī",
+          "ar": "ما في",
+          "en": "There isn't",
+          "grammar": [
+            "negation"
+          ]
+        },
+        {
+          "id": "lazem",
+          "translit": "lāzem",
+          "ar": "لازِم",
+          "en": "Must, need to"
+        },
+        {
+          "id": "lazmak-shi",
+          "translit": "lāzmak shī?",
+          "ar": "لازْمَك شي؟",
+          "en": "Do you need anything?",
+          "breakdown": [
+            {
+              "translit": "lāzm-",
+              "en": "needed"
+            },
+            {
+              "translit": "-ak",
+              "en": "(by) you"
+            },
+            {
+              "translit": "shī",
+              "ar": "شي",
+              "en": "something"
+            }
+          ],
+          "grammar": [
+            "addressing"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Possibility",
+      "items": [
+        {
+          "id": "mumkin",
+          "translit": "mumkin",
+          "ar": "مُمْكِن",
+          "en": "Possible / may I?"
+        },
+        {
+          "id": "yimken",
+          "translit": "yimken",
+          "ar": "يِمْكِن",
+          "en": "Maybe, perhaps"
+        },
+        {
+          "id": "balki",
+          "translit": "balki",
+          "ar": "بَلْكي",
+          "en": "Maybe, perhaps"
+        }
+      ]
+    },
+    {
+      "title": "Quantity and degree",
+      "items": [
+        {
+          "id": "ktir",
+          "translit": "ktīr",
+          "ar": "كْتير",
+          "en": "A lot, very"
+        },
+        {
+          "id": "shwayy",
+          "translit": "shwayy",
+          "ar": "شْوَيّ",
+          "en": "A little"
+        },
+        {
+          "id": "bas",
+          "translit": "bas",
+          "ar": "بَس",
+          "en": "Only, just; but"
+        },
+        {
+          "id": "kell-shi",
+          "translit": "kell shī",
+          "ar": "كِلّ شي",
+          "en": "Everything"
+        }
+      ]
+    },
+    {
+      "title": "Same and different",
+      "items": [
+        {
+          "id": "mitel",
+          "translit": "mitel",
+          "ar": "مِتِل",
+          "en": "Like"
+        },
+        {
+          "id": "mitel-hek",
+          "translit": "mitel hēk",
+          "ar": "مِتِل هيك",
+          "en": "Like this"
+        },
+        {
+          "id": "nafs-esh-shi",
+          "translit": "nafs esh-shī",
+          "ar": "نَفْس الشّي",
+          "en": "The same thing"
+        },
+        {
+          "id": "tani",
+          "translit": "tāni",
+          "ar": "تاني",
+          "en": "Other; next"
+        },
+        {
+          "id": "gheir",
+          "translit": "gheir",
+          "ar": "غير",
+          "en": "Different, another"
+        }
+      ]
+    },
+    {
+      "title": "Time",
+      "items": [
+        {
+          "id": "hallaa",
+          "translit": "hallaʾ",
+          "ar": "هَلّأ",
+          "en": "Now",
+          "note": "Textbook al-ān, Egyptian delwaʾti: say hallaʾ in Damascus."
+        },
+        {
+          "id": "lissa",
+          "translit": "lissa",
+          "ar": "لِسّا",
+          "en": "Still; not yet"
+        },
+        {
+          "id": "baden",
+          "translit": "baʿdēn",
+          "ar": "بَعْدين",
+          "en": "Later; then"
+        },
+        {
+          "id": "el-yom",
+          "translit": "el-yōm",
+          "ar": "اليوم",
+          "en": "Today"
+        },
+        {
+          "id": "bukra",
+          "translit": "bukra",
+          "ar": "بُكْرا",
+          "en": "Tomorrow"
+        },
+        {
+          "id": "embareh",
+          "translit": "embāreḥ",
+          "ar": "مْبارِح",
+          "en": "Yesterday"
+        }
+      ]
+    },
+    {
+      "title": "Something, someone, nothing",
+      "items": [
+        {
+          "id": "shi",
+          "translit": "shī",
+          "ar": "شي",
+          "en": "Something, anything"
+        },
+        {
+          "id": "hada-someone",
+          "translit": "ḥada",
+          "ar": "حَدا",
+          "en": "Someone, anyone"
+        },
+        {
+          "id": "wala-shi",
+          "translit": "wala shī",
+          "ar": "وَلا شي",
+          "en": "Nothing at all"
+        }
+      ]
+    },
+    {
+      "title": "Connectors",
+      "items": [
+        {
+          "id": "w",
+          "translit": "w-",
+          "ar": "وَ",
+          "en": "And",
+          "note": "Joined straight onto the next word: līra w-nuṣṣ (a pound and a half), khamse w-ʿeshrīn (25)."
+        },
+        {
+          "id": "walla",
+          "translit": "walla",
+          "ar": "وَلّا",
+          "en": "Or"
+        },
+        {
+          "id": "yani",
+          "translit": "yaʿni",
+          "ar": "يَعْني",
+          "en": "I mean; like"
+        },
+        {
+          "id": "hek",
+          "translit": "hēk",
+          "ar": "هيك",
+          "en": "Like this; so"
+        }
+      ]
+    }
+  ]
+}
