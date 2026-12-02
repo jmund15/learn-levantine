@@ -32,7 +32,8 @@
           "translit": "Laʾ",
           "ar": "لأ",
           "en": "No",
-          "core": true
+          "core": true,
+          "note": "A flat laʾ can sound curt to a host or seller. Soften it: lā, shukran, or yislamu with a hand on your heart. You'll also see no as a quick upward tilt of the head with raised eyebrows, often with a click of the tongue."
         },
         {
           "id": "mbala",
@@ -182,7 +183,7 @@
           "translit": "Inshāʾallāh",
           "ar": "إنْ شاءَ الله",
           "en": "God willing",
-          "note": "For any future plan, or as a polite, non-committal \"hopefully\".",
+          "note": "For any future plan, even a sure one (bukra, inshāʾallāh). Also the polite way to avoid a no: an inshāʾallāh with no plan attached often means \"probably not\", so don't press.",
           "core": true
         },
         {
@@ -257,7 +258,8 @@
           "id": "mashallah",
           "translit": "Māshāʾallāh",
           "ar": "ما شاءَ الله",
-          "en": "God has willed it (admiration, awe)"
+          "en": "God has willed it (admiration, awe)",
+          "note": "Say it whenever you praise a child, a home, a new car, someone's health or cooking. Praise without it can sound like envy (the evil eye)."
         },
         {
           "id": "sahha",
@@ -290,66 +292,6 @@
           "grammar": [
             "paired-replies"
           ]
-        }
-      ]
-    },
-    {
-      "title": "Sorry, never mind",
-      "items": [
-        {
-          "id": "malesh",
-          "translit": "Maʿlēsh",
-          "ar": "مَعْليش",
-          "en": "Never mind",
-          "core": true
-        },
-        {
-          "id": "basita",
-          "translit": "Basīṭa",
-          "ar": "بَسيطة",
-          "en": "It's nothing (lit. it's simple)"
-        },
-        {
-          "id": "ma-fi-mushkile",
-          "translit": "Mā fī mushkile",
-          "ar": "ما في مُشْكِلة",
-          "en": "No problem"
-        },
-        {
-          "id": "asef",
-          "translit": "Āsef",
-          "ar": "آسِف",
-          "en": "I'm sorry",
-          "note": "For apologizing directly.",
-          "see": [
-            {
-              "id": "malesh",
-              "why": "never mind"
-            },
-            {
-              "id": "ya-haram",
-              "why": "what a pity"
-            }
-          ],
-          "core": true
-        },
-        {
-          "id": "afwan-excuse",
-          "translit": "ʿAfwan",
-          "ar": "عَفْواً",
-          "en": "Pardon me (squeezing past, bumping someone); you're welcome",
-          "note": "Two uses: a quick \"pardon\" as you squeeze past or bump someone, and the reply to shukran: \"you're welcome\".",
-          "see": [
-            {
-              "id": "asef",
-              "why": "I'm sorry (apology)"
-            },
-            {
-              "id": "shukran",
-              "why": "thank you"
-            }
-          ],
-          "core": true
         }
       ]
     },

@@ -335,6 +335,20 @@
           "grammar": [
             "currency"
           ]
+        },
+        {
+          "id": "khalliha",
+          "translit": "Khallīha ʿalēna",
+          "ar": "خَلّيها عَلَينا",
+          "en": "It's on us; don't worry about paying (a courtesy)",
+          "note": "A shopkeeper or driver may wave off payment. It's politeness, not a real offer: thank them, insist, and pay.",
+          "replies": [
+            {
+              "translit": "Laʾ wallah, tfaḍḍal",
+              "ar": "لأ والله، تْفَضَّل",
+              "en": "No really, here you go"
+            }
+          ]
         }
       ]
     }

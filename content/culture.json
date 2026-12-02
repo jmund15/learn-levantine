@@ -1,0 +1,210 @@
+{
+  "title": "Culture & Etiquette",
+  "intro": "Syrians are famously hospitable, and small courtesies count for a lot. Getting the words right matters less than greeting first, thanking warmly and following a few customs. These are the norms in Damascus and most Syrian cities. Rural and conservative areas are more traditional, so when unsure, follow what the people around you do.",
+  "groups": [
+    {
+      "id": "talk",
+      "title": "Talking like a local",
+      "norms": [
+        {
+          "id": "greet-first",
+          "title": "Greet before anything else",
+          "body": [
+            "Asking a price, a direction or a taxi fare without a greeting first comes across as abrupt. A greeting turns a transaction into a polite exchange, and it is often answered with a warmer welcome and a better price.",
+            "As-salāmu ʿalaykum is the respectful choice when entering a shop or greeting older people; marḥaba is the everyday hello. Greet everyone in a small room, not only the person you need."
+          ],
+          "do": [
+            "Marḥaba (or ṣabāḥ el-khēr), eye contact, a smile, then your question.",
+            "Greet the shopkeeper as you walk in and say yaʿṭīk el-ʿāfye as you leave, even if you bought nothing."
+          ],
+          "dont": ["Open with ʾaddēsh? or wēn…? on its own."],
+          "phrases": ["marhaba", "salamu-alaykum", "sabah-el-kher", "yatik-el-afye"]
+        },
+        {
+          "id": "long-greetings",
+          "title": "Greetings run long, and the answer is always good",
+          "body": [
+            "With anyone you've met before, a greeting is a short ritual: how are you, how's the family, what's new, often asked twice. The answer is positive and thankful (mnīḥ, el-ḥamdulillāh) even on a bad day, and you ask back.",
+            "Hurrying through it to get to business feels cold. With a stranger in a shop, one exchange is enough."
+          ],
+          "do": ["Answer with el-ḥamdulillāh and ask back: w-enta? w-enti?", "Ask after the family once you know someone."],
+          "phrases": ["kifak", "kif-el-ele", "shu-el-akhbar"]
+        },
+        {
+          "id": "asking",
+          "title": "Asking for things: baddi is fine, law samaḥt makes it polite",
+          "body": [
+            "Baddi + the thing (baddi shāy, I want tea) is how everyone orders and asks in shops, cafés and taxis. It isn't rude the way \"I want\" can sound in English.",
+            "With staff and strangers, add law samaḥt at the end (or start with it to get attention): baddi shāy, law samaḥt. It's normal to say it in almost every request. Iza bitrīd (if you don't mind) is a notch softer, and mumkin…? (could I…?) is the gentlest. ʿṬīni (give me) is normal at a counter, again with law samaḥt.",
+            "With friends and family you don't need law samaḥt every time. Min faḍlak is correct but sounds textbook in Damascus."
+          ],
+          "do": ["Baddi hāda, law samaḥt.", "Mumkin mayy, iza bitrīd?"],
+          "dont": ["Snap your fingers or hiss at waiters. Catch their eye, raise a hand, or say law samaḥt or ya ustāz."],
+          "phrases": ["baddi-shay", "law-samaht", "iza-bitrid", "mumkin-mayy", "atini", "ustaz"],
+          "grammar": ["pseudo-verbs"]
+        },
+        {
+          "id": "thanks",
+          "title": "Thank often, with blessings",
+          "body": [
+            "Shukran is always fine, but Syrians thank more often than English speakers and often with a blessing: yislamu or tislam (bless you, thanks), yislamu īdēk (bless your hands) for food or a favor, yaʿṭīk el-ʿāfye (God give you strength) to anyone working.",
+            "Thanks come back as a blessing too (ʿafwan, Allāh yisallmak, Allāh yʿāfīk). Knowing the reply makes you sound fluent far beyond your vocabulary."
+          ],
+          "do": ["Thank the driver, the shopkeeper who gives change, the person who gives directions."],
+          "phrases": ["shukran", "yislamu", "yatik-el-afye", "tekram-aynak"]
+        },
+        {
+          "id": "sorry",
+          "title": "Saying sorry: āsef is for real apologies",
+          "body": [
+            "Āsef (a woman says āsfe) is common and right for a real apology: being late, a mistake, bumping into someone hard. For brushing past someone or a tiny bump, say ʿafwan, or the English \"sorry\", which Syrians use a lot. The other person usually answers maʿlēsh (never mind) or mā ṣār shī (no harm done).",
+            "Āsef is not used for sympathy. For bad news say ya ḥarām (what a pity), for someone who is ill salāmtak (get well), and for a death el-baʾiyye b-ḥayātak (my condolences) or Allāh yirḥamo (God rest him)."
+          ],
+          "do": ["Tʾakhkhart, āsef: sorry I'm late.", "ʿAn iznak when you step away or leave."],
+          "dont": ["Say āsef to someone who tells you they're ill or grieving."],
+          "phrases": ["asef", "afwan-excuse", "malesh", "an-iznak", "ya-haram", "salamtak", "el-baiyye", "taakhkhart"]
+        },
+        {
+          "id": "replies",
+          "title": "Every set phrase has a set reply",
+          "body": [
+            "Many greetings and blessings expect a particular answer that echoes or tops them: ṣabāḥ el-khēr → ṣabāḥ en-nūr (morning of light), ahla w-sahla → ahla fīk, ṣaḥḥa → ʿala ʾalbak. Answering with the matching reply is one of the strongest signs of respect a visitor can show.",
+            "Each phrase card lists its replies under \"Reply with\"."
+          ],
+          "phrases": ["sabah-el-kher", "ahla-w-sahla", "sahha", "naiman", "mabruk"],
+          "grammar": ["paired-replies"]
+        },
+        {
+          "id": "god-words",
+          "title": "God in everyday speech",
+          "body": [
+            "Religious formulas are part of ordinary speech for Muslims and Christians alike, and a foreigner using them is welcomed. Inshāʾallāh goes with any future plan. Māshāʾallāh goes with praise of a child, a home or someone's cooking; praise without it can sound like envy. El-ḥamdulillāh follows news about yourself, good or bad. Wallah adds emphasis (really, I swear).",
+            "Inshāʾallāh with no plan attached is often a polite \"probably not\". Take the hint rather than pressing."
+          ],
+          "phrases": ["inshallah", "mashallah", "wallah", "kifak"]
+        },
+        {
+          "id": "saying-no",
+          "title": "Saying no gently",
+          "body": [
+            "A flat laʾ to a host or seller can sound curt. Soften it: lā, shukran, yislamu (thanks, but no), a hand on your heart, or bas shwayy (just a little) when someone keeps serving you. To stop a host refilling your plate, say shbeʿt, el-ḥamdulillāh."
+          ],
+          "do": ["Hand on heart + yislamu.", "Lā, shukran, with a smile."],
+          "phrases": ["la-shukran", "laa", "bas-shwayy", "shbeat", "bikaffi"]
+        },
+        {
+          "id": "addressing",
+          "title": "Addressing people: titles, and getting the gender right",
+          "body": [
+            "A title is how you say sir or ma'am: ustāz for a man, madām for a woman (ānise for a young woman), ʿammo and khālto (uncle, auntie) for anyone a generation older, ḥajj and ḥajje for the elderly, ya shabāb for a group.",
+            "Spoken Syrian changes words for a man, a woman or a group: kīfak / kīfik, law samaḥt / law samaḥti. People notice when you get it right; when you slip, nobody minds."
+          ],
+          "phrases": ["ustaz", "madam", "ammo", "hajj", "ya-shabab", "law-samaht"],
+          "grammar": ["addressing", "speaker-gender"]
+        },
+        {
+          "id": "small-talk",
+          "title": "Personal questions are friendly; politics is not small talk",
+          "body": [
+            "Are you married? Do you have children? What do you do? How old are you? These are ordinary small talk in Syria, a sign of interest rather than nosiness. Answer lightly and ask back. Lissa (not yet) is a graceful answer to married or children.",
+            "After years of war, politics, the conflict, religion and sect are sensitive. Don't raise them with people you don't know well; if someone else does, listen and stay neutral."
+          ],
+          "do": ["Talk about family, food, your home country, Damascus, football."],
+          "dont": ["Ask someone's religion or sect, or give opinions on Syrian politics."],
+          "phrases": ["enta-mjawwaz", "andak-wlad", "shu-btishtighil", "ajabatak-esh-sham"]
+        }
+      ]
+    },
+    {
+      "id": "act",
+      "title": "How to behave",
+      "norms": [
+        {
+          "id": "meeting",
+          "title": "Meeting people in person",
+          "body": [
+            "Men shake hands, and male friends often kiss on the cheeks. Women friends do the same with each other. Between a man and a woman, let the other person decide: if they don't offer a hand, a hand on your heart with a slight nod is a warm, respectful greeting.",
+            "Stand up when someone enters, especially an older person, and greet the eldest first. When joining a group, greet or shake hands with everyone."
+          ],
+          "do": ["Wait for a woman (or a man, if you're a woman) to offer a hand first.", "Stand for elders and offer them your seat."],
+          "dont": ["Leave someone's offered hand hanging, or sit while an older person stands."],
+          "phrases": ["marhaba", "tsharrafna", "ammo"]
+        },
+        {
+          "id": "guest",
+          "title": "Being a guest",
+          "body": [
+            "Hospitality is a point of honor, and invitations are sincere. Bring something small: sweets (ḥalawiyyāt) or fruit. Take your shoes off at the door if you see shoes there. Accept coffee or tea, even just a sip.",
+            "Your host will keep filling your plate. Eat well, praise the food, and leave a little on the plate when you're done; say shbeʿt, el-ḥamdulillāh with a hand on your heart. After the meal, thank the host with sufra dāyme. When you want to leave, ask permission (ʿan iznak); the hosts will urge you to stay, which is politeness, not a real objection."
+          ],
+          "do": ["Compliment the food and the home (with māshāʾallāh).", "Use your right hand to eat, pass dishes and hand over money."],
+          "dont": ["Arrive empty-handed or refuse every offer outright."],
+          "phrases": ["ahla-w-sahla", "nawwart", "tfaddal", "el-akel-zaki", "shbeat", "sufra-dayme", "an-iznak", "halawiyyat"]
+        },
+        {
+          "id": "insisting",
+          "title": "The polite back-and-forth of offers and paying",
+          "body": [
+            "Offers are made two or three times, and a first \"no thanks\" is expected modesty. If you want it, accept on the second offer. If you really don't, keep declining warmly with a hand on your heart.",
+            "Paying works the same way. Friends argue over the bill and the host usually wins; as a guest, make a real effort to pay. A shopkeeper or taxi driver may say khallīha ʿalēna (it's on us). That's a courtesy, so thank them, insist, and pay."
+          ],
+          "phrases": ["khalliha", "la-shukran", "tfaddal", "el-hisab"]
+        },
+        {
+          "id": "dress",
+          "title": "Dress and public behavior",
+          "body": [
+            "Dress modestly in public: shoulders and knees covered, and long trousers rather than shorts for men in town. Parts of central Damascus are relaxed, but the old city, religious sites and smaller towns are conservative.",
+            "In mosques everyone removes their shoes and women cover their hair; at the Umayyad Mosque, robes are lent at the entrance. Keep displays of affection private."
+          ],
+          "dont": ["Walk into a mosque during prayer, or in front of people praying."],
+          "phrases": ["el-jame", "el-kanise"]
+        },
+        {
+          "id": "photos",
+          "title": "Photos and checkpoints",
+          "body": [
+            "Ask before photographing people, especially women, and accept a no. Never photograph checkpoints, soldiers, military sites or government buildings. At checkpoints keep your phone away, stay calm and have your passport ready."
+          ],
+          "phrases": ["fini-sawwer", "andi-jawaz", "tfaddal"]
+        },
+        {
+          "id": "calendar",
+          "title": "Friday and Ramadan",
+          "body": [
+            "Friday is the weekly day off. Many shops and offices close, especially around the midday prayer, and Saturday is quieter too.",
+            "During Ramadan, don't eat, drink or smoke in public during daylight. Restaurants may close by day and come alive after sunset (ifṭār). Greet people with Ramaḍān karīm, and at the end, ʿĪd mbārak."
+          ],
+          "phrases": ["ej-juma", "yom-ej-juma", "ramadan-karim", "id-mbarak"]
+        },
+        {
+          "id": "souq",
+          "title": "Bargaining manners",
+          "body": [
+            "Bargain in the souq and with taxis that have no meter, but not in pharmacies, supermarkets, restaurants or shops with printed prices. Keep it friendly: greet first, smile, joke a little. Once you agree on a price, you're expected to buy, so don't haggle over things you don't want."
+          ],
+          "phrases": ["addesh-hada", "ktir-hek", "akher-sir", "khalas-yatik"]
+        },
+        {
+          "id": "time",
+          "title": "Time, pace and tips",
+          "body": [
+            "Relationships come before business: expect tea and conversation before getting to the point. Social times are flexible, and bukra (tomorrow) or baʿdēn (later) can be vague. Allow extra time.",
+            "Round up taxi fares, and leave about 10% in sit-down restaurants when service isn't included. Small tips for porters and hotel staff are appreciated."
+          ],
+          "phrases": ["bukra", "baden", "shwayy-shwayy"]
+        },
+        {
+          "id": "gestures",
+          "title": "Gestures you'll see",
+          "body": [
+            "No: a quick upward tilt of the head with raised eyebrows, often with a click of the tongue (\"tsk\"). It can look like a nod to Westerners.",
+            "Wait or be patient: fingertips pinched together pointing up, hand gently bobbing. It goes with laḥẓa (one moment) or shwayy shwayy.",
+            "Hand on the heart: thank you, sincerity, or a polite no thanks. Also a greeting instead of a handshake."
+          ],
+          "phrases": ["laa", "lahza", "shwayy-shwayy", "yislamu"]
+        }
+      ]
+    }
+  ]
+}

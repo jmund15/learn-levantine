@@ -15,6 +15,14 @@
   "normal": "0b4cb4e8a5350a92.mp3",
   "slow": "039ed78da825eabe.mp3"
  },
+ "آسْفة": {
+  "normal": "b2ce294548db6e24.mp3",
+  "slow": "73a69b97707fa4d5.mp3"
+ },
+ "آنِسة": {
+  "normal": "b172ee04c112e40a.mp3",
+  "slow": "fa85d521429942c6.mp3"
+ },
  "أديم": {
   "normal": "618619ba6ef2f31f.mp3",
   "slow": "fcc26e4215bde085.mp3"
@@ -351,6 +359,10 @@
   "normal": "bff404e25bd92b65.mp3",
   "slow": "4350847c4abd9a71.mp3"
  },
+ "أُسْتاذ": {
+  "normal": "fee120a74a717cec.mp3",
+  "slow": "900dd552f8a7f1fe.mp3"
+ },
  "إبْني": {
   "normal": "85aede2eff14b69f.mp3",
   "slow": "f1956af1e2950ad3.mp3"
@@ -370,6 +382,18 @@
  "إدَّعْش": {
   "normal": "ec3237abe92e7d26.mp3",
   "slow": "2795f45323717780.mp3"
+ },
+ "إذا بْتْريد": {
+  "normal": "57d39f79c87fe86c.mp3",
+  "slow": "45accbb40169dc13.mp3"
+ },
+ "إذا بْتْريدوا": {
+  "normal": "419b476e2937f865.mp3",
+  "slow": "caec01447c1f0e4c.mp3"
+ },
+ "إذا بْتْريدي": {
+  "normal": "01036604e4f55931.mp3",
+  "slow": "990a219e9479eb49.mp3"
  },
  "إذْنَك مَعَك": {
   "normal": "0d753e26a3336bd4.mp3",
@@ -1103,6 +1127,14 @@
   "normal": "ef0af64802b54ba8.mp3",
   "slow": "f853abd2b9acabd0.mp3"
  },
+ "تِسْلَم": {
+  "normal": "19425ca9c967a201.mp3",
+  "slow": "1069f8492c1401d9.mp3"
+ },
+ "تِسْلَمي": {
+  "normal": "b2b8d2789055a383.mp3",
+  "slow": "cc8c0126c62d8f23.mp3"
+ },
  "تِصْبَح عَلى خير": {
   "normal": "fb4208d68c98d509.mp3",
   "slow": "9be4979dc8aacce2.mp3"
@@ -1243,6 +1275,14 @@
   "normal": "682678a1ff75e65e.mp3",
   "slow": "33e547ca0144fe08.mp3"
  },
+ "حَجّ": {
+  "normal": "677cb6f72558ef3c.mp3",
+  "slow": "b12ae720a00ee149.mp3"
+ },
+ "حَجّة": {
+  "normal": "02d4b09096f1869d.mp3",
+  "slow": "a916921a19793bc9.mp3"
+ },
  "حَدا": {
   "normal": "551b2c017c1466a9.mp3",
   "slow": "8a1b73204dc0f127.mp3"
@@ -1275,6 +1315,10 @@
   "normal": "ff882de570517bd9.mp3",
   "slow": "fe4250dc90c916bc.mp3"
  },
+ "خالْتو": {
+  "normal": "b2153b274b59a66c.mp3",
+  "slow": "b30a58b997a79b44.mp3"
+ },
  "خود": {
   "normal": "d4daab930d763d75.mp3",
   "slow": "f9eef9e4abb22eca.mp3"
@@ -1290,6 +1334,10 @@
  "خَلاص، يعطيك العافية": {
   "normal": "7373ef2354978492.mp3",
   "slow": "4ffba2ff1a1ac875.mp3"
+ },
+ "خَلّيها عَلَينا": {
+  "normal": "ee20e8b76a80a3ac.mp3",
+  "slow": "d27255cac79749f4.mp3"
  },
  "خَمِس دولارات": {
   "normal": "d936d385bd869469.mp3",
@@ -1879,6 +1927,10 @@
   "normal": "8416b53cd752d772.mp3",
   "slow": "474e5d19586cf786.mp3"
  },
+ "عَمّو": {
+  "normal": "5a4da8fe4c969bb7.mp3",
+  "slow": "4865936320351b38.mp3"
+ },
  "عَن إذْنَك": {
   "normal": "dd9b387b550c8076.mp3",
   "slow": "5cac6f3ec9d43337.mp3"
@@ -2107,6 +2159,10 @@
   "normal": "9d0b9b59a3e4c5e5.mp3",
   "slow": "67469171c2007723.mp3"
  },
+ "كيف العيلة؟": {
+  "normal": "61eb91f9251c2320.mp3",
+  "slow": "3a18472efb5dc2e2.mp3"
+ },
  "كيف بِتْأول هادا بِالعَرَبي؟": {
   "normal": "60969ea1372d556e.mp3",
   "slow": "a7a66301f4074b6a.mp3"
@@ -2179,6 +2235,10 @@
   "normal": "46f44bddcbf35a3e.mp3",
   "slow": "ca37972431cd2b7c.mp3"
  },
+ "كِلّن مْناح، الحَمْدُلله": {
+  "normal": "9a67fec3a1b1e141.mp3",
+  "slow": "8a4cbe2ac5b9f2e4.mp3"
+ },
  "كْبير": {
   "normal": "8785e331aa4e2cf9.mp3",
   "slow": "3e48bd21615c3444.mp3"
@@ -2206,6 +2266,10 @@
  "لأ": {
   "normal": "19f6511e64f93329.mp3",
   "slow": "18d0bc135a9ca4b2.mp3"
+ },
+ "لأ والله، تْفَضَّل": {
+  "normal": "dbe29d53270fb288.mp3",
+  "slow": "5fe65631fad74936.mp3"
  },
  "لأ، تاني مَرّة": {
   "normal": "a858162c64d14562.mp3",
@@ -2351,6 +2415,10 @@
   "normal": "a44d5dafdaea187c.mp3",
   "slow": "cd82e25a4040bc99.mp3"
  },
+ "ما صار شي": {
+  "normal": "b5571e47b0b72fda.mp3",
+  "slow": "34793be40b9c0340.mp3"
+ },
  "ما عِنْدي فِكْرة": {
   "normal": "b068f9e8f8120414.mp3",
   "slow": "8da83a87469125bd.mp3"
@@ -2454,6 +2522,10 @@
  "مَبْروك": {
   "normal": "cfcd229c1db851ee.mp3",
   "slow": "ba6dc16cca1fda67.mp3"
+ },
+ "مَدام": {
+  "normal": "f210669057b67a56.mp3",
+  "slow": "3d637f1df5ade14f.mp3"
  },
  "مَدْرَسة": {
   "normal": "66e3ba4822fdde17.mp3",
@@ -2918,6 +2990,10 @@
  "يا ريت": {
   "normal": "8df6be4caf5bd146.mp3",
   "slow": "352f0d2ed19ccae9.mp3"
+ },
+ "يا شَباب": {
+  "normal": "fbf2f830d1525723.mp3",
+  "slow": "5b78cd36c22b1a68.mp3"
  },
  "يا مْعَلِّم": {
   "normal": "0c0da469f524ac97.mp3",

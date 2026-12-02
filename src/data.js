@@ -1,10 +1,18 @@
 // All learning content comes from content/*.json. Nothing is defined inline here.
 import grammar from "../content/grammar.json";
 import sounds from "../content/sounds.json";
+import culture from "../content/culture.json";
 
 const modules = import.meta.glob("../content/phrases/*.json", { eager: true, import: "default" });
 
-export { grammar, sounds };
+export { culture, grammar, sounds };
+
+/** Culture norms, flattened, each with its group. */
+export const norms = culture.groups.flatMap((g) => g.norms.map((n) => ({ ...n, group: g.id, groupTitle: g.title })));
+const normsByItem = new Map();
+for (const n of norms) for (const id of n.phrases || []) normsByItem.set(id, [...(normsByItem.get(id) || []), n]);
+/** Culture norms that mention this entry. */
+export const normsFor = (item) => normsByItem.get(item.key) || [];
 
 export const categories = Object.values(modules).sort((a, b) => a.order - b.order);
 export const categoryById = new Map(categories.map((c) => [c.id, c]));

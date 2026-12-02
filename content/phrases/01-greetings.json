@@ -1,9 +1,9 @@
 {
   "id": "greetings",
   "order": 1,
-  "title": "Greetings & Hospitality",
+  "title": "Greetings & Courtesy",
   "icon": "👋",
-  "blurb": "Paired call-and-response greetings, thanks and goodbyes.",
+  "blurb": "Hello, please, thank you, sorry, and how to address people.",
   "intro": "In Syria, asking a vendor for a price or giving a taxi driver an address without greeting first comes across as abrupt. Open with eye contact, a smile and a short greeting. Social formulas run on paired echoes: the expected reply mirrors or expands on the same root word. Knowing the matching reply keeps conversation natural and shows real respect.",
   "tips": [
     "Learn each greeting together with its reply. Tap a reply to hear it.",
@@ -206,7 +206,22 @@
             "addressing",
             "questions"
           ],
-          "core": true
+          "core": true,
+          "note": "Always answered positively, with el-ḥamdulillāh, even on a bad day, and then turned back: w-enta? In a warm greeting it gets asked two or three times, along with the family."
+        },
+        {
+          "id": "kif-el-ele",
+          "translit": "Kīf el-ʿēle?",
+          "ar": "كيف العيلة؟",
+          "en": "How's the family?",
+          "note": "Asking after the family is part of a proper greeting with anyone you've met before.",
+          "replies": [
+            {
+              "translit": "Kellon mnāḥ, el-ḥamdulillāh",
+              "ar": "كِلّن مْناح، الحَمْدُلله",
+              "en": "They're all well, thank God"
+            }
+          ]
         },
         {
           "id": "shu-el-akhbar",
@@ -247,72 +262,8 @@
       ]
     },
     {
-      "title": "Welcomes and introductions",
-      "items": [
-        {
-          "id": "ahla-w-sahla",
-          "translit": "Ahla w-sahla",
-          "ar": "أهْلا وْسَهْلا",
-          "en": "Welcome",
-          "note": "What locals say when you walk into a shop or home.",
-          "replies": [
-            {
-              "translit": "Ahla fīk",
-              "ar": "أهْلا فيك",
-              "en": "Welcome to you (to a man)",
-              "alt": [
-                {
-                  "label": "to a woman",
-                  "translit": "Ahla fīki",
-                  "ar": "أهْلا فيكي"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "nawwart",
-          "translit": "Nawwart",
-          "ar": "نَوَّرْت",
-          "en": "You brightened the place",
-          "replies": [
-            {
-              "translit": "Bi-wujūdak",
-              "ar": "بْوُجودَك",
-              "en": "(It's bright) because of you"
-            }
-          ]
-        },
-        {
-          "id": "tsharrafna",
-          "translit": "Tsharrafna",
-          "ar": "تْشَرَّفْنا",
-          "en": "We are honored / nice to meet you",
-          "alt": [
-            {
-              "label": "also",
-              "translit": "Tsharrafet fīk",
-              "ar": "تْشَرَّفِت فيك",
-              "en": "I'm honored to meet you (to a man)"
-            },
-            {
-              "label": "also, to a woman",
-              "translit": "Tsharrafet fīki",
-              "ar": "تْشَرَّفِت فيكي"
-            }
-          ],
-          "replies": [
-            {
-              "translit": "Yezīdak sharaf",
-              "ar": "يِزيدَك شَرَف",
-              "en": "May God increase your honor"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Please, here you go, thank you",
+      "title": "Please and thank you",
+      "note": "Use law samaḥt in almost every request to someone you don't know, and thank generously.",
       "items": [
         {
           "id": "law-samaht",
@@ -326,7 +277,7 @@
               "ar": "لَو سَمَحْتي"
             }
           ],
-          "note": "Your primary opener for getting a waiter's, driver's or stranger's attention.",
+          "note": "Your everyday please and excuse me. Start with it to get attention (law samaḥt, wēn…?) or end a request with it (baddi hāda, law samaḥt). It's normal to use it in nearly every request to someone you don't know.",
           "replies": [
             {
               "translit": "Tfaḍḍal",
@@ -359,6 +310,33 @@
           "core": true
         },
         {
+          "id": "iza-bitrid",
+          "translit": "Iza bitrīd",
+          "ar": "إذا بْتْريد",
+          "en": "If you don't mind; please (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Iza bitrīdi",
+              "ar": "إذا بْتْريدي",
+              "en": "please (to a woman)"
+            },
+            {
+              "label": "to a group",
+              "translit": "Iza bitrīdu",
+              "ar": "إذا بْتْريدوا",
+              "en": "please (to a group)"
+            }
+          ],
+          "note": "Very Damascene and a notch softer than law samaḥt. Goes at the end: El-ḥisāb, iza bitrīd.",
+          "see": [
+            {
+              "id": "law-samaht",
+              "why": "the everyday please"
+            }
+          ]
+        },
+        {
           "id": "min-fadlak",
           "translit": "Min faḍlak",
           "ar": "مِن فَضْلَك",
@@ -370,7 +348,7 @@
               "ar": "مِن فَضْلِك"
             }
           ],
-          "note": "Softens a favor.",
+          "note": "Correct, but sounds a little textbook in Damascus. Law samaḥt is the everyday choice.",
           "see": [
             {
               "id": "law-samaht",
@@ -391,6 +369,284 @@
             }
           ]
         },
+        {
+          "id": "shukran",
+          "translit": "Shukran",
+          "ar": "شُكْراً",
+          "en": "Thank you",
+          "replies": [
+            {
+              "translit": "ʿAfwan",
+              "ar": "عَفْواً",
+              "en": "You're welcome"
+            },
+            {
+              "translit": "Allāh yisallmak",
+              "ar": "الله يْسَلّْمَك",
+              "en": "May God keep you safe"
+            }
+          ],
+          "core": true,
+          "note": "Fine everywhere. Syrians also thank with blessings (yislamu, tislam, yaʿṭīk el-ʿāfye), and thank often: for change, for directions, for a glass of water."
+        },
+        {
+          "id": "yislamu",
+          "translit": "Yislamu",
+          "ar": "يِسْلَمو",
+          "en": "Thanks (warm, colloquial)",
+          "note": "Short for yislamu īdēk, \"bless your hands\": especially for food or favors.",
+          "alt": [
+            {
+              "label": "to a man",
+              "translit": "Tislam",
+              "ar": "تِسْلَم",
+              "en": "thanks (lit. may you be safe)"
+            },
+            {
+              "label": "to a woman",
+              "translit": "Tislami",
+              "ar": "تِسْلَمي",
+              "en": "thanks (to a woman)"
+            },
+            {
+              "label": "full form",
+              "translit": "Yislamu īdēk",
+              "ar": "يِسْلَمو إيدَيك",
+              "en": "Bless your hands (to a cook, server or anyone who made something for you)"
+            },
+            {
+              "label": "to a woman",
+              "translit": "Yislamu īdēki!",
+              "ar": "يِسْلَمو إيدَيكي!"
+            }
+          ],
+          "replies": [
+            {
+              "translit": "ʿAfwan",
+              "ar": "عَفْواً",
+              "en": "You're welcome"
+            },
+            {
+              "translit": "Allāh yisallmak",
+              "ar": "الله يْسَلّْمَك",
+              "en": "May God keep you safe"
+            }
+          ]
+        },
+        {
+          "id": "yatik-el-afye",
+          "translit": "Yaʿṭīk el-ʿāfye",
+          "ar": "يعطيك العافية",
+          "en": "May God give you strength (to someone working)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Yaʿṭīki el-ʿāfye",
+              "ar": "يعطيكي العافية"
+            }
+          ],
+          "note": "Say it to drivers, cooks, shopkeepers and hosts.",
+          "replies": [
+            {
+              "translit": "Allāh yʿāfīk",
+              "ar": "الله يْعافيك",
+              "en": "May God give you health",
+              "alt": [
+                {
+                  "label": "to a woman",
+                  "translit": "Allāh yʿāfīki",
+                  "ar": "الله يْعافيكي"
+                }
+              ]
+            }
+          ],
+          "grammar": [
+            "paired-replies"
+          ],
+          "core": true
+        }
+      ]
+    },
+    {
+      "title": "Sorry and excuse me",
+      "items": [
+        {
+          "id": "asef",
+          "translit": "Āsef",
+          "ar": "آسِف",
+          "en": "I'm sorry (a real apology; male speaker)",
+          "note": "Common and correct for a real apology: being late, a mistake, bumping someone hard. Small bumps get ʿafwan or the borrowed English \"sorry\". It is not for sympathy: for bad news say ya ḥarām, for illness salāmtak, for a death el-baʾiyye b-ḥayātak.",
+          "see": [
+            {
+              "id": "afwan-excuse",
+              "why": "pardon, small bump"
+            },
+            {
+              "id": "ya-haram",
+              "why": "sympathy for bad news"
+            },
+            {
+              "id": "salamtak",
+              "why": "sympathy for illness"
+            }
+          ],
+          "core": true,
+          "alt": [
+            {
+              "label": "female speaker",
+              "translit": "Āsfe",
+              "ar": "آسْفة",
+              "en": "I'm sorry (female speaker)"
+            }
+          ],
+          "replies": [
+            {
+              "translit": "Maʿlēsh",
+              "ar": "مَعْليش",
+              "en": "Never mind"
+            },
+            {
+              "translit": "Mā ṣār shī",
+              "ar": "ما صار شي",
+              "en": "No harm done (lit. nothing happened)"
+            }
+          ]
+        },
+        {
+          "id": "afwan-excuse",
+          "translit": "ʿAfwan",
+          "ar": "عَفْواً",
+          "en": "Pardon me (squeezing past, bumping someone); you're welcome",
+          "note": "Two uses: a quick \"pardon\" as you squeeze past or bump someone, and the reply to shukran: \"you're welcome\".",
+          "see": [
+            {
+              "id": "asef",
+              "why": "I'm sorry (apology)"
+            },
+            {
+              "id": "shukran",
+              "why": "thank you"
+            }
+          ],
+          "core": true
+        },
+        {
+          "id": "an-iznak",
+          "translit": "ʿAn iznak",
+          "ar": "عَن إذْنَك",
+          "en": "Excuse me, with your permission (leaving, stepping away; to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "ʿAn iznik",
+              "ar": "عَن إذْنِك"
+            }
+          ],
+          "replies": [
+            {
+              "translit": "Iznak maʿak",
+              "ar": "إذْنَك مَعَك",
+              "en": "Go ahead (lit. your permission is with you)"
+            }
+          ],
+          "see": [
+            {
+              "id": "law-samaht",
+              "why": "excuse me, to get attention"
+            }
+          ]
+        },
+        {
+          "id": "malesh",
+          "translit": "Maʿlēsh",
+          "ar": "مَعْليش",
+          "en": "Never mind",
+          "core": true,
+          "note": "The usual answer to an apology, and a gentle \"don't worry about it\" when something goes wrong."
+        },
+        {
+          "id": "ma-fi-mushkile",
+          "translit": "Mā fī mushkile",
+          "ar": "ما في مُشْكِلة",
+          "en": "No problem"
+        },
+        {
+          "id": "basita",
+          "translit": "Basīṭa",
+          "ar": "بَسيطة",
+          "en": "It's nothing (lit. it's simple)"
+        }
+      ]
+    },
+    {
+      "title": "Addressing people",
+      "note": "Syrians rarely use a bare \"you\" with strangers. A title is how you say sir or ma'am.",
+      "items": [
+        {
+          "id": "ustaz",
+          "translit": "Ustāz",
+          "ar": "أُسْتاذ",
+          "en": "Sir (to a man; lit. teacher)",
+          "note": "Polite to any man you don't know: a waiter, an official, a shopkeeper. Ya ustāz! gets attention.",
+          "core": true
+        },
+        {
+          "id": "madam",
+          "translit": "Madām",
+          "ar": "مَدام",
+          "en": "Madam (to a woman)",
+          "alt": [
+            {
+              "label": "younger woman",
+              "translit": "Ānise",
+              "ar": "آنِسة",
+              "en": "miss (a young or unmarried woman)"
+            }
+          ],
+          "note": "Polite for an adult woman. Ānise (miss) for a young woman."
+        },
+        {
+          "id": "ammo",
+          "translit": "ʿAmmo",
+          "ar": "عَمّو",
+          "en": "Uncle (friendly, to an older man)",
+          "alt": [
+            {
+              "label": "to an older woman",
+              "translit": "Khālto",
+              "ar": "خالْتو",
+              "en": "auntie (friendly, to an older woman)"
+            }
+          ],
+          "note": "Warm and respectful for anyone a generation older than you. Older people also call children ʿammo and khālto, so you'll hear it both ways."
+        },
+        {
+          "id": "hajj",
+          "translit": "Ḥajj",
+          "ar": "حَجّ",
+          "en": "Respected elder (to an old man)",
+          "alt": [
+            {
+              "label": "to an old woman",
+              "translit": "Ḥajje",
+              "ar": "حَجّة",
+              "en": "respected elder (to an old woman)"
+            }
+          ],
+          "note": "Respectful for an elderly man or woman, whether or not they made the pilgrimage."
+        },
+        {
+          "id": "ya-shabab",
+          "translit": "Ya shabāb",
+          "ar": "يا شَباب",
+          "en": "Guys; hey everyone (to a group)",
+          "note": "Friendly way to greet or call a group, especially young people: Marḥaba ya shabāb!"
+        }
+      ]
+    },
+    {
+      "title": "Offering: here you go",
+      "items": [
         {
           "id": "tfaddal",
           "translit": "Tfaḍḍal",
@@ -460,89 +716,84 @@
               "why": "here you go (polite)"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Welcomes and introductions",
+      "items": [
         {
-          "id": "shukran",
-          "translit": "Shukran",
-          "ar": "شُكْراً",
-          "en": "Thank you",
+          "id": "ahla-w-sahla",
+          "translit": "Ahla w-sahla",
+          "ar": "أهْلا وْسَهْلا",
+          "en": "Welcome",
+          "note": "What locals say when you walk into a shop or home.",
           "replies": [
             {
-              "translit": "ʿAfwan",
-              "ar": "عَفْواً",
-              "en": "You're welcome"
-            },
-            {
-              "translit": "Allāh yisallmak",
-              "ar": "الله يْسَلّْمَك",
-              "en": "May God keep you safe"
-            }
-          ],
-          "core": true
-        },
-        {
-          "id": "yislamu",
-          "translit": "Yislamu",
-          "ar": "يِسْلَمو",
-          "en": "Thanks (warm, colloquial)",
-          "note": "Short for yislamu īdēk, \"bless your hands\": especially for food or favors.",
-          "alt": [
-            {
-              "label": "full form",
-              "translit": "Yislamu īdēk",
-              "ar": "يِسْلَمو إيدَيك",
-              "en": "Bless your hands (to a cook, server or anyone who made something for you)"
-            },
-            {
-              "label": "to a woman",
-              "translit": "Yislamu īdēki!",
-              "ar": "يِسْلَمو إيدَيكي!"
-            }
-          ],
-          "replies": [
-            {
-              "translit": "ʿAfwan",
-              "ar": "عَفْواً",
-              "en": "You're welcome"
-            },
-            {
-              "translit": "Allāh yisallmak",
-              "ar": "الله يْسَلّْمَك",
-              "en": "May God keep you safe"
+              "translit": "Ahla fīk",
+              "ar": "أهْلا فيك",
+              "en": "Welcome to you (to a man)",
+              "alt": [
+                {
+                  "label": "to a woman",
+                  "translit": "Ahla fīki",
+                  "ar": "أهْلا فيكي"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "yatik-el-afye",
-          "translit": "Yaʿṭīk el-ʿāfye",
-          "ar": "يعطيك العافية",
-          "en": "May God give you strength (to someone working)",
-          "alt": [
-            {
-              "label": "to a woman",
-              "translit": "Yaʿṭīki el-ʿāfye",
-              "ar": "يعطيكي العافية"
-            }
-          ],
-          "note": "Say it to drivers, cooks, shopkeepers and hosts.",
+          "id": "nawwart",
+          "translit": "Nawwart",
+          "ar": "نَوَّرْت",
+          "en": "You brightened the place",
           "replies": [
             {
-              "translit": "Allāh yʿāfīk",
-              "ar": "الله يْعافيك",
-              "en": "May God give you health",
-              "alt": [
-                {
-                  "label": "to a woman",
-                  "translit": "Allāh yʿāfīki",
-                  "ar": "الله يْعافيكي"
-                }
-              ]
+              "translit": "Bi-wujūdak",
+              "ar": "بْوُجودَك",
+              "en": "(It's bright) because of you"
+            }
+          ]
+        },
+        {
+          "id": "tsharrafna",
+          "translit": "Tsharrafna",
+          "ar": "تْشَرَّفْنا",
+          "en": "We are honored / nice to meet you",
+          "alt": [
+            {
+              "label": "also",
+              "translit": "Tsharrafet fīk",
+              "ar": "تْشَرَّفِت فيك",
+              "en": "I'm honored to meet you (to a man)"
+            },
+            {
+              "label": "also, to a woman",
+              "translit": "Tsharrafet fīki",
+              "ar": "تْشَرَّفِت فيكي"
             }
           ],
-          "grammar": [
-            "paired-replies"
-          ],
-          "core": true
+          "replies": [
+            {
+              "translit": "Yezīdak sharaf",
+              "ar": "يِزيدَك شَرَف",
+              "en": "May God increase your honor"
+            }
+          ]
+        },
+        {
+          "id": "ahlan-fik-bi-surya",
+          "translit": "Ahlan fīk bi-Sūrya",
+          "ar": "أهْلاً فيك بْسورْيا",
+          "en": "Welcome to Syria (what you'll hear)",
+          "replies": [
+            {
+              "translit": "Ahla fīk",
+              "ar": "أهْلا فيك",
+              "en": "Thank you (lit. welcome to you)"
+            }
+          ]
         }
       ]
     },
@@ -648,32 +899,6 @@
           ]
         },
         {
-          "id": "an-iznak",
-          "translit": "ʿAn iznak",
-          "ar": "عَن إذْنَك",
-          "en": "Excuse me, with your permission (leaving, stepping away; to a man)",
-          "alt": [
-            {
-              "label": "to a woman",
-              "translit": "ʿAn iznik",
-              "ar": "عَن إذْنِك"
-            }
-          ],
-          "replies": [
-            {
-              "translit": "Iznak maʿak",
-              "ar": "إذْنَك مَعَك",
-              "en": "Go ahead (lit. your permission is with you)"
-            }
-          ],
-          "see": [
-            {
-              "id": "law-samaht",
-              "why": "excuse me, to get attention"
-            }
-          ]
-        },
-        {
           "id": "naiman",
           "translit": "Naʿīman",
           "ar": "نَعيماً",
@@ -768,19 +993,6 @@
             }
           ],
           "note": "Literally \"may the rest (of their years) be added to your life\"."
-        },
-        {
-          "id": "ahlan-fik-bi-surya",
-          "translit": "Ahlan fīk bi-Sūrya",
-          "ar": "أهْلاً فيك بْسورْيا",
-          "en": "Welcome to Syria (what you'll hear)",
-          "replies": [
-            {
-              "translit": "Ahla fīk",
-              "ar": "أهْلا فيك",
-              "en": "Thank you (lit. welcome to you)"
-            }
-          ]
         }
       ]
     }

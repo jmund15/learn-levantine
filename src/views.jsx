@@ -1,7 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { playSequence, stopAll, usePlayer } from "./audio.js";
-import { AudioButtons, Arabic, Line, PhraseCard } from "./components.jsx";
-import { allItems, categories, categoryById, coreItems, fold, grammar, itemByKey, itemHref, sounds } from "./data.js";
+import { AudioButtons, Arabic, EntryLink, Line, PhraseCard } from "./components.jsx";
+import {
+  allItems,
+  categories,
+  categoryById,
+  coreItems,
+  culture,
+  fold,
+  grammar,
+  grammarById,
+  itemByKey,
+  itemHref,
+  norms,
+  sounds,
+} from "./data.js";
 import { deckStats, useSrs } from "./srs.js";
 import {
   audioCacheCount,
@@ -80,6 +93,9 @@ export function Home() {
             <a className="btn" href="#/sounds">
               👂 How it sounds
             </a>
+            <a className="btn" href="#/culture">
+              🤝 Customs &amp; etiquette
+            </a>
           </div>
         </section>
       )}
@@ -116,6 +132,12 @@ export function Home() {
           <span className="tile-blurb">The {coreItems.length} phrases that carry most street conversations.</span>
           <span className="tile-count">{coreItems.length - coreStats.fresh}/{coreItems.length} started</span>
           <Progress value={coreStats.mastery} title="Mastery" />
+        </a>
+        <a className="tile core" href="#/culture" data-testid="culture-tile">
+          <span className="tile-icon">🤝</span>
+          <span className="tile-title">Culture &amp; Etiquette</span>
+          <span className="tile-blurb">How to greet, ask, thank, say sorry, be a guest.</span>
+          <span className="tile-count">{norms.length} customs</span>
         </a>
         {categories.map((c) => {
           const items = allItems.filter((i) => i.cat === c.id);
@@ -194,6 +216,97 @@ export function Essentials() {
   );
 }
 
+/** Culture & Etiquette: speaking norms and behavior norms, each linking to the phrases it mentions. */
+export function Culture({ focus }) {
+  useEffect(() => {
+    if (focus) requestAnimationFrame(() => document.getElementById(`norm-${focus}`)?.scrollIntoView({ block: "start" }));
+  }, [focus]);
+  return (
+    <div>
+      <h1 className="page-title">🤝 {culture.title}</h1>
+      <p className="intro">{culture.intro}</p>
+      <nav className="toc" aria-label="Norms">
+        {culture.groups.map((g) => (
+          <button
+            type="button"
+            key={g.id}
+            onClick={() => document.getElementById(`group-${g.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+          >
+            {g.title}
+          </button>
+        ))}
+      </nav>
+      {culture.groups.map((g) => (
+        <section key={g.id} id={`group-${g.id}`} className="phrase-section">
+          <h2 className="section-title">{g.title}</h2>
+          {g.norms.map((n) => (
+            <Norm key={n.id} norm={n} focus={focus === n.id} />
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Norm({ norm, focus }) {
+  const items = (norm.phrases || []).map((id) => itemByKey.get(id)).filter(Boolean);
+  return (
+    <article id={`norm-${norm.id}`} className={"panel norm" + (focus ? " focus" : "")} data-testid="norm">
+      <h3>{norm.title}</h3>
+      {norm.body.map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
+      {(norm.do?.length > 0 || norm.dont?.length > 0) && (
+        <ul className="dos">
+          {norm.do?.map((d, i) => (
+            <li key={"d" + i} className="do">
+              {d}
+            </li>
+          ))}
+          {norm.dont?.map((d, i) => (
+            <li key={"n" + i} className="dont">
+              {d}
+            </li>
+          ))}
+        </ul>
+      )}
+      {items.length > 0 && (
+        <details className="norm-phrases" open={focus || isWide()}>
+          <summary>Phrases ({items.length})</summary>
+          {items.map((i) => (
+            <EntryLink key={i.key} item={i} />
+          ))}
+        </details>
+      )}
+      {norm.grammar?.length > 0 && (
+        <div className="grammar-links">
+          {norm.grammar.map((g) => (
+            <a key={g} href={`#/grammar/${g}`} className="glink">
+              {grammarById.get(g)?.title || g}
+            </a>
+          ))}
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** Culture norms that mention entries of a topic: shown in the topic's "About" panel. */
+function TopicNorms({ items }) {
+  const keys = new Set(items.map((i) => i.key));
+  const list = norms.filter((n) => n.phrases?.some((id) => keys.has(id)));
+  if (!list.length) return null;
+  return (
+    <div className="grammar-links topic-norms">
+      {list.map((n) => (
+        <a key={n.id} href={`#/culture/${n.id}`} className="glink culture-link">
+          🤝 {n.title}
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function Tips({ tips }) {
   if (!tips?.length) return null;
   return (
@@ -266,6 +379,7 @@ export function Category({ id, focus }) {
         <summary>About this topic{cat.tips?.length ? " · tips" : ""}</summary>
         <p className="intro">{cat.intro}</p>
         <Tips tips={cat.tips} />
+        <TopicNorms items={all} />
       </details>
       <div className="page-actions topic-actions">
         <PlayAll items={all} label="Listen to all" testid="play-all" album={cat.title} />
@@ -487,6 +601,11 @@ export function Search() {
         i.alt?.some((a) => fold(a.translit).includes(f) || a.en?.toLowerCase().includes(f) || a.ar.includes(q.trim()))
     );
   }, [q]);
+  const normHits = useMemo(() => {
+    const f = q.trim().toLowerCase();
+    if (f.length < 3) return [];
+    return norms.filter((n) => (n.title + " " + n.body.join(" ")).toLowerCase().includes(f));
+  }, [q]);
   return (
     <div>
       <h1 className="page-title">🔍 Search</h1>
@@ -499,6 +618,15 @@ export function Search() {
         onChange={(e) => setQ(e.target.value)}
       />
       {q.trim().length >= 2 && <p className="muted">{results.length} found</p>}
+      {normHits.length > 0 && (
+        <div className="grammar-links search-norms">
+          {normHits.map((n) => (
+            <a key={n.id} href={`#/culture/${n.id}`} className="glink culture-link">
+              🤝 {n.title}
+            </a>
+          ))}
+        </div>
+      )}
       {results.slice(0, 80).map((i) => (
         <PhraseCard key={i.key} item={i} showCategory />
       ))}
@@ -729,6 +857,7 @@ function AudioFlags() {
 }
 
 const MORE = [
+  { href: "#/culture", icon: "🤝", title: "Culture & Etiquette", blurb: "Greeting, asking, thanking, being a guest." },
   { href: "#/sounds", icon: "👂", title: "How Syrian Sounds", blurb: "Throat sounds, the four sound shifts, stress." },
   { href: "#/grammar", icon: "📐", title: "Grammar Notes", blurb: "Short notes on how spoken Syrian works." },
   { href: "#/search", icon: "🔍", title: "Search", blurb: "Find any phrase in English or transliteration." },

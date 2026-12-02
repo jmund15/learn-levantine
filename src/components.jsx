@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { play, usePlayer } from "./audio.js";
-import { grammarById, itemHref, seeAlso, usesOf } from "./data.js";
+import { grammarById, itemHref, normsFor, seeAlso, usesOf } from "./data.js";
 import { phonetic } from "./phonetic.js";
 import { fmtInterval, level, LEVELS, useSrs } from "./srs.js";
 import { useAudioFlags, useFavorites, useSettings } from "./store.js";
@@ -214,7 +214,7 @@ export function Mastery({ card, label }) {
 }
 
 /** A link line to another entry: audio, transliteration, meaning, and an arrow that opens it. */
-function EntryLink({ item, why, line }) {
+export function EntryLink({ item, why, line }) {
   const shown = line || item;
   return (
     <div className="line entry-link">
@@ -408,6 +408,19 @@ export function PhraseCard({ item, showCategory, focus }) {
                 {item.grammar.map((g) => (
                   <a key={g} href={`#/grammar/${g}`} className="glink">
                     {grammarById.get(g)?.title || g}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {normsFor(item).length > 0 && (
+            <div className="detail-block" data-testid="culture-links">
+              <h4>Culture</h4>
+              <div className="grammar-links">
+                {normsFor(item).map((n) => (
+                  <a key={n.id} href={`#/culture/${n.id}`} className="glink culture-link">
+                    🤝 {n.title}
                   </a>
                 ))}
               </div>

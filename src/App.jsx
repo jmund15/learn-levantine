@@ -4,15 +4,16 @@ import { allItems, translitByAr } from "./data.js";
 import { Quiz, Review } from "./quiz.jsx";
 import { deckStats, useSrs } from "./srs.js";
 import { useRoute, useSettings } from "./store.js";
-import { Category, Essentials, Favorites, Grammar, Home, More, NotFound, Search, Settings, Sounds } from "./views.jsx";
+import { Category, Culture, Essentials, Favorites, Grammar, Home, More, NotFound, Search, Settings, Sounds } from "./views.jsx";
 
 // Phones show the "primary" tabs in a bottom bar plus "More"; wide screens show every tab at the top.
-const MORE_PAGES = ["sounds", "grammar", "search", "settings", "more"];
+const MORE_PAGES = ["culture", "sounds", "grammar", "search", "settings", "more"];
 const NAV = [
   { href: "#/", label: "Learn", icon: "📚", primary: true, match: (r) => !r[0] || r[0] === "c" || r[0] === "essentials" },
   { href: "#/review", label: "Review", icon: "🧠", primary: true, badge: true, match: (r) => r[0] === "review" || r[0] === "practice" },
   { href: "#/quiz", label: "Quiz", icon: "🎯", primary: true, match: (r) => r[0] === "quiz" },
   { href: "#/favorites", label: "Saved", icon: "★", primary: true, match: (r) => r[0] === "favorites" },
+  { href: "#/culture", label: "Culture", icon: "🤝", match: (r) => r[0] === "culture" },
   { href: "#/sounds", label: "Sounds", icon: "👂", match: (r) => r[0] === "sounds" },
   { href: "#/grammar", label: "Grammar", icon: "📐", match: (r) => r[0] === "grammar" },
   { href: "#/search", label: "Search", icon: "🔍", match: (r) => r[0] === "search" },
@@ -29,6 +30,8 @@ function View({ route }) {
       return <Category id={a} focus={b} />;
     case "essentials":
       return <Essentials />;
+    case "culture":
+      return <Culture focus={a} />;
     case "sounds":
       return <Sounds />;
     case "grammar":

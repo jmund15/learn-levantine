@@ -346,6 +346,20 @@ kbd { font-family: inherit; font-size: 0.8em; border: 1px solid var(--line); bor
 .build-answer { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0; }
 .build-answer .chip { cursor: default; }
 
+/* --- Culture --- */
+.norm h3 { margin: 0 0 0.4rem; font-size: 1.08rem; }
+.norm p { margin: 0 0 0.6rem; }
+.norm.focus { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 35%, transparent); }
+.norm { scroll-margin-top: 4.5rem; }
+.dos { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.dos li { padding: 0.25rem 0 0.25rem 1.6rem; position: relative; }
+.dos li::before { position: absolute; left: 0.2rem; font-weight: 700; }
+.dos li.do::before { content: "✓"; color: var(--good); }
+.dos li.dont::before { content: "✗"; color: var(--bad); }
+.norm-phrases summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 0.2rem 0; }
+.culture-link { background: var(--rose-soft); }
+.topic-norms, .search-norms { margin: 0.4rem 0 0.8rem; }
+
 /* --- Touch: no double-tap zoom delay, no grey tap flash --- */
 html { -webkit-text-size-adjust: 100%; }
 a, button, summary, label, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -379,6 +393,7 @@ a, button, summary, label, select { touch-action: manipulation; -webkit-tap-high
   .hero h1 { font-size: 1.45rem; }
   .hero p { font-size: 0.95rem; }
   .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-actions .btn.primary { grid-column: 1 / -1; }
   .hero-actions .btn, .topic-actions .btn { justify-content: center; min-height: 2.9rem; }
   .page-title { font-size: 1.4rem; }
 
@@ -431,7 +446,7 @@ a, button, summary, label, select { touch-action: manipulation; -webkit-tap-high
   .flash.hidden-side { min-height: 19rem; }
   .build-actions .btn { flex: 1; min-height: 3rem; justify-content: center; }
   .card-side .mastery { margin: 0.1rem 0; }
-  .card { scroll-margin-top: 7.2rem; }
+  .card, .norm { scroll-margin-top: 7.2rem; }
 
   .setting { padding: 0.35rem 0; }
   .setting input { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }

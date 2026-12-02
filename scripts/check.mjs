@@ -55,7 +55,7 @@ const go = async (hash) => {
 let audioPlayed = 0;
 const clickAudio = async (label) => {
   await page.evaluate(() => (window.__plays = []));
-  await page.locator('[data-testid="play"]').first().click();
+  await page.locator('[data-testid="play"]').first().click({ force: true });
   try {
     await page.waitForFunction(() => window.__plays.some((p) => p.state !== "pending"), null, { timeout: 5000 });
   } catch {}
@@ -239,6 +239,17 @@ if (core < 25) errors.push(`essentials page shows ${core} phrases`);
 await clickAudio("essentials");
 step(`essentials: ${core}`);
 
+// Culture: norms with their phrases; phrase cards link back to the norms that mention them.
+await go("#/culture");
+const normCount = await page.locator('[data-testid="norm"]').count();
+if (normCount < 15) errors.push(`culture page shows ${normCount} norms`);
+await clickAudio("culture");
+await go("#/c/greetings/asef");
+await page.waitForSelector('[data-testid="culture-links"]');
+await page.locator('[data-testid="culture-links"] a').first().click();
+await page.waitForSelector("#norm-sorry.focus");
+step(`culture: ${normCount} norms, āsef → "Saying sorry" norm`);
+
 await go("#/c/greetings");
 await page.locator(".fav-btn").first().click();
 await go("#/favorites");
@@ -296,9 +307,9 @@ await noSideScroll("home");
 await page.locator('[data-testid="nav-More"]').tap();
 await page.waitForSelector('[data-testid="more-item"]');
 await page.locator('[data-testid="more-item"]').first().tap();
-await page.waitForSelector(".symbol-grid");
-await noSideScroll("sounds");
-for (const h of ["#/quiz/listen", "#/quiz/build", "#/review", "#/essentials", "#/c/everyday-words/mnih", "#/grammar", "#/search", "#/favorites"]) {
+await page.waitForSelector('[data-testid="norm"]');
+await noSideScroll("culture (from More)");
+for (const h of ["#/quiz/listen", "#/quiz/build", "#/review", "#/essentials", "#/culture", "#/c/everyday-words/mnih", "#/grammar", "#/search", "#/favorites"]) {
   await go(h);
   await noSideScroll(h);
 }
