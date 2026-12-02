@@ -1,0 +1,522 @@
+{
+  "id": "dining",
+  "order": 12,
+  "title": "Food, Cafés & Stays",
+  "icon": "☕",
+  "blurb": "Order, customize, compliment the cook, ask for the bill.",
+  "intro": "Food is at the heart of Syrian hospitality. Ordering works smoothly with four frames: baddi… (I want…), mumkin…? (could I have…?), fī…? (is there…?) and ʿandak…? (do you have…? — ʿandik to a woman). To sound Levantine, ask for mayy (not Egyptian moyyah or textbook māʾ), ʾahwe for coffee, and jāj for chicken (zh-sound in Damascus; not textbook dajāj).",
+  "tips": [
+    "bala (without) is quick and colloquial: bala sukkar. bidūn (without) is understood everywhere and good for dietary needs: bidūn laḥm.",
+    "Hotels: phrasebooks have no Syrian scripts for things like generator capacity during rolling blackouts or Wi-Fi. Combine fī…? or ēmta…? with universal nouns, or use English at reception."
+  ],
+  "sections": [
+    {
+      "title": "Ordering frames",
+      "items": [
+        {
+          "id": "baddi-shay",
+          "translit": "Baddi shāy, law samaḥt",
+          "ar": "بَدّي شاي، لَو سَمَحْت",
+          "en": "I'd like tea, please",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "shāy",
+              "ar": "شاي",
+              "en": "tea"
+            },
+            {
+              "translit": "law samaḥt",
+              "ar": "لَو سَمَحْت",
+              "en": "please"
+            }
+          ],
+          "grammar": [
+            "pseudo-verbs"
+          ]
+        },
+        {
+          "id": "mumkin-mayy",
+          "translit": "Mumkin mayy?",
+          "ar": "مُمْكِن مَيّ؟",
+          "en": "Could I have water?",
+          "breakdown": [
+            {
+              "translit": "mumkin",
+              "ar": "مُمْكِن",
+              "en": "possible"
+            },
+            {
+              "translit": "mayy",
+              "ar": "مَيّ",
+              "en": "water"
+            }
+          ]
+        },
+        {
+          "id": "fi-jaj",
+          "translit": "Fī jāj?",
+          "ar": "في جاج؟",
+          "en": "Is there chicken?",
+          "breakdown": [
+            {
+              "translit": "fī",
+              "ar": "في",
+              "en": "is there"
+            },
+            {
+              "translit": "jāj",
+              "ar": "جاج",
+              "en": "chicken"
+            }
+          ],
+          "grammar": [
+            "pseudo-verbs"
+          ]
+        },
+        {
+          "id": "andak-khubz",
+          "translit": "ʿAndak khubz?",
+          "ar": "عِنْدَك خُبِز؟",
+          "en": "Do you have bread? (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "ʿAndik khubz?",
+              "ar": "عِنْدِك خُبِز؟"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "ʿandak",
+              "ar": "عِنْدَك",
+              "en": "you have"
+            },
+            {
+              "translit": "khubz",
+              "ar": "خُبِز",
+              "en": "bread"
+            }
+          ],
+          "grammar": [
+            "pseudo-verbs",
+            "addressing"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hungry and thirsty",
+      "items": [
+        {
+          "id": "ana-juan",
+          "translit": "Ana jūʿān",
+          "ar": "أنا جوعان",
+          "en": "I'm hungry (male speaker)",
+          "alt": [
+            {
+              "label": "female speaker",
+              "translit": "Ana jūʿāne",
+              "ar": "أنا جوعانة"
+            }
+          ],
+          "grammar": [
+            "speaker-gender"
+          ],
+          "breakdown": [
+            {
+              "translit": "ana",
+              "ar": "أنا",
+              "en": "I"
+            },
+            {
+              "translit": "jūʿān",
+              "ar": "جوعان",
+              "en": "hungry"
+            }
+          ]
+        },
+        {
+          "id": "ana-atshan",
+          "translit": "Ana ʿaṭshān",
+          "ar": "أنا عَطْشان",
+          "en": "I'm thirsty (male speaker)",
+          "alt": [
+            {
+              "label": "female speaker",
+              "translit": "Ana ʿaṭshāne",
+              "ar": "أنا عَطْشانة"
+            }
+          ],
+          "grammar": [
+            "speaker-gender"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Drinks",
+      "items": [
+        {
+          "id": "mayy",
+          "translit": "Mayy",
+          "ar": "مَيّ",
+          "en": "Water"
+        },
+        {
+          "id": "shay",
+          "translit": "Shāy",
+          "ar": "شاي",
+          "en": "Tea"
+        },
+        {
+          "id": "ahwe",
+          "translit": "ʾAhwe",
+          "ar": "أهْوة",
+          "en": "Coffee; also a café",
+          "note": "Textbook qahwa: the q becomes a glottal stop. The same word means the drink and the café: el-ʾahwe is \"the café\" as well as \"the coffee\"."
+        },
+        {
+          "id": "ahwe-sade",
+          "translit": "ʾAhwe sāde",
+          "ar": "أهْوة سادة",
+          "en": "Unsweetened coffee",
+          "alt": [
+            {
+              "label": "also",
+              "translit": "ʾAhwe murra",
+              "ar": "أهْوة مُرّة",
+              "en": "bitter coffee"
+            }
+          ]
+        },
+        {
+          "id": "halib",
+          "translit": "Ḥalīb",
+          "ar": "حَليب",
+          "en": "Milk"
+        }
+      ]
+    },
+    {
+      "title": "Food staples",
+      "items": [
+        {
+          "id": "khubz",
+          "translit": "Khubz",
+          "ar": "خُبِز",
+          "en": "Bread"
+        },
+        {
+          "id": "jaj",
+          "translit": "Jāj",
+          "ar": "جاج",
+          "en": "Chicken"
+        },
+        {
+          "id": "lahme",
+          "translit": "Laḥme",
+          "ar": "لَحْمة",
+          "en": "Meat"
+        },
+        {
+          "id": "jibne",
+          "translit": "Jibne",
+          "ar": "جِبْنة",
+          "en": "Cheese"
+        },
+        {
+          "id": "ruzz",
+          "translit": "Ruzz",
+          "ar": "رُزّ",
+          "en": "Rice"
+        },
+        {
+          "id": "halawiyyat",
+          "translit": "Ḥalawiyyāt",
+          "ar": "حَلَوِيّات",
+          "en": "Sweets"
+        }
+      ]
+    },
+    {
+      "title": "Breakfast classics",
+      "items": [
+        {
+          "id": "zaytun",
+          "translit": "Zaytūn",
+          "ar": "زَيْتون",
+          "en": "Olives"
+        },
+        {
+          "id": "laban",
+          "translit": "Laban",
+          "ar": "لَبَن",
+          "en": "Yogurt"
+        },
+        {
+          "id": "asal",
+          "translit": "ʿAsal",
+          "ar": "عَسَل",
+          "en": "Honey"
+        },
+        {
+          "id": "zibde",
+          "translit": "Zibde",
+          "ar": "زِبْدة",
+          "en": "Butter"
+        }
+      ]
+    },
+    {
+      "title": "Dietary needs and spice",
+      "items": [
+        {
+          "id": "bala-sukkar",
+          "translit": "Bala sukkar",
+          "ar": "بَلا سُكَّر",
+          "en": "Without sugar",
+          "breakdown": [
+            {
+              "translit": "bala",
+              "ar": "بَلا",
+              "en": "without"
+            },
+            {
+              "translit": "sukkar",
+              "ar": "سُكَّر",
+              "en": "sugar"
+            }
+          ]
+        },
+        {
+          "id": "bidun-lahm",
+          "translit": "Bidūn laḥm",
+          "ar": "بِدون لَحِم",
+          "en": "Without meat",
+          "breakdown": [
+            {
+              "translit": "bidūn",
+              "ar": "بِدون",
+              "en": "without"
+            },
+            {
+              "translit": "laḥm",
+              "ar": "لَحِم",
+              "en": "meat"
+            }
+          ]
+        },
+        {
+          "id": "nabati",
+          "translit": "Nabāti",
+          "ar": "نَباتي",
+          "en": "Vegetarian"
+        }
+      ]
+    },
+    {
+      "title": "Compliments and the bill",
+      "items": [
+        {
+          "id": "el-akel-zaki",
+          "translit": "El-akel zāki!",
+          "ar": "الأكِل زاكي!",
+          "en": "The food is delicious!",
+          "breakdown": [
+            {
+              "translit": "el-akel",
+              "ar": "الأكِل",
+              "en": "the food"
+            },
+            {
+              "translit": "zāki",
+              "ar": "زاكي",
+              "en": "delicious"
+            }
+          ]
+        },
+        {
+          "id": "el-hisab",
+          "translit": "El-ḥisāb, law samaḥt",
+          "ar": "الحِساب، لَو سَمَحْت",
+          "en": "The bill, please",
+          "alt": [
+            {
+              "label": "also",
+              "translit": "El-fātūra, law samaḥt",
+              "ar": "الفاتورة، لَو سَمَحْت"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "el-ḥisāb",
+              "ar": "الحِساب",
+              "en": "the bill"
+            },
+            {
+              "translit": "law samaḥt",
+              "ar": "لَو سَمَحْت",
+              "en": "please"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "At the hotel",
+      "note": "Built from fī…? and ēmta…? with universal nouns.",
+      "items": [
+        {
+          "id": "fi-wifi",
+          "translit": "Fī wāy-fāy?",
+          "ar": "في واي فاي؟",
+          "en": "Is there Wi-Fi?",
+          "breakdown": [
+            {
+              "translit": "fī",
+              "ar": "في",
+              "en": "is there"
+            },
+            {
+              "translit": "wāy-fāy",
+              "ar": "واي فاي",
+              "en": "Wi-Fi"
+            }
+          ]
+        },
+        {
+          "id": "fi-kahraba",
+          "translit": "Fī kahraba hallaʾ?",
+          "ar": "في كَهْرَبا هَلّأ؟",
+          "en": "Is there electricity now?",
+          "note": "Useful during rolling blackouts.",
+          "breakdown": [
+            {
+              "translit": "fī",
+              "ar": "في",
+              "en": "is there"
+            },
+            {
+              "translit": "kahraba",
+              "ar": "كَهْرَبا",
+              "en": "electricity"
+            },
+            {
+              "translit": "hallaʾ",
+              "ar": "هَلّأ",
+              "en": "now"
+            }
+          ]
+        },
+        {
+          "id": "emta-el-kahraba",
+          "translit": "Ēmta btiji el-kahraba?",
+          "ar": "إيمْتى بْتِجي الكَهْرَبا؟",
+          "en": "When does the power come back on?",
+          "breakdown": [
+            {
+              "translit": "ēmta",
+              "ar": "إيمْتى",
+              "en": "when"
+            },
+            {
+              "translit": "btiji",
+              "ar": "بْتِجي",
+              "en": "it comes"
+            },
+            {
+              "translit": "el-kahraba",
+              "ar": "الكَهْرَبا",
+              "en": "the electricity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "In the restaurant",
+      "items": [
+        {
+          "id": "tawle-la-tnen",
+          "translit": "Ṭāwle la-tnēn, law samaḥt",
+          "ar": "طاوْلة لَتْنين، لَو سَمَحْت",
+          "en": "A table for two, please"
+        },
+        {
+          "id": "mumkin-el-menyu",
+          "translit": "Mumkin el-menyu?",
+          "ar": "مُمْكِن المِنْيو؟",
+          "en": "Could I have the menu?"
+        },
+        {
+          "id": "shu-btinsahni",
+          "translit": "Shū btinṣaḥni?",
+          "ar": "شو بْتِنْصَحْني؟",
+          "en": "What do you recommend?"
+        },
+        {
+          "id": "kaman-wahed",
+          "translit": "Kamān wāḥed, law samaḥt",
+          "ar": "كَمان واحِد، لَو سَمَحْت",
+          "en": "One more, please"
+        },
+        {
+          "id": "bas-shwayy",
+          "translit": "Bas shwayy",
+          "ar": "بَس شْوَيّ",
+          "en": "Just a little"
+        },
+        {
+          "id": "mayy-madaniyye",
+          "translit": "Mayy maʿdaniyye",
+          "ar": "مَيّ مَعْدَنِيّة",
+          "en": "Bottled (mineral) water"
+        },
+        {
+          "id": "sukkar-wasat",
+          "translit": "ʾAhwe, sukkar wasaṭ",
+          "ar": "أهْوة، سُكَّر وَسَط",
+          "en": "Coffee, medium sugar",
+          "note": "Syrian coffee is ordered by sugar: sāde (none), wasaṭ (medium), ḥilwe (sweet)."
+        },
+        {
+          "id": "ma-bakol-lahme",
+          "translit": "Mā bākol laḥme",
+          "ar": "ما باكُل لَحْمة",
+          "en": "I don't eat meat",
+          "grammar": [
+            "negation"
+          ]
+        },
+        {
+          "id": "shbeat",
+          "translit": "Shbeʿt, el-ḥamdulillāh",
+          "ar": "شْبِعْت، الحَمْدُلِلّه",
+          "en": "I'm full, thank God",
+          "note": "The polite way to stop a host from refilling your plate."
+        },
+        {
+          "id": "sufra-dayme",
+          "translit": "Sufra dāyme",
+          "ar": "سُفْرة دايْمة",
+          "en": "May your table always be full (to the host after a meal)",
+          "replies": [
+            {
+              "translit": "Dāyme b-wujūdak",
+              "ar": "دايْمة بْوُجودَك",
+              "en": "Always, with you here"
+            }
+          ],
+          "grammar": [
+            "paired-replies"
+          ]
+        }
+      ]
+    }
+  ]
+}

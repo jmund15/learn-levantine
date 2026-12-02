@@ -9,26 +9,60 @@ export { grammar, sounds };
 export const categories = Object.values(modules).sort((a, b) => a.order - b.order);
 export const categoryById = new Map(categories.map((c) => [c.id, c]));
 
-/** Every phrase item, flattened, with a global key "category/id". */
+/** Every entry, flattened. Ids are unique across the app, so the id is the key (progress, favorites, links). */
 export const allItems = categories.flatMap((c) =>
-  c.sections.flatMap((s) =>
-    s.items.map((it) => ({ ...it, key: `${c.id}/${it.id}`, cat: c.id, catTitle: c.title, section: s.title }))
+  c.sections.flatMap((s, si) =>
+    s.items.map((it) => ({ ...it, key: it.id, cat: c.id, catTitle: c.title, section: s.title, sectionIdx: si }))
   )
 );
 export const itemByKey = new Map(allItems.map((i) => [i.key, i]));
 
-/** Items deduplicated by Arabic text and English meaning, for quizzes and practice. */
-export const uniqueItems = (() => {
-  const seenAr = new Set();
-  const seenEn = new Set();
-  return allItems.filter((i) => {
-    const en = i.en.toLowerCase();
-    if (seenAr.has(i.ar) || seenEn.has(en)) return false;
-    seenAr.add(i.ar);
-    seenEn.add(en);
-    return true;
-  });
-})();
+/** Kept for callers that want "one card per meaning"; the content itself is now free of duplicates. */
+export const uniqueItems = allItems;
+
+/** The survival essentials (content "core": true), in topic order. */
+export const coreItems = allItems.filter((i) => i.core);
+
+/** Link to an entry: opens its topic, scrolls to it and expands it. */
+export const itemHref = (i) => `#/c/${i.cat}/${encodeURIComponent(i.key)}`;
+
+// Keys saved before round 4 were "category/id", and some duplicates were merged into another id.
+const ALIASES = {
+  "shu-ismak-st": "shu-ismak",
+  "enta-mnen-st": "enta-mnen",
+  "addesh-es-saa-t": "addesh-es-saa",
+  "bahki-arabi-shwayy-st": "bahki-arabi-shwayy",
+  "ana-bi-kher-h": "ana-bi-kher",
+  "tfaddal-id": "tfaddal",
+  "shwayy-shwayy-drive": "shwayy-shwayy-please",
+  "bi-addesh-hada": "addesh-hada",
+  "addesh-had": "addesh-hada",
+  "fik-tsaedni": "mumkin-tsaedni",
+  balki: "yimken",
+  "el-ahwe-cafe": "ahwe",
+  "alf-old": "alf",
+  "ashar-lirat": "ashara",
+  "miten-lira": "miten",
+  saaten: "saa",
+  "ana-jay-siyaha": "ana-saeh",
+  "mu-mnih": "mnih",
+  "ana-mnih": "mnih",
+  "mu-ghali": "ghali",
+  "mu-har": "har",
+  "yislamu-idek": "yislamu",
+  hay: "hada",
+  hadol: "hada",
+  hadik: "hadak",
+  "ala-rasi": "min-uyuni",
+};
+
+/** Map an old or current key to a current key (or null if the entry is gone). */
+export function resolveKey(k) {
+  if (itemByKey.has(k)) return k;
+  const id = String(k).split("/").pop();
+  const to = ALIASES[id] || id;
+  return itemByKey.has(to) ? to : null;
+}
 
 export const grammarById = new Map(grammar.notes.map((g) => [g.id, g]));
 
@@ -36,7 +70,7 @@ export const grammarById = new Map(grammar.notes.map((g) => [g.id, g]));
 export function fold(s) {
   return (s || "")
     .normalize("NFD")
-    .replace(/[̀-ًͯ-ْ]/g, "")
+    .replace(/[̀-ًͯ-ْ]/g, "")
     .replace(/[ʾʿ'’`-]/g, "")
     .toLowerCase();
 }
@@ -65,3 +99,72 @@ export const translitByAr = (() => {
   }
   return m;
 })();
+
+// ---- Where each word is used ---------------------------------------------------------------------
+// Words are matched on the transliteration, token by token, so "mnīḥ" finds "mū mnīḥ", "Mnīḥ, el-ḥamdulillāh"
+// and "Bteḥki ʿarabi mnīḥ!". The article and one-letter prefixes are ignored (el-ḥammām matches ḥammām),
+// but ʾ and ʿ are kept so mā (not) and maʿ (with) stay different words.
+
+const CLITICS = new Set(["el", "il", "al", "l", "es", "esh", "et", "ed", "er", "ez", "ej", "en", "w", "u", "wa", "b", "bi", "bil", "la", "a"]);
+
+export function tokens(translit) {
+  return (translit || "")
+    .normalize("NFD")
+    .replace(/ʿ/g, "c")
+    .replace(/ʾ/g, "q")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .split(/[^a-zcq]+/)
+    .filter((t) => t && !CLITICS.has(t));
+}
+
+function containsSeq(hay, needle) {
+  if (!needle.length || needle.length > hay.length) return false;
+  outer: for (let i = 0; i <= hay.length - needle.length; i++) {
+    for (let j = 0; j < needle.length; j++) if (hay[i + j] !== needle[j]) continue outer;
+    return true;
+  }
+  return false;
+}
+
+// Every speakable line in the app, with the entry it belongs to.
+const LINES = allItems.flatMap((i) =>
+  [i, ...(i.alt || []), ...(i.replies || []).flatMap((r) => [r, ...(r.alt || [])])].map((l) => ({
+    owner: i,
+    line: l,
+    toks: tokens(l.translit),
+  }))
+);
+
+const usesCache = new Map();
+/** Other entries whose phrase, forms or replies contain this entry (or one of its forms). */
+export function usesOf(item) {
+  if (usesCache.has(item.key)) return usesCache.get(item.key);
+  const needles = [item, ...(item.alt || [])]
+    .map((x) => tokens(x.translit))
+    .filter((t) => t.length && t.length <= 3);
+  const found = new Map();
+  if (needles.length) {
+    for (const { owner, line, toks } of LINES) {
+      if (owner === item || found.has(owner.key)) continue;
+      if (needles.some((n) => containsSeq(toks, n))) found.set(owner.key, { item: owner, line });
+    }
+  }
+  const out = [...found.values()];
+  usesCache.set(item.key, out);
+  return out;
+}
+
+/** "Don't mix up" links: content `see` plus the reverse links pointing at this entry. */
+export function seeAlso(item) {
+  const out = new Map();
+  for (const s of item.see || []) {
+    const it = itemByKey.get(s.id);
+    if (it) out.set(it.key, { item: it, why: s.why });
+  }
+  for (const other of allItems) {
+    if (other === item || out.has(other.key)) continue;
+    if (other.see?.some((s) => s.id === item.key)) out.set(other.key, { item: other, why: null });
+  }
+  return [...out.values()];
+}

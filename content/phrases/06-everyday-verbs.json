@@ -1,0 +1,434 @@
+{
+  "id": "everyday-verbs",
+  "order": 6,
+  "title": "Everyday Verbs",
+  "icon": "🏃",
+  "blurb": "Want to eat, see, buy, rest… plus come, wait, look.",
+  "intro": "Put any of these bare verbs after baddi (I want), mumkin (can I / can you) or lāzem (I must) and you have a sentence. The forms here are the \"I\" forms you need after baddi, plus the commands you'll hear and use most.",
+  "tips": [
+    "baddi + bare verb: baddi kūl (I want to eat), lāzem nām (I must sleep), mumkin shūf? (may I see?).",
+    "Commands change for a woman, usually by adding -i: taʿa → taʿi, istanna → istanni, shūf → shūfi."
+  ],
+  "sections": [
+    {
+      "title": "I want to…",
+      "note": "baddi + the bare verb, no b-.",
+      "items": [
+        {
+          "id": "baddi-kul",
+          "translit": "baddi kūl",
+          "ar": "بَدّي كول",
+          "en": "I want to eat",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "kūl",
+              "ar": "كول",
+              "en": "(to) eat"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-ishrab",
+          "translit": "baddi ishrab",
+          "ar": "بَدّي إشْرَب",
+          "en": "I want to drink",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "ishrab",
+              "ar": "إشْرَب",
+              "en": "(to) drink"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-nam",
+          "translit": "baddi nām",
+          "ar": "بَدّي نام",
+          "en": "I want to sleep",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "nām",
+              "ar": "نام",
+              "en": "(to) sleep"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-irtah",
+          "translit": "baddi irtāḥ",
+          "ar": "بَدّي إرْتاح",
+          "en": "I want to rest",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "irtāḥ",
+              "ar": "إرْتاح",
+              "en": "(to) rest"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-shuf",
+          "translit": "baddi shūf",
+          "ar": "بَدّي شوف",
+          "en": "I want to see",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "shūf",
+              "ar": "شوف",
+              "en": "(to) see"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-ishtiri",
+          "translit": "baddi ishtiri",
+          "ar": "بَدّي إشْتِري",
+          "en": "I want to buy",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "ishtiri",
+              "ar": "إشْتِري",
+              "en": "(to) buy"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-sarref",
+          "translit": "baddi ṣarref maṣāri",
+          "ar": "بَدّي صَرِّف مَصاري",
+          "en": "I want to change money",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "ṣarref",
+              "ar": "صَرِّف",
+              "en": "(to) exchange"
+            },
+            {
+              "translit": "maṣāri",
+              "ar": "مَصاري",
+              "en": "money"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-itallam",
+          "translit": "baddi itʿallam ʿarabi",
+          "ar": "بَدّي إتْعَلَّم عَرَبي",
+          "en": "I want to learn Arabic",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "itʿallam",
+              "ar": "إتْعَلَّم",
+              "en": "(to) learn"
+            },
+            {
+              "translit": "ʿarabi",
+              "ar": "عَرَبي",
+              "en": "Arabic"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "baddi-ruh-al-bet",
+          "translit": "baddi rūḥ ʿal-bēt",
+          "ar": "بَدّي روح عَالبيت",
+          "en": "I want to go home",
+          "breakdown": [
+            {
+              "translit": "baddi",
+              "ar": "بَدّي",
+              "en": "I want"
+            },
+            {
+              "translit": "rūḥ",
+              "ar": "روح",
+              "en": "(to) go"
+            },
+            {
+              "translit": "ʿal-bēt",
+              "ar": "عَالبيت",
+              "en": "to the house / home"
+            }
+          ],
+          "grammar": [
+            "drop-b"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Right now",
+      "items": [
+        {
+          "id": "am-dawwer-ala",
+          "translit": "ʿam dawwer ʿala funduq",
+          "ar": "عَم دَوِّر عَلى فُنْدُق",
+          "en": "I'm looking for a hotel",
+          "note": "ʿam dawwer ʿala… (I'm looking for…) works for anything: a pharmacy, a taxi, the market.",
+          "breakdown": [
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "dawwer",
+              "ar": "دَوِّر",
+              "en": "I search"
+            },
+            {
+              "translit": "ʿala",
+              "ar": "عَلى",
+              "en": "for"
+            },
+            {
+              "translit": "funduq",
+              "ar": "فُنْدُق",
+              "en": "a hotel"
+            }
+          ],
+          "grammar": [
+            "verb-tenses"
+          ]
+        },
+        {
+          "id": "am-itallam",
+          "translit": "ʿam itʿallam ʿarabi",
+          "ar": "عَم إتْعَلَّم عَرَبي",
+          "en": "I'm learning Arabic",
+          "note": "The perfect reply when someone compliments your Arabic.",
+          "breakdown": [
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "itʿallam",
+              "ar": "إتْعَلَّم",
+              "en": "I learn"
+            },
+            {
+              "translit": "ʿarabi",
+              "ar": "عَرَبي",
+              "en": "Arabic"
+            }
+          ],
+          "grammar": [
+            "verb-tenses"
+          ]
+        },
+        {
+          "id": "am-istanna",
+          "translit": "ʿam istanna ḥada",
+          "ar": "عَم إسْتَنّى حَدا",
+          "en": "I'm waiting for someone",
+          "breakdown": [
+            {
+              "translit": "ʿam",
+              "ar": "عَم",
+              "en": "(right now)"
+            },
+            {
+              "translit": "istanna",
+              "ar": "إسْتَنّى",
+              "en": "I wait"
+            },
+            {
+              "translit": "ḥada",
+              "ar": "حَدا",
+              "en": "someone"
+            }
+          ],
+          "grammar": [
+            "verb-tenses"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Commands you'll hear and use",
+      "items": [
+        {
+          "id": "taa",
+          "translit": "Taʿa!",
+          "ar": "تَعا",
+          "en": "Come! (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Taʿi!",
+              "ar": "تَعي"
+            }
+          ],
+          "grammar": [
+            "addressing"
+          ]
+        },
+        {
+          "id": "istanna",
+          "translit": "Istanna shwayy",
+          "ar": "إسْتَنّى شْوَيّ",
+          "en": "Wait a bit (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Istanni shwayy",
+              "ar": "إسْتَنّي شْوَيّ"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "istanna",
+              "ar": "إسْتَنّى",
+              "en": "wait"
+            },
+            {
+              "translit": "shwayy",
+              "ar": "شْوَيّ",
+              "en": "a little"
+            }
+          ],
+          "grammar": [
+            "addressing"
+          ]
+        },
+        {
+          "id": "shuf",
+          "translit": "Shūf!",
+          "ar": "شوف",
+          "en": "Look! (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Shūfi!",
+              "ar": "شوفي"
+            }
+          ],
+          "grammar": [
+            "addressing"
+          ]
+        },
+        {
+          "id": "atini",
+          "translit": "ʿṭīni hāda, law samaḥt",
+          "ar": "عْطيني هادا، لَو سَمَحْت",
+          "en": "Give me this one, please",
+          "breakdown": [
+            {
+              "translit": "ʿṭīni",
+              "ar": "عْطيني",
+              "en": "give me"
+            },
+            {
+              "translit": "hāda",
+              "ar": "هادا",
+              "en": "this"
+            },
+            {
+              "translit": "law samaḥt",
+              "ar": "لَو سَمَحْت",
+              "en": "please"
+            }
+          ]
+        },
+        {
+          "id": "tfaddal-fut",
+          "translit": "Fūt!",
+          "ar": "فوت",
+          "en": "Come in! (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Fūti!",
+              "ar": "فوتي"
+            }
+          ],
+          "note": "Often softened: tfaḍḍal, fūt."
+        },
+        {
+          "id": "yalla-nruh",
+          "translit": "Yalla nrūḥ",
+          "ar": "يَلّا نْروح",
+          "en": "Let's go",
+          "breakdown": [
+            {
+              "translit": "yalla",
+              "ar": "يَلّا",
+              "en": "come on"
+            },
+            {
+              "translit": "nrūḥ",
+              "ar": "نْروح",
+              "en": "we go"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

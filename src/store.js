@@ -1,4 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { resolveKey } from "./data.js";
+
+export function readStored(key, fallback) {
+  return read(key, fallback);
+}
 
 function read(key, fallback) {
   try {
@@ -42,9 +47,15 @@ export function useStored(key, fallback) {
 }
 
 export function useFavorites() {
-  const [favs, setFavs] = useStored("ll-favorites", []);
+  const [stored, setFavs] = useStored("ll-favorites", []);
+  // Keys saved before round 4 were "category/id"; map them to the current ids.
+  const favs = useMemo(() => [...new Set(stored.map(resolveKey).filter(Boolean))], [stored]);
   const toggle = useCallback(
-    (key) => setFavs((f) => (f.includes(key) ? f.filter((k) => k !== key) : [...f, key])),
+    (key) =>
+      setFavs((raw) => {
+        const f = [...new Set(raw.map(resolveKey).filter(Boolean))];
+        return f.includes(key) ? f.filter((k) => k !== key) : [...f, key];
+      }),
     [setFavs]
   );
   return { favs, isFav: (key) => favs.includes(key), toggle };
@@ -57,6 +68,8 @@ export const DEFAULT_SETTINGS = {
   playReplies: true, // "Play all" also plays the first reply
   showPhonetic: true, // "sounds like" line: MAR-ha-ba
   haptics: true, // short vibration on quiz answers (phones)
+  newPerDay: 10, // new cards Review introduces per day
+  reviewDir: "say", // say: meaning → say it · hear: audio → meaning · mix
 };
 
 /** Read settings outside React (haptics, audio). */
@@ -69,23 +82,6 @@ export function useSettings() {
   const settings = { ...DEFAULT_SETTINGS, ...stored };
   const update = useCallback((patch) => setStored((s) => ({ ...DEFAULT_SETTINGS, ...s, ...patch })), [setStored]);
   return [settings, update];
-}
-
-/** Phrases marked as learned (by Speak practice "Got it" or by hand). */
-export function useLearned() {
-  const [learned, setLearned] = useStored("ll-learned", []);
-  const set = new Set(learned);
-  const mark = useCallback(
-    (key, on = true) =>
-      setLearned((l) => {
-        const has = l.includes(key);
-        if (on && !has) return [...l, key];
-        if (!on && has) return l.filter((k) => k !== key);
-        return l;
-      }),
-    [setLearned]
-  );
-  return { learned: set, isLearned: (k) => set.has(k), mark, reset: () => setLearned([]) };
 }
 
 /** Clips the learner reported as sounding wrong, to send back for fixing. Stored as {ar, translit, en}. */

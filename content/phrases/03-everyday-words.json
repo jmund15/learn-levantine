@@ -1,79 +1,80 @@
 {
   "id": "everyday-words",
   "order": 3,
-  "title": "Everyday Words",
+  "title": "Core Words",
   "icon": "🗝️",
-  "blurb": "This and that, here and there, time, quantity and connectors.",
-  "intro": "Small words that glue spoken Syrian together. Combine them with the building blocks to say much more than any fixed phrase list.",
+  "blurb": "This and that, here and there, good, cheap, big, new: each with all its forms.",
+  "intro": "The small words that glue spoken Syrian together. Each word card lists its forms (feminine, plural, \"not\", \"very\"), and opening it shows every phrase in the app that uses it. Words whose English is ambiguous say which meaning they cover and link to the word for the other meaning.",
   "tips": [
-    "hāda shortens to hād at the end of a question: shū hād?",
     "In Damascus, hōn often sounds slightly like hūn."
   ],
   "sections": [
     {
-      "title": "Pointing: this and that",
+      "title": "This and that",
       "items": [
         {
           "id": "hada",
           "translit": "hāda",
           "ar": "هادا",
-          "en": "This (masculine)"
-        },
-        {
-          "id": "hay",
-          "translit": "hāy",
-          "ar": "هاي",
-          "en": "This (feminine)"
-        },
-        {
-          "id": "hadol",
-          "translit": "hadōl",
-          "ar": "هَدول",
-          "en": "These"
-        },
-        {
-          "id": "shu-had",
-          "translit": "shū hād?",
-          "ar": "شو هاد؟",
-          "en": "What is this?",
-          "breakdown": [
+          "en": "This (one)",
+          "note": "hāda for a masculine word, hāy for a feminine one. At the end of a question it shortens to hād: shū hād?",
+          "alt": [
             {
-              "translit": "shū",
-              "ar": "شو",
-              "en": "what"
+              "label": "feminine",
+              "translit": "hāy",
+              "ar": "هاي",
+              "en": "this (feminine word)"
             },
             {
+              "label": "plural",
+              "translit": "hadōl",
+              "ar": "هَدول",
+              "en": "these"
+            },
+            {
+              "label": "short",
               "translit": "hād",
               "ar": "هاد",
-              "en": "this"
+              "en": "this (end of a question: shū hād?)"
             }
-          ],
-          "grammar": [
-            "questions"
           ]
         },
         {
           "id": "hadak",
           "translit": "hadāk",
           "ar": "هَداك",
-          "en": "That (masculine, distant)"
-        },
-        {
-          "id": "hadik",
-          "translit": "hadīk",
-          "ar": "هَديك",
-          "en": "That (feminine, distant)"
+          "en": "That (one, over there)",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "hadīk",
+              "ar": "هَديك",
+              "en": "that (feminine word)"
+            }
+          ]
         }
       ]
     },
     {
-      "title": "Places",
+      "title": "Here and there",
       "items": [
         {
           "id": "hon",
           "translit": "hōn",
           "ar": "هون",
-          "en": "Here"
+          "en": "Here (in this place)",
+          "note": "Only for a place: ana hōn (I'm here), mū hōn (not here). When you hand something over, \"here you go\" is tfaḍḍal, not hōn.",
+          "see": [
+            {
+              "id": "tfaddal",
+              "why": "here you go (handing something over)"
+            },
+            {
+              "id": "khod",
+              "why": "here, take it"
+            }
+          ],
+          "core": true
         },
         {
           "id": "honik",
@@ -84,101 +85,267 @@
       ]
     },
     {
-      "title": "Existence and need",
+      "title": "Describing things",
+      "note": "Each word lists its forms: feminine (add -e or -a), plural, \"not\" (mū), \"very\" (ktīr). Open a word to see every phrase in the app that uses it.",
       "items": [
         {
-          "id": "fi",
-          "translit": "fī",
-          "ar": "في",
-          "en": "There is",
+          "id": "mnih",
+          "translit": "mnīḥ",
+          "ar": "منيح",
+          "en": "Good; well",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "mnīḥa",
+              "ar": "منيحة",
+              "en": "good (describing a feminine word)"
+            },
+            {
+              "label": "plural",
+              "translit": "mnāḥ",
+              "ar": "مْناح",
+              "en": "good (plural)"
+            },
+            {
+              "label": "not",
+              "translit": "mū mnīḥ",
+              "ar": "مو منيح",
+              "en": "not good"
+            },
+            {
+              "label": "very",
+              "translit": "ktīr mnīḥ",
+              "ar": "كْتير منيح",
+              "en": "very good"
+            },
+            {
+              "label": "I'm well",
+              "translit": "ana mnīḥ",
+              "ar": "أنا منيح",
+              "en": "I'm well (male speaker)"
+            },
+            {
+              "label": "I'm well",
+              "translit": "ana mnīḥa",
+              "ar": "أنا منيحة",
+              "en": "I'm well (female speaker)"
+            }
+          ],
+          "note": "The everyday word for good. Also the standard answer to kīfak?: mnīḥ, el-ḥamdulillāh.",
           "grammar": [
-            "pseudo-verbs"
-          ]
+            "negation",
+            "speaker-gender"
+          ],
+          "core": true
         },
         {
-          "id": "ma-fi",
-          "translit": "mā fī",
-          "ar": "ما في",
-          "en": "There isn't",
+          "id": "ghali",
+          "translit": "ghāli",
+          "ar": "غالي",
+          "en": "Expensive",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "ghālye",
+              "ar": "غالْية",
+              "en": "expensive (feminine)"
+            },
+            {
+              "label": "not",
+              "translit": "mū ghāli",
+              "ar": "مو غالي",
+              "en": "not expensive"
+            }
+          ],
           "grammar": [
             "negation"
           ]
         },
         {
-          "id": "lazem",
-          "translit": "lāzem",
-          "ar": "لازِم",
-          "en": "Must, need to"
+          "id": "rkhis",
+          "translit": "rkhīṣ",
+          "ar": "رْخيص",
+          "en": "Cheap",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "rkhīṣa",
+              "ar": "رْخيصة",
+              "en": "cheap (feminine)"
+            },
+            {
+              "label": "not",
+              "translit": "mū rkhīṣ",
+              "ar": "مو رْخيص",
+              "en": "not cheap"
+            }
+          ]
         },
         {
-          "id": "lazmak-shi",
-          "translit": "lāzmak shī?",
-          "ar": "لازْمَك شي؟",
-          "en": "Do you need anything?",
-          "breakdown": [
+          "id": "kbir",
+          "translit": "kbīr",
+          "ar": "كْبير",
+          "en": "Big; older (of a person)",
+          "alt": [
             {
-              "translit": "lāzm-",
-              "en": "needed"
+              "label": "feminine",
+              "translit": "kbīre",
+              "ar": "كْبيرة",
+              "en": "big (feminine)"
             },
             {
-              "translit": "-ak",
-              "en": "(by) you"
+              "label": "bigger",
+              "translit": "akbar",
+              "ar": "أكْبَر",
+              "en": "bigger; older"
+            }
+          ]
+        },
+        {
+          "id": "zghir",
+          "translit": "zghīr",
+          "ar": "زْغير",
+          "en": "Small; young (of a person)",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "zghīre",
+              "ar": "زْغيرة",
+              "en": "small (feminine)"
             },
             {
-              "translit": "shī",
-              "ar": "شي",
-              "en": "something"
+              "label": "smaller",
+              "translit": "azghar",
+              "ar": "أزْغَر",
+              "en": "smaller; younger"
+            }
+          ]
+        },
+        {
+          "id": "jdid",
+          "translit": "jdīd",
+          "ar": "جْديد",
+          "en": "New",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "jdīde",
+              "ar": "جْديدة",
+              "en": "new (feminine), as in el-līra ej-jdīde"
+            }
+          ]
+        },
+        {
+          "id": "adim",
+          "translit": "ʾadīm",
+          "ar": "أديم",
+          "en": "Old (of things, not people)",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "ʾadīme",
+              "ar": "أديمة",
+              "en": "old (feminine)"
             }
           ],
-          "grammar": [
-            "addressing"
+          "note": "For people, say kbīr (big): kbīr bil-ʿumr, older in age."
+        },
+        {
+          "id": "sukhn",
+          "translit": "sukhn",
+          "ar": "سُخْن",
+          "en": "Hot (food, drinks, water)",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "sukhne",
+              "ar": "سُخْنة",
+              "en": "hot (feminine)"
+            }
+          ],
+          "note": "Hot to the touch. Hot weather is shōb; spicy is ḥār.",
+          "see": [
+            {
+              "id": "shob-el-yom",
+              "why": "hot weather"
+            },
+            {
+              "id": "har",
+              "why": "spicy hot"
+            }
+          ]
+        },
+        {
+          "id": "bared",
+          "translit": "bāred",
+          "ar": "بارِد",
+          "en": "Cold (food, drinks, water)",
+          "alt": [
+            {
+              "label": "feminine",
+              "translit": "bārde",
+              "ar": "بارْدة",
+              "en": "cold (feminine)"
+            }
+          ],
+          "note": "Cold to the touch: mayy bārde, cold water. Cold weather is bard; feeling cold is bardān.",
+          "see": [
+            {
+              "id": "bard-el-yom",
+              "why": "cold weather"
+            },
+            {
+              "id": "bardan",
+              "why": "I feel cold"
+            }
+          ]
+        },
+        {
+          "id": "har",
+          "translit": "ḥār",
+          "ar": "حار",
+          "en": "Spicy",
+          "alt": [
+            {
+              "label": "not",
+              "translit": "mū ḥār",
+              "ar": "مو حار",
+              "en": "not spicy"
+            }
+          ],
+          "note": "Spicy, peppery. For hot temperature use sukhn (food, water) or shōb (weather).",
+          "see": [
+            {
+              "id": "sukhn",
+              "why": "hot temperature"
+            }
           ]
         }
       ]
     },
     {
-      "title": "Possibility",
-      "items": [
-        {
-          "id": "mumkin",
-          "translit": "mumkin",
-          "ar": "مُمْكِن",
-          "en": "Possible / may I?"
-        },
-        {
-          "id": "yimken",
-          "translit": "yimken",
-          "ar": "يِمْكِن",
-          "en": "Maybe, perhaps"
-        },
-        {
-          "id": "balki",
-          "translit": "balki",
-          "ar": "بَلْكي",
-          "en": "Maybe, perhaps"
-        }
-      ]
-    },
-    {
-      "title": "Quantity and degree",
+      "title": "How much: a lot, a little",
       "items": [
         {
           "id": "ktir",
           "translit": "ktīr",
           "ar": "كْتير",
-          "en": "A lot, very"
+          "en": "A lot, very",
+          "core": true
         },
         {
           "id": "shwayy",
           "translit": "shwayy",
           "ar": "شْوَيّ",
-          "en": "A little"
+          "en": "A little",
+          "core": true
         },
         {
           "id": "bas",
           "translit": "bas",
           "ar": "بَس",
-          "en": "Only, just; but"
+          "en": "Only, just; but; enough!",
+          "note": "Three uses: bas shwayy (just a little), bas … (but …), and on its own, Bas! (that's enough, stop)."
         },
         {
           "id": "kell-shi",
@@ -201,7 +368,7 @@
           "id": "mitel-hek",
           "translit": "mitel hēk",
           "ar": "مِتِل هيك",
-          "en": "Like this"
+          "en": "One like this (pointing at an example)"
         },
         {
           "id": "nafs-esh-shi",
@@ -213,18 +380,25 @@
           "id": "tani",
           "translit": "tāni",
           "ar": "تاني",
-          "en": "Other; next"
+          "en": "Other, another; second",
+          "note": "Also in marra tānye (again, lit. another time) and tāni shāreʿ (the second street).",
+          "see": [
+            {
+              "id": "gheir",
+              "why": "a different one"
+            }
+          ]
         },
         {
           "id": "gheir",
           "translit": "gheir",
           "ar": "غير",
-          "en": "Different, another"
+          "en": "Different; something else"
         }
       ]
     },
     {
-      "title": "Time",
+      "title": "Time words",
       "items": [
         {
           "id": "hallaa",
@@ -289,7 +463,7 @@
       ]
     },
     {
-      "title": "Connectors",
+      "title": "Linking words",
       "items": [
         {
           "id": "w",
@@ -305,16 +479,24 @@
           "en": "Or"
         },
         {
-          "id": "yani",
-          "translit": "yaʿni",
-          "ar": "يَعْني",
-          "en": "I mean; like"
-        },
-        {
           "id": "hek",
           "translit": "hēk",
           "ar": "هيك",
-          "en": "Like this; so"
+          "en": "Like this, this way; so"
+        },
+        {
+          "id": "yimken",
+          "translit": "yimken",
+          "ar": "يِمْكِن",
+          "en": "Maybe, perhaps",
+          "alt": [
+            {
+              "label": "same meaning",
+              "en": "maybe",
+              "translit": "balki",
+              "ar": "بَلْكي"
+            }
+          ]
         }
       ]
     }

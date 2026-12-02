@@ -9,50 +9,65 @@ A speaking-first web app for Damascene Syrian Arabic (Shāmi). The local referen
 content beyond it, at the owner's request.
 
 - **Content** (`content/`, all JSON, no content in components)
-  - `phrases/01…14-*.json`: 14 topics, 469 phrase items: Start Here, Building Blocks, Everyday Words,
-    Everyday Verbs, Greetings & Hospitality, Reactions & Fillers, Questions, Small Talk & People,
-    Time & Days, Getting Around, Numbers & Money, Souq & Bargaining, Food/Cafés & Stays,
-    Health & Emergencies. Each topic has an intro, tips (cultural, currency and safety notes) and
-    sections. Each item has `translit`, `ar`, `en`, and optionally `alt` (feminine/plural/variant forms),
-    `replies` (call-and-response), `breakdown` (word by word), `note`, `grammar` (links to grammar
-    notes), `value` (numbers).
-  - `sounds.json`: which Arabic this is and how it differs by region, the 6 throat/emphatic sound
-    groups, the 4 Syrian sound shifts, vowel length and stress, and the Damascene vs Southern vs
-    Egyptian/MSA comparison table.
-  - `grammar.json`: 15 notes (addressing m/f, speaker gender, pseudo-verbs, b-/ʿam/raḥ, dropping b-,
-    mā vs mū, negative imperative, questions, mbala, paired replies, numbers, old vs new pounds,
-    pronouns, possessive endings, fīni = "I can").
-- **Audio**: 735 distinct Arabic strings × normal + slow = 1,470 MP3s (~26 MB, `ar-SY-LaithNeural` since
+  - `phrases/01…13-*.json`: 13 topics, 443 entries, **each in exactly one place** (round 4): Greetings &
+    Hospitality, Building Blocks, Core Words, Reactions & Fillers, Questions, Everyday Verbs, Small Talk & People,
+    Time & Days, Getting Around, Numbers & Money, Souq & Bargaining, Food/Cafés & Stays, Health & Emergencies.
+    Each topic has an intro, tips (cultural, currency and safety notes) and sections. Each entry has a globally
+    unique `id` (also the progress key), `translit`, `ar`, `en`, and optionally `alt` (its **forms**: feminine,
+    plural, "not", "very", other common variants, each with a label and meaning), `replies` (call-and-response),
+    `breakdown` (word by word), `note`, `grammar`, `see` ("don't mix up" links between words whose English
+    overlaps, with the reason), `core` (one of the 33 essentials), `value` (numbers).
+  - **Words carry their forms.** mnīḥ (good) lists mnīḥa, mnāḥ, mū mnīḥ, ktīr mnīḥ, ana mnīḥ/mnīḥa; hāda lists
+    hāy, hadōl, hād. Opening a word shows **every phrase in the app that uses it** (computed from the
+    transliterations, so it never needs maintaining).
+  - **Senses are explicit.** Where one English word covers different Syrian words, each entry says which
+    meaning it is and links to the others: hōn "here (in this place)" ↔ tfaḍḍal "here you go (handing something
+    over)" ↔ khōd "here, take it"; law samaḥt / min faḍlak / allāh ykhallīk / tfaḍḍal (four kinds of please);
+    law samaḥt / ʿan iznak / ʿafwan (three kinds of excuse me); sukhn / ḥār / shōb (hot food, spicy, hot
+    weather); ʿandi / maʿi; ē / mbala; yamīn (right, direction) vs mū hēk? (right?).
+- **Audio**: 747 distinct Arabic strings × normal + slow = 1,494 MP3s (~26 MB, `ar-SY-LaithNeural` since
   round 3, see decision 21),
   `failed=0`. Every phrase, alt form, reply, breakdown word (where it is a real word), sound example and
   grammar example plays.
 - **App** (`src/`): hash routing, no router dependency. Built phone-first (round 3): see "Phone" below.
-  - Learn: home with phrase of the day and per-topic progress bars → topic page with phrase cards
-    (🔊 normal, 🐢 slow, ☆ favorite, tap for details). Details: other forms, replies, word-by-word
-    chips, grammar links, **record yourself** (compare your take with the native audio) and
-    **mark learned**.
+  - Learn: home with today's review (due + new counts), phrase of the day, and topic tiles with a mastery bar
+    → topic page with cards (🔊 normal, 🐢 slow, ☆ favorite, mastery bars, tap for details). Details: forms,
+    replies, don't mix up, word by word, used in, grammar links, your progress (mastery, next review, "I know
+    this already", start over), **record yourself**, report bad audio. Links between entries open the target
+    card in its topic (`#/c/<topic>/<id>`).
+  - **Essentials** (`#/essentials`): the 33 survival phrases gathered from their topics (replaces the old
+    Start Here topic, which copied them).
+  - **Review** (spaced repetition, `src/srs.js`): one schedule per entry. New entries are introduced with
+    everything shown (Learn it / I know it), come back a few minutes later as a recall test, then at growing
+    intervals. A card shows only the prompt (Say it: the meaning; Hear it: the audio; or Mix); tap the card to see
+    the answer, then grade yourself Again / Hard / Good / Easy (each button shows when the card returns).
+    10 new per day by default (Settings), essentials first; "Learn 5 more new" when caught up. Decks: all,
+    essentials, favorites, any topic. Mastery levels: New, Learning, Familiar (<7 d), Known (<21 d),
+    Mastered. The Review tab shows a badge with the number waiting.
   - **Listen to all / Play section**: plays a topic or section hands-free, each phrase followed by its
     first reply (setting). The playing card is highlighted and scrolled into view. Any other audio
     button stops it.
-  - Sounds, Grammar (each note lists the phrases that use it), Favorites (with Listen to all), Search
-    (diacritic-insensitive: `addesh` finds ʾaddēsh), section jump chips on long topics.
-  - Quiz: Listening, Say it, Reply, Build it, Numbers. Score, streak, saved best streak.
-    Keys: 1–4 answer, Space replay, Enter next.
-  - Speak practice: flashcards (meaning → say it aloud, or listen → understand), record yourself,
-    "Got it" marks a phrase learned, unlearned phrases come first, optional "only phrases I haven't
-    learned". Keys: Enter check, 1 again, 2 got it, Space replay.
+  - Sounds, Grammar (each note lists the phrases that use it), Favorites (with Listen to all and Review),
+    Search (diacritic-insensitive, also searches forms: `addesh` finds ʾaddēsh), section jump chips.
+  - Quiz: Listening, Say it, Reply, Build it, Numbers. Every answer feeds Review (see decision 30), and
+    questions favour entries that are due or shaky. Wrong options come from the same section and topic and
+    match the answer's shape (question or not, similar length), so the answer can't be spotted by elimination.
+    **Build it** mixes 2–3 decoy words into the tiles (another form of the same phrase first, e.g. baddik
+    among the words of baddak?, then words from the same topic), has a Check button instead of finishing when
+    the last tile is placed, and keeps the audio behind a hint button. Keys: 1–4 answer, Space replay, Enter
+    check/next.
   - **Dark mode**: ☀️/🌙 button in the header, and Auto / Light / Dark in Settings. Saved, applied
     before first paint (no flash), and Auto follows OS changes live.
   - **Settings**: theme, Arabic script on/off, hide meanings (blurred; tap to reveal) for self-testing,
-    include replies in Listen to all, reset progress, offline download, keyboard shortcuts.
+    include replies in Listen to all, new phrases per day, reset progress, offline download, keyboard shortcuts.
   - **"Sounds like" spelling** under every phrase, reply and form: `marḥaba` → **MAR**-ha-ba,
     `ʾaddēsh` → 'ad-**DAYSH**. It is derived from the transliteration by `src/phonetic.js` (plain letters,
     syllables split, stressed syllable in capitals by the doc's own stress rule), so it never drifts from the
     content. A key is on the Sounds page; it can be hidden in Settings.
-  - **Phone** (designed for a portrait Android, e.g. Galaxy S26 Ultra): bottom tab bar (Learn, Speak, Quiz,
+  - **Phone** (designed for a portrait Android, e.g. Galaxy S26 Ultra): bottom tab bar (Learn, Review, Quiz,
     Saved, More) in thumb reach; compact sticky header with search + theme; two-up topic tiles; topic intro
     and tips folded into "About this topic"; section chips in one swipeable sticky row; stacked 46px audio
-    buttons; finger-sized quiz answers that scroll the result into view; full-width practice buttons;
+    buttons; finger-sized quiz answers that scroll the result into view; full-width review buttons;
     "Continue" to the last topic on Home; a floating now-playing bar with Stop during Listen to all, which
     also keeps the screen awake and shows lock-screen controls (Media Session); short vibration on quiz
     answers (setting); safe-area insets; no double-tap zoom delay. Wide screens keep the top navigation.
@@ -65,10 +80,13 @@ content beyond it, at the owner's request.
 - **Checks**: `npm run check` (Playwright) serves `dist/`, opens every topic and main view, plays audio
   and confirms the MP3 reaches `playing`. It also tests the theme toggle (background changes, persists
   across reload), Settings themes, hide meanings, Listen to all (≥2 clips in sequence) + stop, record
-  yourself (fake mic), each quiz mode, quiz keyboard shortcuts, practice + progress on home, favorites,
-  search and service worker registration. A second **phone pass** (412×915, touch) checks the bottom tab
+  yourself (fake mic), each quiz mode (Build it must have decoy tiles), quiz keyboard shortcuts, quiz answers
+  reaching the review schedule, Review (Learn it, tap to flip, grade Good pushes the card back), migration of
+  round-3 favorites and learned marks, word cards (mnīḥ "used in", hōn → tfaḍḍal link opens the entry),
+  Essentials, favorites, search and service worker registration. A second **phone pass** (412×915, touch) checks the bottom tab
   bar, the sounds-like line (MAR-ha-ba), ≥44px audio buttons, the now-playing bar + stop, flag → Settings
-  list, Continue, the More menu, and that no page scrolls sideways. It fails on any console error, page error, failed request or
+  list, Continue, the More menu, the four grade buttons in one row (≥44px), the due badge, and that no page
+  scrolls sideways. It fails on any console error, page error, failed request or
   HTTP ≥ 400. `node scripts/check.mjs <url>` runs it against the live site. Offline mode was verified
   once by hand-run script: download all → go offline → reload → audio plays.
 
@@ -115,7 +133,7 @@ Results land in `.tools/audit/<voice>[.ctc].json`, worst first.
 6. **Hotel phrases**: Fī wāy-fāy?, Fī kahraba hallaʾ?, Ēmta btiji el-kahraba?, built the way the doc
    suggests (fī…? / ēmta…? + universal nouns).
 7. **Ordering examples** combine the doc's four ordering frames with its own food words.
-8. **Repeated items**: phrases that fit several topics appear in each. Same Arabic means the same MP3.
+8. ~~**Repeated items**~~ (replaced by decision 27: one home per entry): phrases that fit several topics appear in each. Same Arabic means the same MP3.
    Quizzes and practice deduplicate by Arabic and by meaning.
 9. **Regional comparison**: only the Damascene column has audio, so the Syrian voice doesn't blur the
    contrast.
@@ -155,7 +173,7 @@ Results land in `.tools/audit/<voice>[.ctc].json`, worst first.
     cached page as fallback); hashed assets and MP3s cache-first. Media Range requests are re-fetched as
     full files, because a 206 partial response can't be cached. Bulk download runs from the page with 6
     parallel fetches and progress, and asks for persistent storage.
-19. **Progress = "learned"**, set by Speak practice "Got it" or the card's Mark learned button. Quiz
+19. ~~**Progress = "learned"**~~ (replaced by spaced repetition, decision 29), set by Speak practice "Got it" or the card's Mark learned button. Quiz
     answers don't count; one lucky multiple-choice guess isn't learning.
 20. **CLAUDE.md content rule updated** to record the owner's permission to go beyond the doc.
 
@@ -186,8 +204,38 @@ Results land in `.tools/audit/<voice>[.ctc].json`, worst first.
     Short prefixes (el-, bil-, la-) never take stress; bare w-/b- stay attached with a dash. ʾ and ʿ both
     show as ', ḥ as h, emphatics as plain letters; the transliteration line keeps the precise form. It is
     a guide, and the Sounds page key says to trust the audio when they disagree.
-25. **Phone layout breakpoint at 760px**: below it, bottom tab bar with Learn/Speak/Quiz/Saved/More (Sounds,
+25. **Phone layout breakpoint at 760px**: below it, bottom tab bar with Learn/Review/Quiz/Saved/More (Sounds,
     Grammar, Search, Settings move into More, Search also in the header); above it, the original top nav.
     Topic intros fold into "About this topic" on phones (open by default on wide screens).
 26. **Listen to all on phones** keeps the screen on (Wake Lock) and shows lock-screen controls (Media Session),
     because a sleeping screen would pause the gaps between clips.
+
+### Round 4 (2026-12-02): cleanup, words with forms, spaced repetition
+
+27. **One home per entry.** Removed 26 duplicate entries (the whole Start Here topic copied nine phrases; fī, mā fī,
+    lāzem, mumkin, shū hād, yaʿni were in two topics; three versions of "How much is this?"; two of "Can you help
+    me?", "I'm okay", "Slowly, please", tfaḍḍal, ʾahwe/el-ʾahwe, yislamu īdēk; old-pound items that repeated a
+    number's form). Where two copies differed, the kept entry took the other's breakdown, replies, notes and
+    forms. Near-synonyms became forms of one entry (balki under yimken, ʿala rāsi under min ʿyūni, fīk tsāʿedni
+    under mumkin tsāʿedni, ana jāy siyāḥa under ana sāʾiḥ; hāy/hadōl/hād under hāda, hadīk under hadāk).
+    Pronouns moved into Building Blocks; Core Words regrouped (this/that, here/there, describing things, …).
+    Topic order now starts with Greetings.
+28. **Words that only lived inside phrases got their own entry with all forms**: mnīḥ (was only in mū mnīḥ and
+    ana mnīḥ), ghāli, ḥār (was only in mū ḥār), plus the basic describing words a visitor needs and lacked: rkhīṣ,
+    kbīr, zghīr, jdīd, ʾadīm, sukhn, bāred; khalāṣ, khōd; places el-funduq, es-sūʾ, el-ḥammām, el-mashfa,
+    eṣ-ṣaydaliyye; maṣāri. "Used in" is computed, not written, so it can't drift.
+29. **Spaced repetition replaces "learned".** A one-click "learned" mark said nothing about whether you still
+    remember a phrase next week. Review uses an SM-2-style schedule (ease 2.5, learning steps 1 and 6 minutes, a
+    lapse relearns and returns at half the old interval). New cards are shown in full first, because asking you to
+    recall a phrase you have never seen is just a guess. Old "learned" marks became young cards spread over the
+    next week, so they get checked rather than trusted; old favorites ("topic/id" keys and merged ids) map to the
+    new ids (`resolveKey` in `src/data.js`).
+30. **How quizzes count.** A multiple-choice hit is weaker evidence than recall, so a right answer only moves a
+    card that is already due (as Hard, or Good if it was still learning) and puts an unseen entry into Review
+    for tomorrow. A wrong answer always sends the entry back to learning. Quizzes pick due and shaky entries more
+    often.
+31. **Review is self-graded with no options.** Multiple choice can be answered by elimination; recall can't. The
+    quiz modes stay for quick ear training, with harder wrong options.
+32. **Build it has decoys and a Check button.** With only the right words it tested ordering, not knowledge. The
+    first decoy is another form of the same phrase where possible (the gender ending you'd actually get wrong).
+33. **Essentials are a flag, not a topic** (`"core": true`), shown on their own page and introduced first by Review.

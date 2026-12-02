@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { playSequence, stopAll, usePlayer } from "./audio.js";
 import { AudioButtons, Arabic, Line, PhraseCard } from "./components.jsx";
-import { allItems, categories, categoryById, fold, grammar, itemByKey, sounds, uniqueItems } from "./data.js";
+import { allItems, categories, categoryById, coreItems, fold, grammar, itemByKey, itemHref, sounds } from "./data.js";
+import { deckStats, useSrs } from "./srs.js";
 import {
   audioCacheCount,
   canInstall,
@@ -10,33 +11,79 @@ import {
   onInstallChange,
   promptInstall,
 } from "./offline.js";
-import { useAudioFlags, useFavorites, useLearned, useSettings, useStored } from "./store.js";
+import { useAudioFlags, useFavorites, useSettings, useStored } from "./store.js";
 
 const isWide = () => typeof window !== "undefined" && window.matchMedia?.("(min-width: 761px)").matches;
 
-function Progress({ done, total }) {
-  const pct = total ? Math.round((done / total) * 100) : 0;
+function Progress({ value, title }) {
   return (
-    <span className="progress" title={`${done} of ${total} learned`}>
-      <span className="progress-bar" style={{ width: `${pct}%` }} />
+    <span className="progress" title={title}>
+      <span className="progress-bar" style={{ width: `${Math.round(value * 100)}%` }} />
     </span>
   );
 }
 
 function phraseOfTheDay() {
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-  const pool = uniqueItems.filter((i) => i.translit.includes(" ") || i.replies);
+  const pool = allItems.filter((i) => i.translit.includes(" ") || i.replies);
   return pool[(day * 7919) % pool.length];
+}
+
+/** The daily review call to action: due + new counts, or "all caught up". */
+function ReviewCta() {
+  const { cards, day } = useSrs();
+  const [settings] = useSettings();
+  const stats = deckStats(allItems, cards);
+  const newLeft = Math.min(stats.fresh, Math.max(0, settings.newPerDay + (day.extra || 0) - day.fresh));
+  const waiting = stats.due + stats.learning;
+  const started = Object.keys(cards).length;
+  return (
+    <a className="review-cta" href="#/review" data-testid="review-cta">
+      <span className="tile-icon">🧠</span>
+      <span className="review-cta-text">
+        <b>{waiting + newLeft ? "Today's review" : "All caught up"}</b>
+        <span className="muted small-text">
+          {waiting + newLeft
+            ? [waiting && `${waiting} to review`, newLeft && `${newLeft} new`].filter(Boolean).join(" · ")
+            : `${started} phrases in your reviews. Come back later, or quiz yourself.`}
+        </span>
+      </span>
+      <span className="continue-arrow">→</span>
+    </a>
+  );
 }
 
 export function Home() {
   const { favs } = useFavorites();
-  const { learned } = useLearned();
+  const { cards } = useSrs();
   const [lastTopic] = useStored("ll-last-topic", null);
   const today = phraseOfTheDay();
   const last = lastTopic && categoryById.get(lastTopic);
+  const started = Object.keys(cards).length;
+  const coreStats = deckStats(coreItems, cards);
   return (
     <div>
+      {started === 0 && (
+        <section className="hero">
+          <h1>
+            Speak Syrian Arabic <Arabic>شو الأخبار؟</Arabic>
+          </h1>
+          <p>
+            Everyday spoken Damascene (Shāmi). Every phrase has normal 🔊 and slow 🐢 audio and a “sounds like”
+            spelling. Start with the {coreItems.length} essentials, then Review a few minutes a day: it brings each
+            phrase back right before you would forget it.
+          </p>
+          <div className="hero-actions">
+            <a className="btn primary" href="#/essentials" data-testid="start-essentials">
+              ⭐ Start with the essentials
+            </a>
+            <a className="btn" href="#/sounds">
+              👂 How it sounds
+            </a>
+          </div>
+        </section>
+      )}
+      <ReviewCta />
       {last && (
         <a className="continue" href={`#/c/${last.id}`} data-testid="continue">
           <span className="tile-icon">{last.icon}</span>
@@ -48,29 +95,6 @@ export function Home() {
           <span className="continue-arrow">→</span>
         </a>
       )}
-      <section className="hero">
-        <h1>
-          Speak Syrian Arabic <Arabic>شو الأخبار؟</Arabic>
-        </h1>
-        <p>
-          Everyday spoken Damascene (Shāmi) for travelers. Every phrase has normal 🔊 and slow 🐢 audio, and a
-          “sounds like” spelling. Tap a phrase for replies, other forms, word by word, and to record yourself.
-        </p>
-        <div className="hero-actions">
-          <a className="btn primary" href="#/c/start-here">
-            Start here
-          </a>
-          <a className="btn" href="#/sounds">
-            How it sounds
-          </a>
-          <a className="btn" href="#/practice">
-            Speak practice
-          </a>
-          <a className="btn" href="#/quiz">
-            Quiz
-          </a>
-        </div>
-      </section>
 
       {today && (
         <section className="today">
@@ -80,21 +104,30 @@ export function Home() {
       )}
 
       <h2 className="section-title">
-        Topics <span className="muted small-text">· {learned.size} of {allItems.length} learned</span>
+        Topics{" "}
+        <span className="muted small-text">
+          · {started} of {allItems.length} started
+        </span>
       </h2>
       <div className="grid">
+        <a className="tile core" href="#/essentials" data-testid="essentials-tile">
+          <span className="tile-icon">⭐</span>
+          <span className="tile-title">Essentials</span>
+          <span className="tile-blurb">The {coreItems.length} phrases that carry most street conversations.</span>
+          <span className="tile-count">{coreItems.length - coreStats.fresh}/{coreItems.length} started</span>
+          <Progress value={coreStats.mastery} title="Mastery" />
+        </a>
         {categories.map((c) => {
-          const items = c.sections.flatMap((s) => s.items);
-          const done = items.filter((i) => learned.has(`${c.id}/${i.id}`)).length;
+          const items = allItems.filter((i) => i.cat === c.id);
+          const st = deckStats(items, cards);
+          const begun = items.length - st.fresh;
           return (
             <a key={c.id} className="tile" href={`#/c/${c.id}`} data-testid="category-tile">
               <span className="tile-icon">{c.icon}</span>
               <span className="tile-title">{c.title}</span>
               <span className="tile-blurb">{c.blurb}</span>
-              <span className="tile-count">
-                {done ? `${done}/${items.length} learned` : `${items.length} phrases`}
-              </span>
-              <Progress done={done} total={items.length} />
+              <span className="tile-count">{begun ? `${begun}/${items.length} started` : `${items.length} phrases`}</span>
+              <Progress value={st.mastery} title="Mastery" />
             </a>
           );
         })}
@@ -114,6 +147,49 @@ export function Home() {
           <span className="tile-blurb">{favs.length ? `${favs.length} saved` : "Star phrases to collect them here."}</span>
         </a>
       </div>
+    </div>
+  );
+}
+
+/** The essentials: every core entry, grouped by topic, without copying them anywhere. */
+export function Essentials() {
+  const { cards } = useSrs();
+  useEffect(() => () => stopAll(), []);
+  const st = deckStats(coreItems, cards);
+  const groups = categories
+    .map((c) => ({ c, items: coreItems.filter((i) => i.cat === c.id) }))
+    .filter((g) => g.items.length);
+  return (
+    <div>
+      <h1 className="page-title">⭐ Essentials</h1>
+      <p className="intro">
+        The {coreItems.length} phrases that carry most street conversations: greet, ask, thank, say you don&apos;t
+        understand. Each one lives in its topic; this page gathers them. Review introduces these first.
+      </p>
+      <div className="page-actions topic-actions">
+        <a className="btn small primary" href="#/review/core" data-testid="review-core">
+          🧠 Review essentials
+        </a>
+        <PlayAll items={coreItems} label="Listen to all" testid="play-all" album="Essentials" />
+        <a className="btn small" href="#/quiz/listen/core">
+          🎧 Listening quiz
+        </a>
+        <span className="muted small-text progress-label">
+          {coreItems.length - st.fresh}/{coreItems.length} started <Progress value={st.mastery} title="Mastery" />
+        </span>
+      </div>
+      {groups.map(({ c, items }) => (
+        <section key={c.id} className="phrase-section">
+          <div className="section-head">
+            <h2 className="section-title">
+              {c.icon} {c.title}
+            </h2>
+          </div>
+          {items.map((it) => (
+            <PhraseCard key={it.key} item={it} />
+          ))}
+        </section>
+      ))}
     </div>
   );
 }
@@ -167,9 +243,9 @@ function PlayAll({ items, label = "Play all", testid, album }) {
   );
 }
 
-export function Category({ id }) {
+export function Category({ id, focus }) {
   const cat = categoryById.get(id);
-  const { learned } = useLearned();
+  const { cards } = useSrs();
   const [, setLastTopic] = useStored("ll-last-topic", null);
   useEffect(() => () => stopAll(), [id]);
   useEffect(() => {
@@ -178,9 +254,9 @@ export function Category({ id }) {
   if (!cat) return <NotFound />;
   const idx = categories.indexOf(cat);
   const next = categories[idx + 1];
-  const itemsOf = (s) => s.items.map((it) => itemByKey.get(`${cat.id}/${it.id}`));
+  const itemsOf = (s) => s.items.map((it) => itemByKey.get(it.id));
   const all = cat.sections.flatMap(itemsOf);
-  const done = all.filter((i) => learned.has(i.key)).length;
+  const st = deckStats(all, cards);
   return (
     <div>
       <h1 className="page-title">
@@ -193,14 +269,14 @@ export function Category({ id }) {
       </details>
       <div className="page-actions topic-actions">
         <PlayAll items={all} label="Listen to all" testid="play-all" album={cat.title} />
-        <a className="btn small" href={`#/practice/${cat.id}`}>
-          🗣️ Speak practice
+        <a className="btn small primary" href={`#/review/${cat.id}`} data-testid="review-topic">
+          🧠 Review this topic
         </a>
         <a className="btn small" href={`#/quiz/listen/${cat.id}`}>
           🎧 Listening quiz
         </a>
         <span className="muted small-text progress-label">
-          {done}/{all.length} learned <Progress done={done} total={all.length} />
+          {all.length - st.fresh}/{all.length} started <Progress value={st.mastery} title="Mastery" />
         </span>
       </div>
       {cat.sections.length > 2 && (
@@ -224,7 +300,7 @@ export function Category({ id }) {
           </div>
           {s.note && <p className="section-note">{s.note}</p>}
           {itemsOf(s).map((it) => (
-            <PhraseCard key={it.key} item={it} />
+            <PhraseCard key={it.key} item={it} focus={focus === it.key} />
           ))}
         </section>
       ))}
@@ -359,7 +435,7 @@ export function Grammar({ focus }) {
               <details className="used-in">
                 <summary>Phrases using this ({used.length})</summary>
                 {used.map((i) => (
-                  <a key={i.key} href={`#/c/${i.cat}`} className="used-link">
+                  <a key={i.key} href={itemHref(i)} className="used-link">
                     {i.translit} <span className="muted">— {i.en}</span>
                   </a>
                 ))}
@@ -385,8 +461,8 @@ export function Favorites() {
         <>
           <div className="page-actions">
             <PlayAll items={items} label="Listen to all" />
-            <a className="btn small" href="#/practice/favorites">
-              🗣️ Practice favorites
+            <a className="btn small primary" href="#/review/favorites">
+              🧠 Review favorites
             </a>
           </div>
           {items.map((i) => (
@@ -408,7 +484,7 @@ export function Search() {
         fold(i.translit).includes(f) ||
         i.en.toLowerCase().includes(f) ||
         i.ar.includes(q.trim()) ||
-        i.alt?.some((a) => fold(a.translit).includes(f))
+        i.alt?.some((a) => fold(a.translit).includes(f) || a.en?.toLowerCase().includes(f) || a.ar.includes(q.trim()))
     );
   }, [q]);
   return (
@@ -473,7 +549,8 @@ function OfflinePanel() {
 
 export function Settings() {
   const [settings, update] = useSettings();
-  const { learned, reset } = useLearned();
+  const { cards, reset } = useSrs();
+  const started = Object.keys(cards).length;
   const toggle = (key, label, hint) => (
     <label className="setting">
       <input type="checkbox" checked={!!settings[key]} onChange={(e) => update({ [key]: e.target.checked })} />
@@ -516,10 +593,28 @@ export function Settings() {
         <h2>Learning</h2>
         {toggle("hideEnglish", "Hide meanings", "test yourself; tap a blurred meaning to reveal it")}
         {toggle("playReplies", "Include replies in “Listen to all”", "hear each greeting followed by its answer")}
-        {toggle("haptics", "Vibrate on quiz answers", "on phones that support it")}
+        {toggle("haptics", "Vibrate on answers", "on phones that support it")}
+        <label className="setting">
+          <span>
+            <b>New phrases per day</b>
+            <span className="muted"> — how many Review introduces each day</span>
+          </span>
+          <select
+            className="scope"
+            value={settings.newPerDay}
+            onChange={(e) => update({ newPerDay: Number(e.target.value) })}
+            data-testid="new-per-day"
+          >
+            {[5, 10, 15, 20, 30].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
         <p className="muted">
-          {learned.size} phrases marked learned.{" "}
-          {learned.size > 0 && (
+          {started} phrases in your reviews.{" "}
+          {started > 0 && (
             <button
               type="button"
               className="linklike"
@@ -555,7 +650,7 @@ export function Settings() {
             <kbd>Space</kbd> replay the audio
           </li>
           <li>
-            In Speak practice: <kbd>1</kbd> again, <kbd>2</kbd> got it
+            In Review: <kbd>Space</kbd> show answer, <kbd>1</kbd>–<kbd>4</kbd> again / hard / good / easy
           </li>
         </ul>
       </section>

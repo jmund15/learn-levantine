@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { stopAll, usePlayer } from "./audio.js";
-import { translitByAr } from "./data.js";
-import { Practice, Quiz } from "./quiz.jsx";
+import { allItems, translitByAr } from "./data.js";
+import { Quiz, Review } from "./quiz.jsx";
+import { deckStats, useSrs } from "./srs.js";
 import { useRoute, useSettings } from "./store.js";
-import { Category, Favorites, Grammar, Home, More, NotFound, Search, Settings, Sounds } from "./views.jsx";
+import { Category, Essentials, Favorites, Grammar, Home, More, NotFound, Search, Settings, Sounds } from "./views.jsx";
 
 // Phones show the "primary" tabs in a bottom bar plus "More"; wide screens show every tab at the top.
 const MORE_PAGES = ["sounds", "grammar", "search", "settings", "more"];
 const NAV = [
-  { href: "#/", label: "Learn", icon: "📚", primary: true, match: (r) => !r[0] || r[0] === "c" },
-  { href: "#/practice", label: "Speak", icon: "🗣️", primary: true, match: (r) => r[0] === "practice" },
+  { href: "#/", label: "Learn", icon: "📚", primary: true, match: (r) => !r[0] || r[0] === "c" || r[0] === "essentials" },
+  { href: "#/review", label: "Review", icon: "🧠", primary: true, badge: true, match: (r) => r[0] === "review" || r[0] === "practice" },
   { href: "#/quiz", label: "Quiz", icon: "🎯", primary: true, match: (r) => r[0] === "quiz" },
   { href: "#/favorites", label: "Saved", icon: "★", primary: true, match: (r) => r[0] === "favorites" },
   { href: "#/sounds", label: "Sounds", icon: "👂", match: (r) => r[0] === "sounds" },
@@ -25,15 +26,18 @@ function View({ route }) {
     case undefined:
       return <Home />;
     case "c":
-      return <Category id={a} />;
+      return <Category id={a} focus={b} />;
+    case "essentials":
+      return <Essentials />;
     case "sounds":
       return <Sounds />;
     case "grammar":
       return <Grammar focus={a} />;
     case "quiz":
       return <Quiz mode={a} scope={b} />;
-    case "practice":
-      return <Practice scope={a} />;
+    case "review":
+    case "practice": // old links
+      return <Review scope={a} />;
     case "favorites":
       return <Favorites />;
     case "search":
@@ -96,6 +100,19 @@ function NowPlaying() {
   );
 }
 
+/** Cards waiting in Review (due + learning), shown on the Review tab. */
+function DueBadge() {
+  const { cards } = useSrs();
+  const st = deckStats(allItems, cards);
+  const n = st.due + st.learning;
+  if (!n) return null;
+  return (
+    <span className="badge" data-testid="due-badge">
+      {n > 99 ? "99+" : n}
+    </span>
+  );
+}
+
 export default function App() {
   const route = useRoute();
   const [settings, update] = useSettings();
@@ -152,6 +169,7 @@ export default function App() {
           >
             <span className="nav-icon" aria-hidden="true">
               {n.icon}
+              {n.badge && <DueBadge />}
             </span>
             <span className="nav-label">{n.label}</span>
           </a>

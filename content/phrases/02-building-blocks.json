@@ -12,6 +12,82 @@
   ],
   "sections": [
     {
+      "title": "Pronouns: I, you, he, she",
+      "note": "Spoken Syrian uses these a lot, but often drops them when the verb already shows who.",
+      "items": [
+        {
+          "id": "ana",
+          "translit": "ana",
+          "ar": "أنا",
+          "en": "I",
+          "grammar": [
+            "pronouns"
+          ]
+        },
+        {
+          "id": "enta",
+          "translit": "enta",
+          "ar": "إنْتَ",
+          "en": "You (to a man)",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "enti",
+              "ar": "إنْتي"
+            }
+          ],
+          "grammar": [
+            "pronouns"
+          ]
+        },
+        {
+          "id": "huwwe",
+          "translit": "huwwe",
+          "ar": "هُوِّي",
+          "en": "He",
+          "grammar": [
+            "pronouns"
+          ]
+        },
+        {
+          "id": "hiyye",
+          "translit": "hiyye",
+          "ar": "هِيِّي",
+          "en": "She",
+          "grammar": [
+            "pronouns"
+          ]
+        },
+        {
+          "id": "nehna",
+          "translit": "neḥna",
+          "ar": "نِحْنا",
+          "en": "We",
+          "grammar": [
+            "pronouns"
+          ]
+        },
+        {
+          "id": "entu",
+          "translit": "entu",
+          "ar": "إنْتو",
+          "en": "You (plural)",
+          "grammar": [
+            "pronouns"
+          ]
+        },
+        {
+          "id": "henne",
+          "translit": "henne",
+          "ar": "هِنِّي",
+          "en": "They",
+          "grammar": [
+            "pronouns"
+          ]
+        }
+      ]
+    },
+    {
       "title": "The four pseudo-verbs",
       "note": "baddi (want), ʿandi (have), maʿi (have on me) and fī (there is).",
       "items": [
@@ -23,7 +99,8 @@
           "note": "Also beddi or biddi.",
           "grammar": [
             "pseudo-verbs"
-          ]
+          ],
+          "core": true
         },
         {
           "id": "baddak",
@@ -59,7 +136,14 @@
           "en": "I have (in general)",
           "grammar": [
             "pseudo-verbs"
-          ]
+          ],
+          "see": [
+            {
+              "id": "mai",
+              "why": "have on me, right now"
+            }
+          ],
+          "core": true
         },
         {
           "id": "andak",
@@ -86,6 +170,12 @@
           "note": "For cash, a passport or change you are carrying.",
           "grammar": [
             "pseudo-verbs"
+          ],
+          "see": [
+            {
+              "id": "andi",
+              "why": "have in general"
+            }
           ]
         },
         {
@@ -96,7 +186,8 @@
           "note": "Invariable. Raise your voice at the end to make it a question: fī…?",
           "grammar": [
             "pseudo-verbs"
-          ]
+          ],
+          "core": true
         }
       ]
     },
@@ -236,7 +327,8 @@
           "en": "Possible / may I? / could you?",
           "grammar": [
             "drop-b"
-          ]
+          ],
+          "core": true
         }
       ]
     },
@@ -263,7 +355,8 @@
           ],
           "grammar": [
             "negation"
-          ]
+          ],
+          "core": true
         },
         {
           "id": "ma-baddi",
@@ -293,40 +386,14 @@
           "en": "There isn't / there aren't",
           "grammar": [
             "negation"
-          ]
+          ],
+          "core": true
         },
         {
           "id": "ma-mai",
           "translit": "mā maʿi",
           "ar": "ما مَعي",
           "en": "I don't have it on me",
-          "grammar": [
-            "negation"
-          ]
-        },
-        {
-          "id": "ma-fhemt",
-          "translit": "mā fhemt",
-          "ar": "ما فْهِمْت",
-          "en": "I didn't understand",
-          "grammar": [
-            "negation"
-          ]
-        },
-        {
-          "id": "mu-mnih",
-          "translit": "mū mnīḥ",
-          "ar": "مو منيح",
-          "en": "Not good",
-          "grammar": [
-            "negation"
-          ]
-        },
-        {
-          "id": "mu-ghali",
-          "translit": "mū ghāli",
-          "ar": "مو غالي",
-          "en": "Not expensive",
           "grammar": [
             "negation"
           ]
@@ -363,68 +430,6 @@
           ],
           "grammar": [
             "negative-imperative"
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Describing yourself",
-      "note": "Men use the base adjective; women add -e or -a.",
-      "items": [
-        {
-          "id": "ana-mnih",
-          "translit": "ana mnīḥ",
-          "ar": "أنا منيح",
-          "en": "I'm well (male speaker)",
-          "alt": [
-            {
-              "label": "female speaker",
-              "translit": "ana mnīḥa",
-              "ar": "أنا منيحة"
-            }
-          ],
-          "breakdown": [
-            {
-              "translit": "ana",
-              "ar": "أنا",
-              "en": "I"
-            },
-            {
-              "translit": "mnīḥ",
-              "ar": "منيح",
-              "en": "good, well"
-            }
-          ],
-          "grammar": [
-            "speaker-gender"
-          ]
-        },
-        {
-          "id": "ana-juan",
-          "translit": "ana jūʿān",
-          "ar": "أنا جوعان",
-          "en": "I'm hungry (male speaker)",
-          "alt": [
-            {
-              "label": "female speaker",
-              "translit": "ana jūʿāne",
-              "ar": "أنا جوعانة"
-            }
-          ],
-          "breakdown": [
-            {
-              "translit": "ana",
-              "ar": "أنا",
-              "en": "I"
-            },
-            {
-              "translit": "jūʿān",
-              "ar": "جوعان",
-              "en": "hungry"
-            }
-          ],
-          "grammar": [
-            "speaker-gender"
           ]
         }
       ]

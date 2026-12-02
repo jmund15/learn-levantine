@@ -17,7 +17,11 @@ The owner is usually away while this app is built. Do not stop to ask. Make the 
 - Any string under an `"ar"` key (any depth, any file) gets audio. Use that key only for Arabic text that should be spoken.
 - Write `"ar"` in Arabic script, spelled the way the **dialect** sounds (e.g. شو, كيفك, بدّي), not in MSA. The voice reads exactly what is written, so dialect spelling is how you get dialect audio. Add short vowels (tashkeel) where the voice mispronounces a word.
 - Show a Latin transliteration (`"translit"`) as the primary text for each phrase, Arabic script beside it, English meaning below.
-- `content/starter.json` is a placeholder. Replace it.
+- Each entry lives in exactly one topic. Entry `id`s are unique across all files: they are the keys for progress
+  and favorites, so don't rename them (if you must, add the old id to `ALIASES` in `src/data.js`).
+- Put variants of a word or phrase in its `alt` forms (with `label` and `en`), not in a new entry. When two entries
+  share an English meaning, make each `en` say which sense it is and link them with `see: [{id, why}]`.
+- `"core": true` marks the essentials (Essentials page, introduced first in Review).
 
 ## Audio
 - `python scripts/gen_audio.py` (or `npm run audio`) makes normal + slow MP3s for every `"ar"` string with edge-tts (free Microsoft neural voices, no key). Output: `public/audio/*.mp3` and `src/audio_manifest.json`. Reruns only fetch new text. `--prune` deletes unused files. Exit code 1 lists failed strings.

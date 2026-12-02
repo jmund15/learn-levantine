@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { play, usePlayer } from "./audio.js";
-import { grammarById } from "./data.js";
+import { grammarById, itemHref, seeAlso, usesOf } from "./data.js";
 import { phonetic } from "./phonetic.js";
-import { useAudioFlags, useFavorites, useLearned, useSettings } from "./store.js";
+import { fmtInterval, level, LEVELS, useSrs } from "./srs.js";
+import { useAudioFlags, useFavorites, useSettings } from "./store.js";
 
 /** Normal + slow play buttons for one Arabic string. Lights up while that string is playing. */
 export function AudioButtons({ ar, small, stack }) {
@@ -197,21 +198,116 @@ export function Recorder({ ar }) {
   );
 }
 
-/** A full phrase: primary transliteration, Arabic, English, and expandable details. */
-export function PhraseCard({ item, showCategory }) {
-  const [open, setOpen] = useState(false);
+/** Four small bars: New → Learning → Familiar → Known → Mastered. */
+export function Mastery({ card, label }) {
+  const lv = level(card);
+  return (
+    <span className={"mastery lv" + lv} title={LEVELS[lv]} data-testid="mastery">
+      <span className="bars" aria-hidden="true">
+        {[1, 2, 3, 4].map((n) => (
+          <i key={n} className={n <= lv ? "on" : ""} />
+        ))}
+      </span>
+      {label && <span className="mastery-label">{LEVELS[lv]}</span>}
+    </span>
+  );
+}
+
+/** A link line to another entry: audio, transliteration, meaning, and an arrow that opens it. */
+function EntryLink({ item, why, line }) {
+  const shown = line || item;
+  return (
+    <div className="line entry-link">
+      <AudioButtons ar={shown.ar} small />
+      <a className="line-text" href={itemHref(item)}>
+        {why && <span className="tag">{why}</span>}
+        <span className="translit">{shown.translit}</span> <Arabic>{shown.ar}</Arabic>
+        <span className="en">{shown.en || item.en}</span>
+      </a>
+      <a className="go" href={itemHref(item)} aria-label={`Open ${item.translit}`}>
+        ›
+      </a>
+    </div>
+  );
+}
+
+function UsedIn({ item }) {
+  const uses = usesOf(item);
+  const [all, setAll] = useState(false);
+  if (!uses.length) return null;
+  const shown = all ? uses : uses.slice(0, 5);
+  return (
+    <div className="detail-block" data-testid="used-in">
+      <h4>Used in ({uses.length})</h4>
+      {shown.map((u) => (
+        <EntryLink key={u.item.key} item={u.item} line={u.line} />
+      ))}
+      {uses.length > shown.length && (
+        <button type="button" className="linklike" onClick={() => setAll(true)}>
+          Show all {uses.length}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Mastery, next review, and the manual overrides. */
+function YourProgress({ item }) {
+  const { cards, grade, forget } = useSrs();
+  const card = cards[item.key];
+  const due = card && card.due - Date.now();
+  return (
+    <div className="detail-block">
+      <h4>Your progress</h4>
+      <div className="progress-row">
+        <Mastery card={card} label />
+        <span className="muted small-text">
+          {!card ? "Not in your reviews yet" : due <= 0 ? "Due for review" : `Next review in ${fmtInterval(due)}`}
+        </span>
+      </div>
+      <div className="detail-actions">
+        <Recorder ar={item.ar} />
+        {(!card || card.ivl < 21) && (
+          <button type="button" className="btn small" onClick={() => grade(item.key, 3)} data-testid="know-it">
+            {card ? "Easy, push it back" : "I know this already"}
+          </button>
+        )}
+        {card && (
+          <button type="button" className="btn small" onClick={() => forget(item.key)}>
+            Start over
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** A full entry: transliteration, Arabic, English, and expandable details. */
+export function PhraseCard({ item, showCategory, focus }) {
+  const [open, setOpen] = useState(!!focus);
   const { playingText, sequencing } = usePlayer();
-  const { isLearned, mark } = useLearned();
+  const { cards } = useSrs();
   const ref = useRef(null);
-  const learned = isLearned(item.key);
   const active = playingText === item.ar.trim() || item.replies?.some((r) => r.ar?.trim() === playingText);
 
   useEffect(() => {
     if (sequencing && playingText === item.ar.trim()) ref.current?.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [sequencing, playingText, item.ar]);
+  useEffect(() => {
+    if (focus) {
+      setOpen(true);
+      requestAnimationFrame(() => ref.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    }
+  }, [focus]);
 
+  const see = open ? seeAlso(item) : [];
   return (
-    <article ref={ref} className={"card" + (open ? " open" : "") + (active ? " active" : "")} data-testid="phrase">
+    <article
+      ref={ref}
+      id={`item-${item.key}`}
+      className={"card" + (open ? " open" : "") + (active ? " active" : "") + (focus ? " focus" : "")}
+      data-testid="phrase"
+    >
       <div className="card-main">
         <AudioButtons ar={item.ar} stack />
         <div className="card-text" onClick={() => setOpen((o) => !o)}>
@@ -219,20 +315,19 @@ export function PhraseCard({ item, showCategory }) {
           <div className="card-head">
             <span className="translit big">{item.translit}</span>
             <Arabic>{item.ar}</Arabic>
-            {learned && (
-              <span className="learned-badge" title="Learned">
-                ✓
-              </span>
-            )}
           </div>
           <Phonetic translit={item.translit} />
           <Meaning>{item.en}</Meaning>
+          {!open && item.alt?.length > 0 && (
+            <div className="forms-hint">{item.alt.map((a) => a.translit).join(" · ")}</div>
+          )}
           {!open && item.replies?.length > 0 && (
             <div className="reply-hint">↩ {item.replies.map((r) => r.translit).join(" · ")}</div>
           )}
         </div>
         <div className="card-side">
           <FavButton itemKey={item.key} />
+          <Mastery card={cards[item.key]} />
           <button
             type="button"
             className="more-btn"
@@ -251,7 +346,7 @@ export function PhraseCard({ item, showCategory }) {
 
           {item.alt?.length > 0 && (
             <div className="detail-block">
-              <h4>Other forms</h4>
+              <h4>Forms</h4>
               {item.alt.map((a, i) => (
                 <Line key={i} {...a} />
               ))}
@@ -270,6 +365,15 @@ export function PhraseCard({ item, showCategory }) {
                     </div>
                   ))}
                 </div>
+              ))}
+            </div>
+          )}
+
+          {see.length > 0 && (
+            <div className="detail-block" data-testid="see-also">
+              <h4>Don&apos;t mix up</h4>
+              {see.map((s) => (
+                <EntryLink key={s.item.key} item={s.item} why={s.why} />
               ))}
             </div>
           )}
@@ -295,6 +399,8 @@ export function PhraseCard({ item, showCategory }) {
             </div>
           )}
 
+          <UsedIn item={item} />
+
           {item.grammar?.length > 0 && (
             <div className="detail-block">
               <h4>Grammar</h4>
@@ -308,20 +414,7 @@ export function PhraseCard({ item, showCategory }) {
             </div>
           )}
 
-          <div className="detail-block">
-            <h4>Say it yourself</h4>
-            <div className="detail-actions">
-              <Recorder ar={item.ar} />
-              <button
-                type="button"
-                className={"btn small" + (learned ? " learned-on" : "")}
-                aria-pressed={learned}
-                onClick={() => mark(item.key, !learned)}
-              >
-                {learned ? "✓ Learned" : "Mark learned"}
-              </button>
-            </div>
-          </div>
+          <YourProgress item={item} />
           <FlagAudio item={item} />
         </div>
       )}

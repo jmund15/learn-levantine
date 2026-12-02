@@ -1,0 +1,342 @@
+{
+  "id": "souq",
+  "order": 11,
+  "title": "Souq & Bargaining",
+  "icon": "🛍️",
+  "blurb": "Ask the price, push back with a smile, close warmly.",
+  "intro": "In traditional souqs, bargaining is friendly social banter, not confrontation. Greet the shopkeeper first, smile, keep the pace relaxed, and never bluff walking away unless you are ready to leave.",
+  "tips": [
+    "Cash: clean, newer-series US dollars and euros are widely accepted or exchanged at licensed bureaus; worn or pre-2006 dollar bills are routinely refused (SyriaGo, Saiga Tours, Nov 2026).",
+    "Visa and Mastercard resumed initial live links in August 2026, but few merchants take them. Don't rely on cards.",
+    "July 2026 benchmark (Saiga Tours): about 122 new SYP to 1 USD and about 139 to 1 EUR. Rates move.",
+    "On 30 November 2026, Enab Baladi reported the Central Bank's deputy governor saying 98% of old currency had been replaced.",
+    "If a price includes alf (thousand) for something small, it is probably in old pounds. Confirm the new number before paying: see Numbers & Money."
+  ],
+  "sections": [
+    {
+      "title": "Asking the price",
+      "items": [
+        {
+          "id": "addesh-hada",
+          "translit": "ʾAddēsh hāda?",
+          "ar": "أدّيش هادا؟",
+          "en": "How much is this?",
+          "alt": [
+            {
+              "label": "short",
+              "en": "How much is this? (hād = hāda)",
+              "translit": "ʾAddēsh hād?",
+              "ar": "أدّيش هاد؟"
+            },
+            {
+              "label": "also",
+              "translit": "Bi-ʾaddēsh hāda?",
+              "ar": "بِأدّيش هادا؟",
+              "en": "For how much is this?"
+            }
+          ],
+          "breakdown": [
+            {
+              "translit": "ʾaddēsh",
+              "ar": "أدّيش",
+              "en": "how much"
+            },
+            {
+              "translit": "hāda",
+              "ar": "هادا",
+              "en": "this"
+            }
+          ],
+          "note": "Your standard opener, after greeting. All three forms are common.",
+          "core": true
+        }
+      ]
+    },
+    {
+      "title": "Pushing back",
+      "items": [
+        {
+          "id": "ghali-shwayy",
+          "translit": "Ghāli shwayy",
+          "ar": "غالي شْوَيّ",
+          "en": "A bit expensive",
+          "breakdown": [
+            {
+              "translit": "ghāli",
+              "ar": "غالي",
+              "en": "expensive"
+            },
+            {
+              "translit": "shwayy",
+              "ar": "شْوَيّ",
+              "en": "a little"
+            }
+          ]
+        },
+        {
+          "id": "ghali-ktir",
+          "translit": "Ghāli ktīr",
+          "ar": "غالي كْتير",
+          "en": "Very expensive",
+          "breakdown": [
+            {
+              "translit": "ghāli",
+              "ar": "غالي",
+              "en": "expensive"
+            },
+            {
+              "translit": "ktīr",
+              "ar": "كْتير",
+              "en": "very"
+            }
+          ]
+        },
+        {
+          "id": "ktir-hek",
+          "translit": "Ktīr hēk, ya mʿallem!",
+          "ar": "كْتير هيك، يا مْعَلِّم!",
+          "en": "That's too much, boss!",
+          "note": "Said with a smile, it shows friendly savvy without hostility.",
+          "breakdown": [
+            {
+              "translit": "ktīr",
+              "ar": "كْتير",
+              "en": "too much"
+            },
+            {
+              "translit": "hēk",
+              "ar": "هيك",
+              "en": "like this"
+            },
+            {
+              "translit": "ya mʿallem",
+              "ar": "يا مْعَلِّم",
+              "en": "boss (lit. O master)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Making a deal",
+      "items": [
+        {
+          "id": "btakhtasir",
+          "translit": "Btakhṭaṣir?",
+          "ar": "بْتَخْتَصِر؟",
+          "en": "Can you lower it?"
+        },
+        {
+          "id": "akher-sir",
+          "translit": "Ākher siʿr?",
+          "ar": "آخِر سِعِر؟",
+          "en": "Final price?",
+          "breakdown": [
+            {
+              "translit": "ākher",
+              "ar": "آخِر",
+              "en": "last"
+            },
+            {
+              "translit": "siʿr",
+              "ar": "سِعِر",
+              "en": "price"
+            }
+          ]
+        },
+        {
+          "id": "mumkin-bi",
+          "translit": "Mumkin bi-khamsīn?",
+          "ar": "مُمْكِن بْخَمْسين؟",
+          "en": "Could I get it for fifty?",
+          "note": "Swap in your number after bi-.",
+          "breakdown": [
+            {
+              "translit": "mumkin",
+              "ar": "مُمْكِن",
+              "en": "possible"
+            },
+            {
+              "translit": "bi-",
+              "en": "for"
+            },
+            {
+              "translit": "khamsīn",
+              "ar": "خَمْسين",
+              "en": "fifty"
+            }
+          ]
+        },
+        {
+          "id": "btamelli-ya",
+          "translit": "Btaʿmelli yā bi-ʿeshrīn?",
+          "ar": "بْتَعْمِلّي ياه بْعِشْرين؟",
+          "en": "Will you make it twenty for me?",
+          "breakdown": [
+            {
+              "translit": "btaʿmel-",
+              "en": "you make"
+            },
+            {
+              "translit": "-li",
+              "en": "for me"
+            },
+            {
+              "translit": "yā",
+              "en": "it"
+            },
+            {
+              "translit": "bi-ʿeshrīn",
+              "ar": "بْعِشْرين",
+              "en": "for twenty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Walking away",
+      "note": "Closes any browse warmly, even if you buy nothing.",
+      "items": [
+        {
+          "id": "la-shukran",
+          "translit": "Lā, shukran",
+          "ar": "لا، شُكْراً",
+          "en": "No, thank you",
+          "core": true
+        },
+        {
+          "id": "khalas-yatik",
+          "translit": "Khalāṣ, yaʿṭīk el-ʿāfye",
+          "ar": "خَلاص، يعطيك العافية",
+          "en": "Alright, thanks for your work",
+          "breakdown": [
+            {
+              "translit": "khalāṣ",
+              "ar": "خَلاص",
+              "en": "that's it / alright"
+            },
+            {
+              "translit": "yaʿṭīk el-ʿāfye",
+              "ar": "يعطيك العافية",
+              "en": "may God give you strength"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Shopping",
+      "items": [
+        {
+          "id": "bas-am-shuf",
+          "translit": "Bas ʿam shūf, shukran",
+          "ar": "بَس عَم شوف، شُكْراً",
+          "en": "Just looking, thanks"
+        },
+        {
+          "id": "fi-lon-tani",
+          "translit": "Fī lōn tāni?",
+          "ar": "في لون تاني؟",
+          "en": "Is there another color?"
+        },
+        {
+          "id": "fi-yas-tani",
+          "translit": "Fī ʾyās tāni?",
+          "ar": "في أْياس تاني؟",
+          "en": "Is there another size?"
+        },
+        {
+          "id": "fini-jarrbo",
+          "translit": "Fīni jarrbo?",
+          "ar": "فيني جَرّبو؟",
+          "en": "Can I try it on?",
+          "grammar": [
+            "can"
+          ]
+        },
+        {
+          "id": "bakhod-hada",
+          "translit": "Bākhod hāda",
+          "ar": "باخُد هادا",
+          "en": "I'll take this one"
+        },
+        {
+          "id": "fi-kis",
+          "translit": "Fī kīs?",
+          "ar": "في كيس؟",
+          "en": "Is there a bag?"
+        }
+      ]
+    },
+    {
+      "title": "Money and change",
+      "items": [
+        {
+          "id": "masari",
+          "translit": "maṣāri",
+          "ar": "مَصاري",
+          "en": "Money",
+          "note": "Everyday word for money. Textbook nuqūd is not used in speech."
+        },
+        {
+          "id": "maak-frata",
+          "translit": "Maʿak frāṭa?",
+          "ar": "مَعَك فْراطة؟",
+          "en": "Do you have change? (to a man)",
+          "note": "frāṭa = small change; very Syrian.",
+          "alt": [
+            {
+              "label": "to a woman",
+              "translit": "Maʿik frāṭa?",
+              "ar": "مَعِك فْراطة؟"
+            }
+          ],
+          "grammar": [
+            "pseudo-verbs"
+          ]
+        },
+        {
+          "id": "ma-mai-frata",
+          "translit": "Mā maʿi frāṭa",
+          "ar": "ما مَعي فْراطة",
+          "en": "I don't have change",
+          "grammar": [
+            "negation"
+          ]
+        },
+        {
+          "id": "fi-sarraf-arib",
+          "translit": "Fī ṣarrāf ʾarīb?",
+          "ar": "في صَرّاف أريب؟",
+          "en": "Is there a money changer nearby?"
+        },
+        {
+          "id": "baddi-sarref-dolarat",
+          "translit": "Baddi ṣarref dōlārāt",
+          "ar": "بَدّي صَرِّف دولارات",
+          "en": "I want to change dollars",
+          "grammar": [
+            "drop-b"
+          ]
+        },
+        {
+          "id": "addesh-ed-dolar",
+          "translit": "ʾAddēsh ed-dōlār el-yōm?",
+          "ar": "أدّيش الدّولار اليوم؟",
+          "en": "What's the dollar rate today?"
+        },
+        {
+          "id": "bil-lira-ej-jdide",
+          "translit": "Bil-līra ej-jdīde?",
+          "ar": "بِاللّيرة الجْديدة؟",
+          "en": "In new pounds?",
+          "note": "A quick check when a price sounds a hundred times too high.",
+          "grammar": [
+            "currency"
+          ]
+        }
+      ]
+    }
+  ]
+}

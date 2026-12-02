@@ -1,44 +1,93 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { play } from "./audio.js";
-import { AudioButtons, Arabic, Phonetic, Recorder } from "./components.jsx";
-import { allItems, categories, categoryById, itemByKey, pick, shuffle, uniqueItems } from "./data.js";
-import { buzz, useFavorites, useLearned, useStored } from "./store.js";
+import { AudioButtons, Arabic, Line, Mastery, Phonetic, Recorder } from "./components.jsx";
+import { allItems, categories, categoryById, coreItems, fold, itemByKey, itemHref, shuffle } from "./data.js";
+import { deckStats, fmtInterval, nextCard, nextDueAt, schedule, useSrs, weightedPick } from "./srs.js";
+import { buzz, useFavorites, useSettings, useStored } from "./store.js";
 
 const MODES = [
   { id: "listen", icon: "🎧", label: "Listening", desc: "Hear a phrase, pick its meaning." },
   { id: "meaning", icon: "🔄", label: "Say it", desc: "See the meaning, pick the Syrian phrase." },
   { id: "reply", icon: "↩️", label: "Reply", desc: "Hear a greeting or blessing, pick the right answer." },
-  { id: "build", icon: "🧩", label: "Build it", desc: "Put the words of a phrase in order." },
+  { id: "build", icon: "🧩", label: "Build it", desc: "Build the phrase from words, with a few decoys mixed in." },
   { id: "numbers", icon: "🔢", label: "Numbers", desc: "Hear a number, pick the digits." },
 ];
 
-function scopeItems(scope, pool) {
-  if (!scope || scope === "all") return pool;
-  return pool.filter((i) => i.cat === scope);
+/** Entries for a deck/scope: "all", "core" (essentials), "favorites" or a topic id. */
+function scopeItems(scope, favs = []) {
+  if (!scope || scope === "all") return allItems;
+  if (scope === "core") return coreItems;
+  if (scope === "favorites") return favs.map((k) => itemByKey.get(k)).filter(Boolean);
+  return allItems.filter((i) => i.cat === scope);
 }
 
-/** Pick n distractors from pool that differ from the answer on the given field. */
-function distractors(pool, answer, field, n = 3) {
-  const seen = new Set([answer[field]]);
+const isQuestion = (s) => /\?\s*$/.test(s);
+
+/**
+ * Wrong options that look like the right one: same section and topic first, same sentence type (question or not),
+ * similar length. Random options from all over the app make the answer easy to spot.
+ */
+function distractors(answer, field, n = 3, pool = allItems) {
+  const seen = new Set([fold(answer[field])]);
+  const related = new Set([answer.key, ...(answer.see || []).map((s) => s.id)]);
+  const scored = pool
+    .filter((i) => !related.has(i.key) && i[field] != null)
+    .map((i) => {
+      let s = Math.random() * 2;
+      if (i.cat === answer.cat) s += 1.5;
+      if (i.cat === answer.cat && i.sectionIdx === answer.sectionIdx) s += 2.5;
+      if (isQuestion(i.translit) === isQuestion(answer.translit)) s += 1.5;
+      s -= Math.abs(String(i[field]).length - String(answer[field]).length) / 10;
+      return { i, s };
+    })
+    .sort((a, b) => b.s - a.s);
   const out = [];
-  for (const i of shuffle(pool)) {
-    if (!seen.has(i[field])) {
-      seen.add(i[field]);
-      out.push(i);
-      if (out.length === n) break;
-    }
+  for (const { i } of scored) {
+    const f = fold(i[field]);
+    if (seen.has(f)) continue;
+    seen.add(f);
+    out.push(i);
+    if (out.length === n) break;
   }
   return out;
 }
 
-function makeQuestion(mode, scope) {
+const clean = (w) => w.replace(/[?!.,،؟]/g, "").trim();
+
+/** Build-it tiles: the phrase's words plus decoys (another form of the phrase first, then words from the topic). */
+function buildTiles(item) {
+  const target = item.breakdown.map((b, idx) => ({ translit: b.translit, ar: b.ar, en: b.en, idx }));
+  const used = new Set(target.map((t) => fold(clean(t.translit))));
+  const decoys = [];
+  const add = (translit, ar) => {
+    const t = clean(translit);
+    const f = fold(t);
+    if (!t || used.has(f)) return false;
+    used.add(f);
+    decoys.push({ translit: target[0].translit[0] === target[0].translit[0].toLowerCase() ? t.toLowerCase() : t, ar, idx: -1 - decoys.length });
+    return true;
+  };
+  // A minimal pair from the entry's own forms (baddak → baddik, mnīḥ → mnīḥa) is the most useful decoy.
+  for (const a of shuffle(item.alt || [])) {
+    const words = a.translit.split(/\s+/).map(clean);
+    const fresh = words.filter((w) => w && !used.has(fold(w)));
+    if (fresh.length === 1 && add(fresh[0])) break;
+  }
+  const chips = (pool) => shuffle(pool.filter((i) => i !== item).flatMap((i) => i.breakdown || []));
+  for (const c of [...chips(allItems.filter((i) => i.cat === item.cat)), ...chips(allItems)]) {
+    if (decoys.length >= 3) break;
+    add(c.translit, c.ar);
+  }
+  return { target, tiles: shuffle([...target, ...decoys]) };
+}
+
+function makeQuestion(mode, scope, cards) {
+  const scoped = scopeItems(scope);
   if (mode === "listen" || mode === "meaning") {
-    let pool = scopeItems(scope, uniqueItems);
-    if (pool.length < 4) pool = uniqueItems;
+    const pool = scoped.length >= 4 ? scoped : allItems;
     const field = mode === "listen" ? "en" : "translit";
-    const answer = pick(pool);
-    // Distractors come from the whole app when the scoped pool is small.
-    const wrong = distractors(pool.length >= 8 ? pool : uniqueItems, answer, field);
+    const answer = weightedPick(pool, cards);
+    const wrong = distractors(answer, field);
     return {
       mode,
       item: answer,
@@ -47,15 +96,18 @@ function makeQuestion(mode, scope) {
   }
   if (mode === "reply") {
     const withReplies = allItems.filter((i) => i.replies?.length);
-    let pool = scopeItems(scope, withReplies);
-    if (!pool.length) pool = withReplies;
-    const item = pick(pool);
-    const right = pick(item.replies);
-    const own = new Set(item.replies.map((r) => r.translit));
-    const others = shuffle(withReplies.flatMap((i) => i.replies)).filter((r) => !own.has(r.translit));
+    const scopedReplies = scoped.filter((i) => i.replies?.length);
+    const item = weightedPick(scopedReplies.length ? scopedReplies : withReplies, cards);
+    const right = item.replies[Math.floor(Math.random() * item.replies.length)];
+    const own = new Set(item.replies.map((r) => fold(r.translit)));
+    // Replies from the same topic first: they sound alike, so you have to know which one fits.
+    const others = [
+      ...shuffle(withReplies.filter((i) => i.cat === item.cat && i !== item).flatMap((i) => i.replies)),
+      ...shuffle(withReplies.filter((i) => i.cat !== item.cat).flatMap((i) => i.replies)),
+    ];
     const wrong = [];
     for (const r of others) {
-      if (!wrong.some((w) => w.translit === r.translit)) wrong.push(r);
+      if (!own.has(fold(r.translit)) && !wrong.some((w) => fold(w.translit) === fold(r.translit))) wrong.push(r);
       if (wrong.length === 3) break;
     }
     return {
@@ -66,18 +118,18 @@ function makeQuestion(mode, scope) {
   }
   if (mode === "build") {
     const ok = (i) => i.breakdown && i.breakdown.length >= 2 && i.breakdown.length <= 6;
-    let pool = scopeItems(scope, uniqueItems).filter(ok);
-    if (pool.length < 2) pool = uniqueItems.filter(ok);
-    const item = pick(pool);
-    const tiles = item.breakdown.map((b, i) => ({ ...b, idx: i }));
-    let scrambled = shuffle(tiles);
-    if (scrambled.every((t, i) => t.idx === i)) scrambled = [...scrambled.slice(1), scrambled[0]];
-    return { mode, item, tiles: scrambled };
+    let pool = scoped.filter(ok);
+    if (pool.length < 2) pool = allItems.filter(ok);
+    const item = weightedPick(pool, cards);
+    return { mode, item, ...buildTiles(item) };
   }
   // numbers
   const nums = allItems.filter((i) => typeof i.value === "number");
-  const item = pick(nums);
-  const wrong = distractors(nums, item, "value");
+  const item = weightedPick(nums, cards);
+  const near = shuffle(nums.filter((n) => n !== item)).sort(
+    (a, b) => Math.abs(Math.log(a.value / item.value)) - Math.abs(Math.log(b.value / item.value))
+  );
+  const wrong = shuffle(near.slice(0, 6)).slice(0, 3);
   return {
     mode,
     item,
@@ -99,16 +151,12 @@ function useKeys() {
   return handler;
 }
 
-function ScopePicker({ mode, scope }) {
-  if (mode === "reply" || mode === "numbers") return null;
+function ScopeSelect({ value, onChange, withFavorites, label = "Topic" }) {
   return (
-    <select
-      className="scope"
-      value={scope || "all"}
-      aria-label="Topic"
-      onChange={(e) => (window.location.hash = `#/quiz/${mode}/${e.target.value}`)}
-    >
+    <select className="scope" value={value || "all"} aria-label={label} onChange={(e) => onChange(e.target.value)}>
       <option value="all">All topics</option>
+      <option value="core">⭐ Essentials</option>
+      {withFavorites && <option value="favorites">★ Favorites</option>}
       {categories.map((c) => (
         <option key={c.id} value={c.id}>
           {c.title}
@@ -121,20 +169,25 @@ function ScopePicker({ mode, scope }) {
 export function Quiz({ mode, scope }) {
   const [score, setScore] = useState({ right: 0, total: 0, streak: 0 });
   const [best, setBest] = useStored("ll-best-streak", 0);
+  const { cards, quizResult } = useSrs();
   const [q, setQ] = useState(null);
   const [chosen, setChosen] = useState(null);
   const [built, setBuilt] = useState([]);
+  const [hint, setHint] = useState(false);
   const keys = useKeys();
   const feedbackRef = useRef(null);
+  const cardsRef = useRef(cards);
+  cardsRef.current = cards;
   useEffect(() => {
     if (chosen !== null) feedbackRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [chosen]);
 
   const next = useCallback(() => {
-    const nq = makeQuestion(mode, scope);
+    const nq = makeQuestion(mode, scope, cardsRef.current);
     setQ(nq);
     setChosen(null);
     setBuilt([]);
+    setHint(false);
     if (nq.mode === "listen" || nq.mode === "numbers" || nq.mode === "reply") play(nq.item.ar);
   }, [mode, scope]);
 
@@ -149,7 +202,10 @@ export function Quiz({ mode, scope }) {
     return (
       <div>
         <h1 className="page-title">🎯 Quiz</h1>
-        <p className="intro">Train your ear first. Every question plays real audio.</p>
+        <p className="intro">
+          Quick checks with real audio. Every answer feeds your reviews: a miss brings the phrase back into Review, and
+          phrases that are due come up more often.
+        </p>
         <div className="grid">
           {MODES.map((m) => (
             <a key={m.id} className="tile" href={`#/quiz/${m.id}`} data-testid="quiz-mode">
@@ -167,6 +223,7 @@ export function Quiz({ mode, scope }) {
   const answered = chosen !== null;
   const record = (correct) => {
     buzz(correct ? 15 : [40, 60, 40]);
+    quizResult(q.item.key, correct);
     const streak = correct ? score.streak + 1 : 0;
     setScore({ right: score.right + (correct ? 1 : 0), total: score.total + 1, streak });
     if (streak > best) setBest(streak);
@@ -179,26 +236,27 @@ export function Quiz({ mode, scope }) {
   };
 
   const meta = MODES.find((m) => m.id === mode);
-  const target = q.mode === "build" ? q.item.breakdown.map((b) => b.translit).join("|") : "";
-  const buildRight = q.mode === "build" && built.map((t) => t.translit).join("|") === target;
-  const place = (t) => {
-    if (answered) return;
-    const nb = [...built, t];
-    setBuilt(nb);
-    if (nb.length === q.tiles.length) {
-      setChosen("built");
-      record(nb.map((x) => x.translit).join("|") === target);
-      play(q.item.ar);
-    }
+  const sameWords = (a, b) => a.length === b.length && a.every((t, i) => fold(t.translit) === fold(b[i].translit));
+  const buildRight = q.mode === "build" && answered && sameWords(built, q.target);
+  const checkBuild = () => {
+    if (answered || !built.length) return;
+    setChosen("built");
+    record(sameWords(built, q.target));
+    play(q.item.ar);
   };
+  const place = (t) => !answered && setBuilt((b) => [...b, t]);
 
   keys.current = (e) => {
     if (e.key === " ") {
       e.preventDefault();
+      if (q.mode === "build" && !answered) setHint(true);
       play(q.item.ar);
-    } else if (e.key === "Enter" && answered) {
+    } else if (e.key === "Enter") {
       e.preventDefault();
-      next();
+      if (answered) next();
+      else if (q.mode === "build") checkBuild();
+    } else if (e.key === "Backspace" && q.mode === "build" && !answered) {
+      setBuilt((b) => b.slice(0, -1));
     } else if (q.options && !answered && /^[1-9]$/.test(e.key)) {
       const opt = q.options[Number(e.key) - 1];
       if (opt) choose(opt);
@@ -218,7 +276,9 @@ export function Quiz({ mode, scope }) {
         <h1 className="page-title small">
           {meta.icon} {meta.label}
         </h1>
-        <ScopePicker mode={mode} scope={scope} />
+        {mode !== "numbers" && (
+          <ScopeSelect value={scope} onChange={(v) => (window.location.hash = `#/quiz/${mode}/${v}`)} />
+        )}
       </div>
       <div className="scorebar">
         <span>
@@ -252,15 +312,15 @@ export function Quiz({ mode, scope }) {
             <p className="prompt-say">
               <span className="translit big">{q.item.translit}</span> <Arabic>{q.item.ar}</Arabic>
             </p>
-            <p className="muted">{q.item.en} — what do you say back?</p>
+            <p className="muted">{q.item.en}: what do you say back?</p>
           </div>
         )}
         {q.mode === "build" && (
           <div className="prompt">
             <p className="prompt-en">{q.item.en}</p>
-            <AudioButtons ar={q.item.ar} />
-            <div className="build-line">
-              {built.length === 0 && <span className="muted">Tap the words in order</span>}
+            <p className="muted small-text">Some of the words don&apos;t belong.</p>
+            <div className={"build-line" + (answered ? (buildRight ? " good" : " bad") : "")} data-testid="build-line">
+              {built.length === 0 && <span className="muted">Tap words to build the phrase</span>}
               {built.map((t, i) => (
                 <button
                   type="button"
@@ -272,15 +332,40 @@ export function Quiz({ mode, scope }) {
                 </button>
               ))}
             </div>
-            <div className="build-pool">
-              {q.tiles
-                .filter((t) => !built.includes(t))
-                .map((t) => (
-                  <button type="button" key={t.idx} className="chip" onClick={() => place(t)}>
-                    {t.translit}
-                  </button>
-                ))}
-            </div>
+            {!answered && (
+              <div className="build-pool" data-testid="build-pool">
+                {q.tiles
+                  .filter((t) => !built.includes(t))
+                  .map((t) => (
+                    <button type="button" key={t.idx} className="chip" onClick={() => place(t)} data-testid="build-tile">
+                      {t.translit}
+                    </button>
+                  ))}
+              </div>
+            )}
+            {!answered && (
+              <div className="build-actions">
+                <button
+                  type="button"
+                  className="btn small"
+                  onClick={() => {
+                    setHint(true);
+                    play(q.item.ar);
+                  }}
+                >
+                  🔊 {hint ? "Hear it again" : "Hint: hear it"}
+                </button>
+                <button
+                  type="button"
+                  className="btn primary"
+                  disabled={!built.length}
+                  onClick={checkBuild}
+                  data-testid="build-check"
+                >
+                  Check
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -313,10 +398,21 @@ export function Quiz({ mode, scope }) {
             </div>
             <Phonetic translit={q.item.translit} />
             <div>{q.item.en}</div>
+            {q.mode === "build" && !buildRight && (
+              <div className="build-answer">
+                {q.target.map((t) => (
+                  <span key={t.idx} className="chip">
+                    <span className="translit">{t.translit}</span>
+                    <span className="chip-en">{t.en}</span>
+                  </span>
+                ))}
+              </div>
+            )}
             <div className="feedback-actions">
-              <a href={`#/c/${q.item.cat}`} className="muted">
-                {categoryById.get(q.item.cat)?.title}
-              </a>
+              <span className="muted small-text">
+                <Mastery card={cards[q.item.key]} label />{" "}
+                <a href={itemHref(q.item)}>{categoryById.get(q.item.cat)?.title}</a>
+              </span>
               <button type="button" className="btn primary" onClick={next} data-testid="quiz-next">
                 Next →
               </button>
@@ -325,204 +421,277 @@ export function Quiz({ mode, scope }) {
         )}
       </section>
       <p className="muted small-text kbd-hint">
-        Keys: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Space</kbd> replay · <kbd>Enter</kbd> next
+        Keys: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Space</kbd> replay · <kbd>Enter</kbd> check / next
       </p>
     </div>
   );
 }
 
-/** Speaking flashcards: see the meaning, say it aloud, reveal and compare with the audio. */
-export function Practice({ scope }) {
+const GRADES = [
+  { g: 0, label: "Again", cls: "again" },
+  { g: 1, label: "Hard", cls: "hard" },
+  { g: 2, label: "Good", cls: "good" },
+  { g: 3, label: "Easy", cls: "easy" },
+];
+
+/**
+ * Review: spaced-repetition flashcards. New entries are introduced first (everything shown, then a quick recall
+ * a few minutes later); after that each card shows only the prompt, you answer in your head or out loud, tap to
+ * check, and grade yourself. The grade sets when it comes back.
+ */
+export function Review({ scope }) {
+  const [settings, update] = useSettings();
   const { favs } = useFavorites();
-  const { isLearned, mark } = useLearned();
-  const [direction, setDirection] = useStored("ll-practice-dir", "speak");
-  const [newOnly, setNewOnly] = useStored("ll-practice-new-only", false);
+  const { cards, grade, day, bump } = useSrs();
   const keys = useKeys();
-
-  const deck = useMemo(() => {
-    const base =
-      scope === "favorites" ? favs.map((k) => itemByKey.get(k)).filter(Boolean) : scopeItems(scope, uniqueItems);
-    return newOnly ? base.filter((i) => !isLearned(i.key)) : base;
-    // isLearned changes as cards are learned; the deck is fixed for the session.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, favs, newOnly]);
-
-  const [queue, setQueue] = useState([]);
+  const deck = useMemo(() => scopeItems(scope, favs), [scope, favs]);
+  const newLeft = Math.max(0, settings.newPerDay + (day.extra || 0) - day.fresh);
+  const [last, setLast] = useState(null);
   const [revealed, setRevealed] = useState(false);
-  const [done, setDone] = useState(0);
+  const [tick, setTick] = useState(0);
+  const [session, setSession] = useState(0);
 
-  const deal = useCallback(() => {
-    // Unlearned cards first, each group shuffled.
-    const fresh = shuffle(deck.filter((i) => !isLearned(i.key)));
-    const known = shuffle(deck.filter((i) => isLearned(i.key)));
-    setQueue([...fresh, ...known].map((i) => i.key));
-    setDone(0);
+  // Learning steps are minutes long: re-check every 20 s so a card that comes due shows up.
+  useEffect(() => {
+    const t = setInterval(() => setTick((n) => n + 1), 20_000);
+    return () => clearInterval(t);
+  }, []);
+
+  const now = Date.now();
+  const nxt = useMemo(
+    () => nextCard(deck, cards, { newLeft, skip: last }, now),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [deck, cards, newLeft, last, tick]
+  );
+  const stats = deckStats(deck, cards, now);
+  const item = nxt?.item;
+  const card = item && cards[item.key];
+  const isNew = nxt?.kind === "new";
+  const dir =
+    settings.reviewDir === "mix" ? ((card?.reps || 0) % 2 ? "hear" : "say") : settings.reviewDir === "hear" ? "hear" : "say";
+  const showAll = isNew || revealed;
+
+  useEffect(() => {
     setRevealed(false);
+    if (item && (isNew || dir === "hear")) play(item.ar);
+    // When the card changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deck]);
-
-  useEffect(() => {
-    deal();
-  }, [deal]);
-
-  const card = queue.length ? itemByKey.get(queue[0]) : null;
-
-  useEffect(() => {
-    if (card && direction === "listen" && !revealed) play(card.ar);
-    // Only when the card or direction changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [card?.key, direction]);
+  }, [item?.key, session]);
 
   const reveal = () => {
+    if (revealed || !item) return;
     setRevealed(true);
-    if (direction === "speak") play(card.ar);
+    if (dir === "say") play(item.ar);
   };
-  const answer = (gotIt) => {
-    setRevealed(false);
-    if (gotIt) {
-      mark(card.key);
-      buzz(15);
-    }
-    setQueue((qu) => {
-      const [first, ...rest] = qu;
-      if (gotIt) return rest;
-      const at = Math.min(3, rest.length);
-      return [...rest.slice(0, at), first, ...rest.slice(at)];
-    });
-    if (gotIt) setDone((d) => d + 1);
+  const answer = (g) => {
+    if (!item) return;
+    buzz(g === 0 ? [30, 40, 30] : 12);
+    grade(item.key, g);
+    setLast(item.key);
+    setSession((n) => n + 1);
   };
 
   keys.current = (e) => {
-    if (!card) return;
+    if (!item) return;
     if (e.key === " ") {
       e.preventDefault();
-      play(card.ar);
-    } else if (e.key === "Enter" && !revealed) {
+      if (!showAll) reveal();
+      else play(item.ar);
+    } else if (e.key === "Enter") {
       e.preventDefault();
-      reveal();
-    } else if (revealed && e.key === "1") answer(false);
-    else if (revealed && (e.key === "2" || e.key === "Enter")) answer(true);
+      if (isNew) answer(1);
+      else if (!revealed) reveal();
+      else answer(2);
+    } else if (showAll && !isNew && /^[1-4]$/.test(e.key)) answer(Number(e.key) - 1);
+    else if (isNew && e.key === "4") answer(3);
   };
 
-  const scopeLabel =
-    scope === "favorites" ? "Favorites" : scope && scope !== "all" ? categoryById.get(scope)?.title : "All topics";
+  const preview = (g) => fmtInterval(schedule(card, g, now).due - now);
+  const nextAt = nextDueAt(deck, cards);
+  const moreNew = deck.some((i) => !cards[i.key]);
 
   return (
     <div>
       <div className="quiz-top">
-        <h1 className="page-title small">🗣️ Speak practice</h1>
-        <select
-          className="scope"
-          aria-label="Deck"
-          value={scope || "all"}
-          onChange={(e) => (window.location.hash = `#/practice/${e.target.value}`)}
-        >
-          <option value="all">All topics</option>
-          <option value="favorites">Favorites</option>
-          {categories.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.title}
-            </option>
-          ))}
-        </select>
+        <h1 className="page-title small">🧠 Review</h1>
+        <ScopeSelect
+          value={scope}
+          withFavorites
+          label="Deck"
+          onChange={(v) => (window.location.hash = `#/review/${v}`)}
+        />
       </div>
       <div className="practice-opts">
-        <div className="segmented" role="radiogroup" aria-label="Practice direction">
-          <button
-            type="button"
-            role="radio"
-            aria-checked={direction === "speak"}
-            className={direction === "speak" ? "on" : ""}
-            onClick={() => setDirection("speak")}
-          >
-            Meaning → say it aloud
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={direction === "listen"}
-            className={direction === "listen" ? "on" : ""}
-            onClick={() => setDirection("listen")}
-          >
-            Listen → understand
-          </button>
+        <div className="segmented" role="radiogroup" aria-label="Card direction">
+          {[
+            ["say", "Say it", "See the meaning, say the Syrian"],
+            ["hear", "Hear it", "Hear the Syrian, recall the meaning"],
+            ["mix", "Mix", "Alternate"],
+          ].map(([v, l, t]) => (
+            <button
+              type="button"
+              key={v}
+              role="radio"
+              title={t}
+              aria-checked={settings.reviewDir === v}
+              className={settings.reviewDir === v ? "on" : ""}
+              onClick={() => update({ reviewDir: v })}
+            >
+              {l}
+            </button>
+          ))}
         </div>
-        <label className="toggle">
-          <input type="checkbox" checked={newOnly} onChange={(e) => setNewOnly(e.target.checked)} />
-          Only phrases I haven't learned
-        </label>
       </div>
-      <div className="scorebar">
-        <span>{scopeLabel}</span>
-        <span>
-          {done} learned this round · {queue.length} left
+      <div className="scorebar review-counts" data-testid="review-counts">
+        <span className="due-count">{stats.due} due</span>
+        <span className="learn-count">{stats.learning} learning</span>
+        <span className="new-count">
+          {Math.min(newLeft, stats.fresh)} new today
         </span>
       </div>
 
-      {!card ? (
-        <section className="panel center">
+      {!item ? (
+        <section className="panel center" data-testid="review-done">
           {deck.length === 0 ? (
-            <p>
-              {newOnly
-                ? "You've learned everything in this deck. Untick “Only phrases I haven't learned” to review."
-                : "This deck is empty. Star some phrases first."}
-            </p>
+            <p>This deck is empty. Star some phrases first.</p>
           ) : (
             <>
-              <p>Deck complete. Nice work!</p>
-              <button type="button" className="btn primary" onClick={deal}>
-                Go again
-              </button>
+              <p className="done-big">✓ All caught up</p>
+              <p className="muted">
+                {Number.isFinite(nextAt) && nextAt > now
+                  ? `Next review in ${fmtInterval(nextAt - now)}.`
+                  : "Nothing is due in this deck."}{" "}
+                {day.reviews > 0 && `${day.reviews} reviews today.`}
+              </p>
+              <div className="page-actions center-actions">
+                {moreNew && (
+                  <button type="button" className="btn primary" onClick={() => bump("extra", 5)} data-testid="more-new">
+                    Learn 5 more new
+                  </button>
+                )}
+                <a className="btn" href="#/quiz">
+                  Take a quiz
+                </a>
+              </div>
             </>
           )}
         </section>
       ) : (
-        <section className="panel flash" data-testid="flashcard">
-          {direction === "speak" ? (
-            <>
-              <p className="prompt-en">{card.en}</p>
-              {!revealed && <p className="muted">Say it out loud (or record yourself), then check.</p>}
-            </>
-          ) : (
-            <div className="prompt">
-              <AudioButtons ar={card.ar} />
-              {!revealed && <p className="muted">What does it mean? Repeat it aloud, then check.</p>}
-            </div>
-          )}
-          <div className="flash-rec">
-            <Recorder key={card.key} ar={card.ar} />
-          </div>
-          {revealed && (
-            <div className="reveal">
-              <div className="feedback-row">
-                <AudioButtons ar={card.ar} />
-                <span className="translit big">{card.translit}</span> <Arabic>{card.ar}</Arabic>
-              </div>
-              <Phonetic translit={card.translit} />
-              {direction === "listen" && <p className="prompt-en">{card.en}</p>}
-              {card.note && <p className="note">{card.note}</p>}
-            </div>
-          )}
-          <div className="flash-actions thumb">
-            {!revealed ? (
-              <button type="button" className="btn primary" onClick={reveal}>
-                Check
-              </button>
+        <section
+          className={"panel flash" + (showAll ? " shown" : " hidden-side")}
+          data-testid="flashcard"
+          onClick={() => !showAll && reveal()}
+        >
+          <div className="flash-kind">
+            {isNew ? (
+              <span className="tag new-tag">New</span>
             ) : (
-              <>
-                <button type="button" className="btn" onClick={() => answer(false)}>
-                  Again
+              <Mastery card={card} label />
+            )}
+            <span className="muted small-text">{item.catTitle}</span>
+          </div>
+
+          {!showAll && dir === "say" && (
+            <div className="flash-front">
+              <p className="prompt-en">{item.en}</p>
+              <p className="muted">Say it in Syrian, out loud.</p>
+            </div>
+          )}
+          {!showAll && dir === "hear" && (
+            <div className="flash-front">
+              <div className="prompt">
+                <button
+                  type="button"
+                  className="big-play"
+                  onClick={(e) => (e.stopPropagation(), play(item.ar))}
+                  aria-label="Play again"
+                >
+                  🔊
                 </button>
-                <button type="button" className="btn primary" onClick={() => answer(true)}>
-                  Got it
+                <button
+                  type="button"
+                  className="big-play slow"
+                  onClick={(e) => (e.stopPropagation(), play(item.ar, true))}
+                  aria-label="Play slowly"
+                >
+                  🐢
+                </button>
+              </div>
+              <p className="muted">What does it mean? Say it back.</p>
+            </div>
+          )}
+          {!showAll && (
+            <>
+              <div className="flash-rec">
+                <Recorder key={item.key} ar={item.ar} />
+              </div>
+              <p className="tap-hint">Tap the card to check</p>
+            </>
+          )}
+
+          {showAll && (
+            <div className="reveal" data-testid="flash-back">
+              {isNew && <p className="muted small-text">New: listen, repeat it a few times, then tap Learn it.</p>}
+              <div className="feedback-row">
+                <AudioButtons ar={item.ar} />
+                <span className="translit big">{item.translit}</span> <Arabic>{item.ar}</Arabic>
+              </div>
+              <Phonetic translit={item.translit} />
+              <p className="prompt-en">{item.en}</p>
+              {item.alt?.length > 0 && (
+                <details className="flash-forms">
+                  <summary>Forms ({item.alt.length})</summary>
+                  {item.alt.map((a, i) => (
+                    <Line key={i} {...a} />
+                  ))}
+                </details>
+              )}
+              {item.note && <p className="note">{item.note}</p>}
+              <div className="flash-rec">
+                <Recorder key={item.key} ar={item.ar} />
+              </div>
+              <a className="muted small-text" href={itemHref(item)}>
+                Open in {item.catTitle} ›
+              </a>
+            </div>
+          )}
+
+          <div className="flash-actions thumb" onClick={(e) => e.stopPropagation()}>
+            {isNew ? (
+              <>
+                <button type="button" className="btn" onClick={() => answer(3)} data-testid="know-already">
+                  I know it
+                </button>
+                <button type="button" className="btn primary" onClick={() => answer(1)} data-testid="learn-it">
+                  Learn it
                 </button>
               </>
+            ) : !revealed ? (
+              <button type="button" className="btn primary" onClick={reveal} data-testid="flash-check">
+                Show answer
+              </button>
+            ) : (
+              <div className="grades">
+                {GRADES.map((b) => (
+                  <button
+                    type="button"
+                    key={b.g}
+                    className={"btn grade " + b.cls}
+                    onClick={() => answer(b.g)}
+                    data-testid={`grade-${b.cls}`}
+                  >
+                    <b>{b.label}</b>
+                    <span className="small-text">{preview(b.g)}</span>
+                  </button>
+                ))}
+              </div>
             )}
           </div>
         </section>
       )}
       <p className="muted small-text kbd-hint">
-        Keys: <kbd>Enter</kbd> check · <kbd>1</kbd> again · <kbd>2</kbd> got it · <kbd>Space</kbd> replay
+        Keys: <kbd>Space</kbd> show answer / replay · <kbd>1</kbd>–<kbd>4</kbd> again, hard, good, easy ·{" "}
+        <kbd>Enter</kbd> good
       </p>
     </div>
   );

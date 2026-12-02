@@ -65,7 +65,28 @@ const clickAudio = async (label) => {
   else errors.push(`audio did not play on ${label}: ${JSON.stringify(plays)}`);
 };
 
+// Progress saved by older versions ("category/id" keys, "learned" marks) carries over.
 await go("");
+await page.evaluate(() => {
+  localStorage.setItem("ll-favorites", JSON.stringify(["start-here/marhaba", "questions/shu-ismak"]));
+  localStorage.setItem("ll-learned", JSON.stringify(["start-here/baddi", "souq/bi-addesh-hada"]));
+});
+await page.reload();
+await page.waitForSelector("main.main > *");
+await go("#/favorites");
+const migratedFavs = await page.locator('[data-testid="phrase"]').count();
+if (migratedFavs !== 2) errors.push(`old favorites not migrated (${migratedFavs} shown)`);
+await go("#/");
+const srsKeys = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("ll-srs") || "{}")));
+const mig = await page.evaluate(() => {
+  // useSrs writes the migrated cards on the first grade; until then they live in memory. Read the review CTA instead.
+  return document.querySelector('[data-testid="review-cta"]')?.innerText || "";
+});
+if (!mig) errors.push("no review call-to-action on home");
+step(`migration: 2 old favorites shown, srs keys ${srsKeys.length}, cta "${mig.replace(/\s+/g, " ")}"`);
+await page.evaluate(() => localStorage.clear());
+await page.reload();
+await page.waitForSelector("main.main > *");
 const tiles = await page.locator('[data-testid="category-tile"]').count();
 if (tiles < 10) errors.push(`expected >=10 category tiles, got ${tiles}`);
 step(`home: ${tiles} topics`);
@@ -83,7 +104,7 @@ for (const href of cats) {
   step(`${href}: ${n} phrases, audio ok`);
 }
 
-for (const nav of ["Sounds", "Grammar", "Speak", "Quiz", "Saved", "Search", "Settings", "Learn"]) {
+for (const nav of ["Sounds", "Grammar", "Review", "Quiz", "Saved", "Search", "Settings", "Learn"]) {
   await page.locator(`[data-testid="nav-${nav}"]`).click();
   await page.waitForTimeout(200);
   step(`nav ${nav}`);
@@ -110,7 +131,7 @@ for (const t of ["dark", "light", "auto"]) {
   if (got !== t) errors.push(`settings theme ${t} → data-theme ${got}`);
 }
 await page.getByText("Hide meanings").click();
-await go("#/c/start-here");
+await go("#/c/greetings");
 if (!(await page.locator(".hidden-meaning").count())) errors.push("hide meanings did not blur any meaning");
 await page.locator(".hidden-meaning").first().click();
 await go("#/settings");
@@ -149,7 +170,11 @@ for (const mode of ["listen", "meaning", "reply", "build", "numbers"]) {
   await go(`#/quiz/${mode}`);
   await page.waitForSelector('[data-testid="quiz-question"]');
   if (mode === "build") {
-    while (await page.locator(".build-pool .chip").count()) await page.locator(".build-pool .chip").first().click();
+    const n = await page.locator('[data-testid="build-tile"]').count();
+    if (n < 4) errors.push(`build it: only ${n} tiles (expected the words plus decoys)`);
+    await page.locator('[data-testid="build-tile"]').first().click();
+    await page.locator('[data-testid="build-tile"]').first().click();
+    await page.locator('[data-testid="build-check"]').click();
   } else {
     await page.locator('[data-testid="quiz-option"]').first().click();
   }
@@ -168,14 +193,53 @@ await page.waitForTimeout(200);
 if (await page.locator('[data-testid="quiz-next"]').count()) errors.push("Enter did not go to the next question");
 step("quiz keyboard");
 
-await go("#/practice/greetings");
-await page.getByRole("button", { name: "Check" }).click();
-await page.getByRole("button", { name: "Got it" }).click();
-await go("#/");
-if (!(await page.getByText(/1 of \d+ learned/).count())) errors.push("learned progress not shown on home");
-step("practice + progress");
+// Quiz answers feed the review schedule.
+const quizCards = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("ll-srs") || "{}")).length);
+if (quizCards < 1) errors.push("quiz answers did not reach the review schedule");
+step(`quiz → review schedule: ${quizCards} cards`);
 
-await go("#/c/start-here");
+// Review: a new card is introduced (everything shown), then a due card is recall-tested and self-graded.
+await page.evaluate(() => localStorage.removeItem("ll-srs"));
+await go("#/review/greetings");
+await page.waitForSelector('[data-testid="learn-it"]');
+await page.locator('[data-testid="learn-it"]').click();
+await page.waitForTimeout(150);
+const afterLearn = await page.evaluate(() => JSON.parse(localStorage.getItem("ll-srs") || "{}"));
+if (Object.keys(afterLearn).length !== 1) errors.push(`learn it did not schedule the card: ${JSON.stringify(afterLearn)}`);
+await page.evaluate(() =>
+  localStorage.setItem("ll-srs", JSON.stringify({ marhaba: { ivl: 3, ease: 2.5, reps: 2, lapses: 0, due: Date.now() - 1000 } }))
+);
+await page.reload();
+await page.waitForSelector('[data-testid="flash-check"]');
+if (await page.locator('[data-testid="flash-back"]').count()) errors.push("review shows the answer before checking");
+await page.locator('[data-testid="flashcard"] .prompt-en').click(); // tap the card to flip
+await page.waitForSelector('[data-testid="flash-back"]');
+await page.locator('[data-testid="grade-good"]').click();
+const graded = await page.evaluate(() => JSON.parse(localStorage.getItem("ll-srs")).marhaba);
+if (!(graded.ivl > 3 && graded.due > Date.now())) errors.push(`grading Good did not push the card back: ${JSON.stringify(graded)}`);
+await go("#/");
+if (!(await page.locator('[data-testid="review-cta"]').count())) errors.push("no review call-to-action on home");
+step(`review: learn it, tap to flip, grade good → next in ${graded.ivl} d`);
+
+// Words: forms, every phrase using the word, and "don't mix up" links between senses.
+await go("#/c/everyday-words/mnih");
+await page.waitForSelector('[data-testid="used-in"]');
+const uses = await page.locator('[data-testid="used-in"] .entry-link').count();
+if (uses < 2) errors.push(`mnīḥ lists only ${uses} phrases using it`);
+await go("#/c/everyday-words/hon");
+const see = await page.locator('[data-testid="see-also"]').innerText().catch(() => "");
+if (!see.includes("Tfaḍḍal")) errors.push(`hōn does not point to tfaḍḍal: ${see}`);
+await page.locator('[data-testid="see-also"] .go').first().click();
+await page.waitForSelector("#item-tfaddal.open");
+step(`words: mnīḥ used in ${uses}, hōn ↔ tfaḍḍal link opens the entry`);
+
+await go("#/essentials");
+const core = await page.locator('[data-testid="phrase"]').count();
+if (core < 25) errors.push(`essentials page shows ${core} phrases`);
+await clickAudio("essentials");
+step(`essentials: ${core}`);
+
+await go("#/c/greetings");
 await page.locator(".fav-btn").first().click();
 await go("#/favorites");
 if (!(await page.locator('[data-testid="phrase"]').count())) errors.push("favorite did not appear on Favorites");
@@ -234,11 +298,24 @@ await page.waitForSelector('[data-testid="more-item"]');
 await page.locator('[data-testid="more-item"]').first().tap();
 await page.waitForSelector(".symbol-grid");
 await noSideScroll("sounds");
-for (const h of ["#/quiz/listen", "#/practice", "#/grammar", "#/search", "#/favorites"]) {
+for (const h of ["#/quiz/listen", "#/quiz/build", "#/review", "#/essentials", "#/c/everyday-words/mnih", "#/grammar", "#/search", "#/favorites"]) {
   await go(h);
   await noSideScroll(h);
 }
-step("phone: continue, More menu, no sideways scrolling");
+// Phone review: the grade buttons fit in one row, each big enough to tap.
+await page.evaluate(() =>
+  localStorage.setItem("ll-srs", JSON.stringify({ shukran: { ivl: 2, ease: 2.5, reps: 2, lapses: 0, due: Date.now() - 1000 } }))
+);
+await go("#/review/greetings");
+await page.reload(); // a hash-only goto keeps the page, and the tab bar read storage before we wrote it
+await page.waitForSelector('[data-testid="flashcard"]');
+await page.locator('[data-testid="flashcard"] .tap-hint').tap();
+await page.waitForSelector('[data-testid="grade-good"]');
+const boxes = await page.$$eval(".btn.grade", (bs) => bs.map((b) => b.getBoundingClientRect()).map((r) => [Math.round(r.top), Math.round(r.width), Math.round(r.height)]));
+if (new Set(boxes.map((b) => b[0])).size !== 1 || boxes.some((b) => b[1] < 70 || b[2] < 44)) errors.push(`phone: grade buttons ${JSON.stringify(boxes)}`);
+if (!(await page.locator('[data-testid="due-badge"]').count())) errors.push("phone: no due badge on the Review tab");
+await noSideScroll("review back");
+step("phone: continue, More menu, review grades, due badge, no sideways scrolling");
 
 await browser.close();
 if (server) await new Promise((r) => server.httpServer.close(r));
