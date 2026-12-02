@@ -9,8 +9,8 @@ A speaking-first web app for Damascene Syrian Arabic (Shāmi). The local referen
 content beyond it, at the owner's request.
 
 - **Content** (`content/`, all JSON, no content in components)
-  - `phrases/01…13-*.json`: 13 topics, 443 entries, **each in exactly one place** (round 4): Greetings &
-    Hospitality, Building Blocks, Core Words, Reactions & Fillers, Questions, Everyday Verbs, Small Talk & People,
+  - `phrases/01…13-*.json`: 13 topics, 451 entries, **each in exactly one place** (round 4): Greetings &
+    Courtesy, Building Blocks, Core Words, Reactions & Fillers, Questions, Everyday Verbs, Small Talk & People,
     Time & Days, Getting Around, Numbers & Money, Souq & Bargaining, Food/Cafés & Stays, Health & Emergencies.
     Each topic has an intro, tips (cultural, currency and safety notes) and sections. Each entry has a globally
     unique `id` (also the progress key), `translit`, `ar`, `en`, and optionally `alt` (its **forms**: feminine,
@@ -25,7 +25,21 @@ content beyond it, at the owner's request.
     over)" ↔ khōd "here, take it"; law samaḥt / min faḍlak / allāh ykhallīk / tfaḍḍal (four kinds of please);
     law samaḥt / ʿan iznak / ʿafwan (three kinds of excuse me); sukhn / ḥār / shōb (hot food, spicy, hot
     weather); ʿandi / maʿi; ē / mbala; yamīn (right, direction) vs mū hēk? (right?).
-- **Audio**: 747 distinct Arabic strings × normal + slow = 1,494 MP3s (~26 MB, `ar-SY-LaithNeural` since
+  - `culture.json` (round 5): **Culture & Etiquette**, 19 norms in two groups. *Talking like a local*: greet
+    first, long greetings, asking (baddi + law samaḥt), thanking with blessings, when to say āsef, set replies,
+    God-words (inshāʾallāh as a soft no, māshāʾallāh against envy), saying no gently, titles and gender,
+    personal questions vs politics. *How to behave*: meeting in person and handshakes across genders, being a
+    guest, the offer/insist/paying back-and-forth, dress and mosques, photos and checkpoints, Friday and Ramadan,
+    bargaining manners, time/pace/tips, gestures. Each norm has do/don't lines and links to the phrase entries
+    it mentions (no copies). Phrase cards show a "Culture" link back to every norm that mentions them, and topic
+    "About" panels list the related norms. Page: `#/culture` (Home tile, hero button, More, wide-screen nav).
+  - `sounds.json`: which Arabic this is and how it differs by region, the 6 throat/emphatic sound
+    groups, the 4 Syrian sound shifts, vowel length and stress, and the Damascene vs Southern vs
+    Egyptian/MSA comparison table.
+  - `grammar.json`: 15 notes (addressing m/f, speaker gender, pseudo-verbs, b-/ʿam/raḥ, dropping b-,
+    mā vs mū, negative imperative, questions, mbala, paired replies, numbers, old vs new pounds,
+    pronouns, possessive endings, fīni = "I can").
+- **Audio**: 766 distinct Arabic strings × normal + slow = 1,532 MP3s (~26 MB, `ar-SY-LaithNeural` since
   round 3, see decision 21),
   `failed=0`. Every phrase, alt form, reply, breakdown word (where it is a real word), sound example and
   grammar example plays.
@@ -239,3 +253,19 @@ Results land in `.tools/audit/<voice>[.ctc].json`, worst first.
 32. **Build it has decoys and a Check button.** With only the right words it tested ordering, not knowledge. The
     first decoy is another form of the same phrase where possible (the gender ending you'd actually get wrong).
 33. **Essentials are a flag, not a topic** (`"core": true`), shown on their own page and introduced first by Review.
+
+### Round 5 (2026-12-02): culture and etiquette
+
+34. **Culture content goes beyond the reference doc** (which covers only greeting before business and friendly
+    souq bargaining). It is written from widely documented Damascene/Levantine norms and kept to what a visitor
+    needs. It describes the cities; the intro says rural and conservative areas are more traditional and to
+    follow local cues. Politics, the war and sect are flagged as topics to avoid with strangers.
+35. **Norms reference entries by id instead of repeating phrases**, so there is still one home per phrase, and
+    the norm ↔ phrase links are computed both ways.
+36. **Everyday courtesy moved to the front.** Greetings became *Greetings & Courtesy*: "Please and thank you",
+    "Sorry and excuse me" (āsef, ʿafwan, ʿan iznak, maʿlēsh, mā fī mushkile, basīṭa moved here from Reactions),
+    and a new "Addressing people" section (ustāz, madām/ānise, ʿammo/khālto, ḥajj/ḥajje, ya shabāb; ustāz is an
+    essential). Added iza bitrīd (Damascene "if you don't mind"), Kīf el-ʿēle?, tislam/tislami as forms of
+    yislamu, āsfe and the replies maʿlēsh / mā ṣār shī to āsef, and khallīha ʿalēna (the shopkeeper's courtesy
+    wave-off) in Souq. Pragmatic notes on baddi, law samaḥt, min faḍlak, shukran, kīfak, āsef, inshāʾallāh,
+    māshāʾallāh and laʾ say how common they are and when to use them.

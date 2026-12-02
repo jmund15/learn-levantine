@@ -22,6 +22,7 @@ The owner is usually away while this app is built. Do not stop to ask. Make the 
 - Put variants of a word or phrase in its `alt` forms (with `label` and `en`), not in a new entry. When two entries
   share an English meaning, make each `en` say which sense it is and link them with `see: [{id, why}]`.
 - `"core": true` marks the essentials (Essentials page, introduced first in Review).
+- `content/culture.json` holds etiquette norms. They link to entries by id (`phrases: [...]`); never copy phrases into it.
 
 ## Audio
 - `python scripts/gen_audio.py` (or `npm run audio`) makes normal + slow MP3s for every `"ar"` string with edge-tts (free Microsoft neural voices, no key). Output: `public/audio/*.mp3` and `src/audio_manifest.json`. Reruns only fetch new text. `--prune` deletes unused files. Exit code 1 lists failed strings.
